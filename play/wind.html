@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>风栖群岛 · 云上生态手记</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--light:#fff5d7;--muted:#c3dfd8;--gold:#ffdc7a;--mint:#b5f29b;--line:#ffffff26;--shadow:#102f42;--scale:1}
+html,body,#land,#hud,#veil{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:#72cbec;color:var(--light);font:15px "Microsoft YaHei","PingFang SC",sans-serif;user-select:none}
+img,#land{image-rendering:pixelated}
+img{vertical-align:middle;pointer-events:none}
+button{font:inherit;font-weight:bold;cursor:pointer;border:none;color:inherit;padding:0;background:none;touch-action:manipulation;text-shadow:inherit}
+button:hover{filter:brightness(1.12)}button:active{translate:0 2px}button:focus-visible{outline:3px solid #ffcd55;outline-offset:2px}
+button:disabled{cursor:default;filter:grayscale(.45);opacity:.57;translate:none}
+[hidden]{display:none!important}
+#land{display:block;touch-action:none;cursor:pointer}
+#hud,#veil{position:absolute;inset:0;pointer-events:none}
+#hud>*{pointer-events:auto;position:absolute;zoom:var(--scale)}
+.panel,#modal{border-radius:17px;background:linear-gradient(#244e58f7,#193e49fa);border:2px solid #133446;box-shadow:inset 0 0 0 1px #9fd5b470,inset 0 3px #b5fbe721,0 3px 0 #102f42ad,0 7px 16px #18446830;text-shadow:0 2px 1px #0d2c3b}
+.row,#title,#clock,#speeds,.icon,#weather,#census,.stat,#dock,#tools,.flex,.btn,.tabs{display:flex;align-items:center}
+.row,.flex,.tabs{gap:9px}
+#left{left:23px;top:13px}
+#title{font:bold 36px STKaiti,KaiTi,serif;letter-spacing:2px;color:#fffbe2;text-shadow:0 3px #174253,2px 0 #174253,-2px 0 #174253,0 -2px #174253,2px 3px #174253,-2px 3px #174253,0 5px 5px #2153757a;gap:4px}
+#title img{width:56px;filter:drop-shadow(0 2px 0 #1b3a4e)}
+#mission{display:block;width:243px;margin-top:12px;padding:12px 15px 14px;text-align:left;font-size:14px;font-weight:500}
+h1,h2,h3,p{margin:0}
+h3,.sub{color:var(--gold)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mhead{font-size:17px;color:var(--gold);font-weight:bold;letter-spacing:.5px}
+.tag{background:#112e36a8;border-radius:8px;padding:4px 7px;color:var(--muted);font-size:12px;white-space:nowrap}
+.goal{display:flex;align-items:center;gap:7px;margin:9px 0}
+.goal strong{margin-left:auto;color:#fff}
+.goal i{width:11px;height:11px;display:inline-grid;place-content:center;transform:rotate(45deg);border:2px solid #91b8b9;border-radius:2px;margin:0 3px}
+.good i{background:#aeec73;border-color:#dfffab;box-shadow:0 0 8px #95ff7640}
+.good strong,.good{color:var(--mint)}
+.small{font-size:13px;color:var(--muted)}
+.meter{background:#0a2936;border-radius:8px;box-shadow:0 1px #fff2;height:7px;overflow:hidden;flex:1}
+.meter b{display:block;height:100%;background:linear-gradient(#def899,#79ce65);border-radius:8px;transition:width .12s}
+#clock{top:21px;left:50%;transform:translateX(-50%);padding:6px 8px 6px 12px;gap:14px}
+#weather{gap:6px;line-height:22px;white-space:nowrap}
+#weather img{width:38px}
+#weather .meter{height:4px;margin-top:3px}
+#weather b,#dew b{background:linear-gradient(#fff592,#f9b830)}
+#speeds{gap:4px;border-left:1px solid #fff4;padding-left:10px}
+#speeds button,.icon{display:flex;justify-content:center;align-items:center}
+#speeds button{width:40px;height:35px;border-radius:9px;font-size:16px}
+#speeds button:hover{background:#ffffff20}
+#speeds .on,#speeds .on:hover,.tabs .on,.btn.primary{background:linear-gradient(#ffe99e,#ffca5d);color:#453b29;text-shadow:none;box-shadow:0 2px 0 #a06836,inset 0 1px 1px #fffcc1}
+svg{width:22px;height:22px;flex-shrink:0;vertical-align:middle}
+#right{top:21px;right:24px;display:flex;align-items:flex-end;flex-direction:column;gap:14px}
+.icon{height:48px;padding:0 12px;min-width:48px;border-radius:15px;gap:4px}
+.icon img{width:32px;margin-left:-6px}
+#census{gap:9px;border-radius:14px;padding:4px 12px 5px 7px;font-size:16px}
+.stat{gap:1px}.stat img{width:33px}
+.bridge{border-radius:50%;height:38px;width:38px;transform:translate(-50%,-50%);background:#275251;box-shadow:0 2px #173e48,0 0 0 2px #163c47,0 0 0 6px #fff9d663;border:2px solid #ffe99e;color:#ffeb9e;display:grid;place-items:center}
+.bridge:hover{background:#2d6f65}
+.bridge.built{width:30px;height:30px;color:#e9ffb6;border-color:#d6ef99;opacity:.83}
+.bridge.built svg{width:18px}
+#bottom{bottom:22px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:14px;pointer-events:none}
+#bottom>*{pointer-events:auto}
+#hint,#toast{padding:9px 19px;border-radius:24px;color:#ffffec;background:#153b46ed;font-size:15px;text-shadow:0 2px #19383c;border:1px solid #c2f3d461;box-shadow:0 2px 6px #1642584a;line-height:1.4;max-width:690px;text-align:center}
+#hint b,#toast{color:var(--gold)}
+#toast{left:50%;top:25%;transform:translateX(-50%);background:#14363cf7;pointer-events:none;z-index:3}
+#dock{padding:10px 12px 11px 14px;gap:13px;border-radius:21px;background:linear-gradient(#285862,#153a46);box-shadow:inset 0 0 0 2px #83ae96a6,0 4px #102f42,0 9px 25px #17355854}
+#dew{min-width:97px;line-height:23px;letter-spacing:1px;text-align:center}
+#dew .flex{justify-content:center;gap:0;margin:2px 0 5px}
+#dew img{width:36px}
+#dew strong{font-size:25px;color:var(--gold);line-height:1}
+#dew small{color:#b2d1c8;letter-spacing:0;align-self:end}
+#dew .meter{height:5px;margin:0 5px}
+#tools{gap:9px}
+.tool{position:relative;background:linear-gradient(#fffbdf,#f6e3b4);border-radius:12px;width:80px;height:80px;color:#423b34;box-shadow:inset 0 2px #fffee8,inset 0 -4px #d2af70,0 3px #112b34,0 0 0 2px #19323b;text-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding-bottom:5px}
+.tool:first-child{margin-right:9px}
+.tool:first-child:after{position:absolute;content:"";right:-10px;height:80%;border-left:1px solid #b1e1c759}
+.tool.active{background:linear-gradient(#ffef9e,#ffc14a);box-shadow:inset 0 -4px #de8a28,0 0 0 2px #583c2c,0 0 0 4px #ffdc67,0 0 14px #ffca43}
+.tool.active:before{content:"";position:absolute;top:-10px;border-bottom:7px solid #ffdb64;border-left:7px solid transparent;border-right:7px solid transparent}
+.tool>b{position:absolute;left:5px;top:4px;font:bold 12px Arial;color:#877453}
+.tool>img{width:46px;height:46px;filter:drop-shadow(0 2px #6b3c282a)}
+.tool .flex{gap:0;font-size:14px}
+.tool .flex img{width:18px;margin-left:2px}
+.tool.poor{filter:saturate(.42) brightness(.81)}
+#details{right:24px;top:151px;padding:16px;width:259px;font-size:14px;line-height:1.85;z-index:2}
+#details .head img{width:38px}
+#details p{padding-top:7px}
+#details .meter{margin:8px 0}
+#veil{display:grid;place-items:center;pointer-events:auto;background:#0c364978;z-index:10;backdrop-filter:blur(3px);padding:14px}
+#modal{width:min(620px,96vw);max-height:92vh;overflow:auto;padding:22px 25px 25px;line-height:1.65;background:linear-gradient(#275758,#173d48);border-radius:22px;box-shadow:0 8px #0d2c37,0 20px 60px #0e313487,inset 0 0 0 2px #94bea28c;scrollbar-color:#719b8a #173442;scrollbar-width:thin}
+#modal>.head{padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:15px}
+h2{font-size:22px;color:var(--gold);letter-spacing:1px}
+.close{font:25px Arial;border-radius:50%;height:31px;width:31px;background:#082c34aa;display:grid;place-items:center}
+#modal p{margin:10px 0}
+#modal .goal{font-size:16px}
+.btn,.tabs button,.option{border-radius:11px;background:#376563;box-shadow:0 2px #0e3039,inset 0 0 0 1px #8fc49d65;padding:10px 14px;justify-content:center;gap:5px}
+.btn:hover,.option:hover{background:#3c776c}
+.btn{flex:1;white-space:nowrap}
+.buttons,.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tabs{margin:0 0 14px;gap:6px}
+.tabs button{flex:1;font-size:14px;padding:7px 4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{text-align:left;padding:14px}
+.option .small{font-weight:400;margin-top:6px;display:block}
+.option.sel{box-shadow:inset 0 0 0 2px var(--gold)}
+.box{padding:11px 14px;background:#102f3885;border-radius:12px;margin:9px 0}
+.box img,.option img{width:46px}
+#modal h3{font-size:16px}
+.stars{letter-spacing:2px;color:var(--gold)}
+.center{text-align:center}
+.center.stars{font-size:40px;letter-spacing:10px}
+.forecast{display:flex;gap:6px;margin:11px 0;flex-wrap:wrap}
+.forecast span{border-radius:9px;background:#163a43;padding:5px 10px;text-align:center}
+.forecast span.now{color:var(--gold);outline:1px solid}
+.log{font-size:14px;line-height:2}
+.plot{display:block;width:100%;height:130px;background:#143741;border-radius:10px;margin-top:8px}
+@media (max-aspect-ratio: 6/5){
+ #hud #bottom{width:100%;bottom:14px}#left{top:7px;left:12px}#right{right:12px;top:10px;gap:10px}
+ #clock{top:auto;bottom:157px;padding:4px 8px;gap:10px}
+ #title{font-size:29px}#title img{width:42px}#mission{margin-top:8px;width:215px;padding:9px 10px;font-size:13px}
+ .goal{margin:6px 0}.mhead{font-size:15px}
+ #hint{max-width:95%;font-size:14px;padding:6px 10px;white-space:normal}
+ .tool{width:62px;height:68px}.tool>img{width:38px}.tool>b{display:none}
+ .tool .flex{font-size:12px}.tool .flex img{width:15px;margin-left:0}
+ #tools{gap:6px}.tool:first-child{margin-right:0}.tool:first-child:after{display:none}
+ #dock{gap:6px;padding:8px}#dew{min-width:56px;font-size:12px}#dew img{width:21px}#dew strong{font-size:18px}#dew small{display:none}
+ #census{gap:5px;font-size:14px}.stat img{width:29px}
+ #details{top:120px;right:10px}
+}
+@media(max-width:550px){
+ #modal{padding:15px;font-size:14px}
+ .grid{grid-template-columns:1fr}.option{padding:10px}
+ .btn{padding:9px 10px;font-size:14px}
+ #modal .option img{width:34px}
+}
+
+#details.opposite{left:24px;right:auto;top:auto;bottom:178px}
+@media (max-aspect-ratio:6/5){
+ #hint{padding:5px 10px;max-width:510px;font-size:13px}
+ #clock{bottom:163px}
+}
+</style>
+</head>
+<body>
+<canvas id="land" aria-label="风栖群岛，左侧青岚，中间樱丘，右侧蜜野"></canvas>
+<div id="hud">
+ <div id="left">
+  <button id="title" data-act="levels" aria-label="风栖群岛，选择关卡"><img data-art="9" alt="">风栖群岛</button>
+  <button class="panel" id="mission" data-act="goal"></button>
+ </div>
+ <div id="clock" class="panel">
+  <button data-act="weather" id="weather"></button>
+  <div id="speeds">
+   <button data-act="pause" title="暂停 / 继续　空格" aria-label="暂停或继续"></button>
+   <button data-speed="1">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button>
+  </div>
+ </div>
+ <div id="right">
+  <div class="row">
+   <button data-act="book" class="panel icon"><img data-art="10" alt="">图鉴</button>
+   <button data-act="sound" class="panel icon" id="sound" title="声音" aria-label="声音"></button>
+   <button data-act="menu" class="panel icon" id="settings" title="设置与关卡" aria-label="设置与关卡"></button>
+  </div>
+  <button id="census" class="panel" data-act="census"></button>
+ </div>
+ <button class="bridge" data-link="0" aria-label="左侧藤桥"></button>
+ <button class="bridge" data-link="1" aria-label="右侧藤桥"></button>
+ <div id="details" hidden class="panel"></div>
+ <div id="bottom">
+  <div id="hint"></div>
+  <div class="panel" id="dock">
+   <button id="dew" data-act="dew"></button>
+   <div id="tools"></div>
+  </div>
+ </div>
+ <div id="toast" hidden></div>
+</div>
+<div id="veil" hidden><section id="modal" role="dialog" aria-modal="true"></section></div>
+<script>// 风栖群岛 · 固定步长的生态模拟。每座岛采用单位半径为 100 的局部平面。
+const Wild = (() => {
+const DAY=220, names=['青岚','樱丘','蜜野'], types=['晴','雨','旱','霜','风']
+const weatherInfo=['草叶正常生长','雨水让草叶加速生长','草叶几乎停长，唤雨可解','动物耗能增加，厚绒能保暖','有桥时动物更爱远行']
+const traits=[
+ ['疾足','速度快 25%，多耗 12% 体力'],['厚绒','免受霜冻，平时慢 5%'],
+ ['节食','少耗 25% 体力，繁育间隔稍长'],['远游','更愿意过桥，过桥更快'],
+ ['花背','兔进食有机会播草，狐捕食后播草']
+]
+const tools=[
+ ['观察',0,'点动物查血统，拖到另一座岛需 4 滴日露。点地面查岛况。'],
+ ['播草',4,'种下 3 丛甜叶草。兔吃草，草根会重新发芽。'],
+ ['芽兔',7,'放入 2 只芽兔。吃饱后繁育，遇狐会逃。'],
+ ['赤狐',11,'放入 1 只赤狐。捕食芽兔，能减轻草场压力。'],
+ ['灯菇',6,'种下 1 株灯菇。分解全岛残屑，产生 2 滴日露并催芽。'],
+ ['唤雨',5,'给一座岛降雨 20 秒，立刻催生草叶，缓解干旱。'],
+ ['风铃',4,'召唤相邻岛的芽兔过桥，铃声将持续 14 秒。']
+]
+const gifts=[
+ ['丰收','每次播草多种 2 丛，立即获得 6 滴日露。',1],
+ ['月露','自然积露翻倍。',5],
+ ['暖巢','所有动物免受霜冻，繁育间隔缩短 25%。',2],
+ ['菌丝网','灯菇消化加快，额外产 2 滴日露。',4],
+ ['顺风','跨岛搬运免费，立即获得 4 滴日露。',6],
+ ['长雨','每次唤雨持续 44 秒，立刻给三岛降雨 20 秒。',5],
+ ['牧草','吃草多恢复 10 点体力，每岛长出 2 丛新草。',1],
+ ['灵狐','赤狐捕食后额外产 4 滴日露，狩猎后饱足更久。',3],
+ ['花信','下一代都带花背。新出生的动物会在原地种草。',2]
+]
+// 各岛初态为草丛、兔、狐、菇。目标为计量键、下限、名称。
+const levels=[
+ {name:'春风初至',days:6,hold:12,dew:32,sky:'001020',init:[[5,2,0,1],[6,3,0,1],[4,1,1,0]],links:0,
+ tasks:[['r',10,'芽兔数量'],['garden',3,'草叶与灯菇共存的岛']],bonus:['links',2,'架起两座藤桥'],
+ intro:'在三座岛养出 10 只芽兔，每座岛都要有草叶和灯菇。',tip:'先在右岛种灯菇，再给左岛和中岛播草、放兔。'},
+ {name:'逐风而居',days:7,hold:15,dew:21,sky:'0401420',init:[[7,7,0,0],[3,1,0,1],[2,0,0,0]],links:0,
+ tasks:[['settled',3,'各有 3 兔的岛'],['cross',5,'动物过桥次数']],bonus:['m',3,'灯菇达到 3 株'],
+ intro:'让兔群穿过山谷，在每座岛留下至少三只芽兔。',tip:'点两处桥位，在右岛摇风铃，等兔过桥后拆桥分群。'},
+ {name:'狐火与花',days:8,hold:20,dew:25,sky:'00412031',init:[[6,6,0,0],[6,4,1,1],[5,3,1,0]],links:0,
+ tasks:[['hunt',5,'赤狐捕食次数'],['hab',3,'狐兔共存的岛'],['r',9,'芽兔数量']],bonus:['birthF',1,'自然出生 1 只狐'],
+ intro:'让狐狸在猎场繁衍，同时保住九只兔的种群。',tip:'给左岛引入赤狐，在右岛补兔，别让猎物消失。'},
+ {name:'旱季灯火',days:8,hold:16,dew:17,sky:'02220221',init:[[5,4,0,1],[6,4,1,0],[5,3,0,0]],links:1,
+ tasks:[['rot',14,'灯菇分解次数'],['lush',3,'各有 8 份草叶的岛'],['r',10,'芽兔数量']],bonus:['dew',22,'存下 22 滴日露'],
+ intro:'旱季将至。用灯菇把残屑变回日露，轮流给草场降雨。',tip:'每个有兔的岛都种灯菇，旱天等草叶减少后再唤雨。'},
+ {name:'越冬家系',days:9,hold:25,dew:25,sky:'033430331',init:[[5,3,1,1],[6,4,0,0],[5,2,0,1]],links:0,
+ tasks:[['gen',5,'存活最高代数'],['fur',5,'厚绒动物'],['settled',3,'各有 3 兔的岛']],bonus:['div',5,'保有 5 类性状'],
+ intro:'初代厚绒兔带着蓝色耳尖。为它们留出草场，跨越霜季。',tip:'樱丘有两只厚绒兔。多留食物，隔离狐狸，观察哪一代存活。'},
+ {name:'长青之约',days:10,hold:35,dew:23,sky:'0422314320',init:[[6,4,0,0],[6,5,1,1],[5,3,1,0]],links:0,
+ tasks:[['chain',3,'草兔狐菇共存的岛'],['r',12,'芽兔数量'],['gen',5,'存活最高代数'],['cross',6,'动物过桥次数']],bonus:['fur',4,'保有 4 只厚绒动物'],
+ intro:'在风、旱与霜之间，让完整的食物网在每座岛延续。',tip:'先用桥和风铃完成迁徙，多养兔和菇，再分配狐狸。'},
+ {name:'自由群岛',days:0,hold:0,dew:80,sky:'0014203014',init:[[5,3,0,1],[5,4,1,0],[4,2,0,0]],links:0,
+ tasks:[],intro:'自由调天气、改桥路、观察遗传。不限时间，所有行动免费。',tip:'点天气切换晴雨，点地面看岛况。'},
+ {name:'季风试炼',days:0,hold:0,dew:26,sky:'0014234123',init:[[6,3,0,1],[7,5,1,1],[6,3,1,0]],links:0,
+ tasks:[],intro:'每天结束时检查草兔狐菇完整共存的岛数和芽兔总数。失败扣一颗心，失去三颗心后结算。',tip:'每天日落检查，过关得 5 滴日露。第 4 天起，季风每天带走一座岛的部分草叶。'}
+]
+function trials(w,d=day(w)){
+ return [['chain',Math.min(3,1+Math.floor((d-1)/3)),'草兔狐菇共存的岛'],['r',Math.min(24,6+Math.floor(d*1.25)),'芽兔数量']]
+}
+function rand(w){w.seed=(Math.imul(1664525,w.seed)+1013904223)>>>0;return w.seed/4294967296}
+function pick(w,n){return Math.floor(rand(w)*n)}
+function pos(w,r=88){let a=rand(w)*6.283,d=Math.sqrt(rand(w))*r;return {x:Math.cos(a)*d,y:Math.sin(a)*d}}
+function bound(p,r=94){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))return {x:0,y:0};let k=Math.max(1,Math.hypot(p.x,p.y)/r);p.x/=k;p.y/=k;return p}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+function spot(w,arr,near){
+ let best,d=-1
+ for(let i=0;i<16;i++){
+  let p=pos(w)
+  if(near && i<9){p.x=p.x*.38+near.x;p.y=p.y*.38+near.y;bound(p,89)}
+  let v=Math.min(140,...arr.map(b=>dist(p,b)))-(near?dist(p,near)*.22:0)
+  if(v>d){best=p;d=v}
+ }
+ return best
+}
+const has=(w,g)=>w.perks.includes(g), day=w=>Math.floor(w.t/DAY)+1
+function climate(w,d){
+ if(w.lv===7&&d>=3)return [0,1,2,2,3,3,4][((Math.imul(w.start+d,2654435761)>>>0)>>>8)%7]
+ let s=levels[w.lv].sky;return +s[(d-1)%s.length]
+}
+function sky(w){return w.override??climate(w,day(w))}
+function event(w,i,p,msg,color,kind='pop'){
+ if(kind==='land'){
+  let previous=w.fx.find(f=>f.i===i&&f.kind===kind&&w.t-f.t<9&&Math.sign(f.x)===Math.sign(p.x))
+  if(previous){previous.count=(previous.count||1)+1;previous.msg='抵达 ×'+previous.count;previous.t=w.t;return}
+ }
+ w.fx.push({i,x:p.x,y:p.y,msg,color,kind,t:w.t})
+ if(w.fx.length>60)w.fx.shift()
+}
+function log(w,s){w.logs.unshift([day(w),s]);w.logs.length=Math.min(40,w.logs.length)}
+function sow(w,i,num,p){
+ let s=w.isles[i]
+ for(let j=0;j<num&&s.grass.length<12;j++)s.grass.push({...spot(w,s.grass.concat(s.mush),p),v:3,g:0,id:++w.id})
+}
+function animal(w,i,k,p,mom,trait){
+ let s=w.isles[i], a={...spot(w,s.anim,p),id:++w.id,k,en:mom?56:66+pick(w,20),age:mom?0:120+pick(w,90),cd:mom?130:30+pick(w,90),gen:mom?mom.gen+1:1,parent:mom?.id||0,
+  trait:trait??(mom&&rand(w)<.88?mom.trait:pick(w,5)),dir:pick(w,2)?1:-1,goal:null,move:0,trip:null,wait:0,bites:0,act:'散步',born:w.t}
+ if(mom){
+  if(has(w,8)){a.trait=4;sow(w,i,1,a)}
+  event(w,i,a,'+1','#fff3b5','birth')
+  w.stats[k===2?'birthR':'birthF']++
+  if(a.gen>w.stats.top){w.stats.top=a.gen;log(w,names[i]+' 诞生了第 '+a.gen+' 代'+tools[k][0])}
+ }
+ s.anim.push(a);return a
+}
+function create(lv=0,seed=713){
+ let L=levels[lv],w={lv,seed,start:seed,t:0,id:0,dew:L.dew,links:L.links,perks:[],offer:null,done:'',hold:0,stats:{hunt:0,cross:0,birthR:0,birthF:0,rot:0,top:1,died:0},logs:[],isles:[],fx:[],override:null,used:false,lives:3,fruit:null,guide:0,aim:null}
+ L.init.forEach(([g,r,f,m],i)=>{
+  let s={grass:[],mush:[],anim:[],litter:[],rain:0,bell:0,rot:0}
+  w.isles.push(s);sow(w,i,g)
+  if(m)s.mush.push({...spot(w,s.grass),id:++w.id})
+  for(let j=0;j<r+f;j++)animal(w,i,j<r?2:3,null,null,lv===4&&i===1&&j<2?1:undefined)
+ })
+ if(lv===0){
+  const starts=[[[ -42,14],[37,-9]], [[-59,15],[7,35],[65,12]], [[-42,21],[42,6]]]
+  w.isles.forEach((s,i)=>{
+   s.anim.forEach((a,j)=>Object.assign(a,{x:starts[i][j][0],y:starts[i][j][1],dir:j%2?-1:1}))
+   s.grass.forEach(g=>{g.y*=.78})
+  })
+ }
+ log(w,L.intro);return w
+}
+function summary(s){
+ let r=0,f=0,leaf=0
+ for(let a of s.anim)if(!a.trip){if(a.k===2)r++;else f++}
+ for(let g of s.grass)leaf+=g.v
+ return {r,f,leaf,m:s.mush.length}
+}
+function stats(w){
+ let v={...w.stats,r:0,f:0,m:0,leaf:0,garden:0,hab:0,green:0,settled:0,lush:0,chain:0,fur:0,gen:0,dew:w.dew,links:(w.links&1)+(w.links>>1)}
+ let traits=new Set()
+ for(let s of w.isles){
+  let {r,f,leaf,m}=summary(s)
+  v.leaf+=leaf;v.m+=m
+  if(leaf)v.green++
+  if(leaf&&m)v.garden++
+  if(f&&r)v.hab++
+  if(r>=3)v.settled++
+  if(leaf>=8)v.lush++
+  if(leaf&&m&&r&&f)v.chain++
+  for(let a of s.anim){if(a.k===2)v.r++;else v.f++;if(a.trait===1)v.fur++;traits.add(a.trait);v.gen=Math.max(v.gen,a.gen)}
+ }
+ v.div=traits.size;return v
+}
+function find(w,id){
+ for(let i=0;i<3;i++){let a=w.isles[i].anim.find(b=>b.id===id);if(a)return {a,i}}
+}
+function cost(w,k){return w.lv===6?0:k===7?(has(w,4)?0:4):k===8?3:tools[k][1]}
+function pay(w,n){w.dew=Math.min(80,w.dew+n)}
+function bridge(w,j){
+ if(w.done||w.offer||![0,1].includes(j))return '现在不能更改'
+ let on=w.links&(1<<j),n=on?0:cost(w,8)
+ if(w.dew<n)return '日露不足，搭桥需要 '+n+' 滴'
+ w.links^=1<<j;pay(w,-n)
+ log(w,names[j]+'和'+names[j+1]+(on?'断开了藤桥，途中动物仍会抵达':'架起了藤桥'))
+ return ''
+}
+function action(w,k,i,p,id){
+ let s=w.isles[i]
+ if(!s||w.done||w.offer||!Number.isInteger(k)||k<1||k>7)return '请选择岛屿'
+ let n=cost(w,k),a
+ if(w.dew<n)return '日露不足，每 4 秒自然积露，灯菇也能产露'
+ p=bound({...p},88)
+ if(k===1){
+  if(s.grass.length>=12)return '草根已满 12 丛，用唤雨催芽'
+  sow(w,i,has(w,0)?5:3,p)
+ }else if(k===2||k===3){
+  if(s.anim.length+(k===2?2:1)>18)return '岛上太挤了'
+  animal(w,i,k,p);if(k===2)animal(w,i,2,p)
+ }else if(k===4){
+  if(s.mush.length>=3)return '这座岛已有 3 株灯菇'
+  s.mush.push({...spot(w,s.grass.concat(s.mush),p),id:++w.id})
+ }else if(k===5){
+  if(s.rain>30)return '岛上还在下雨'
+  s.rain=has(w,5)?440:200;for(let g of s.grass)g.v=Math.min(3,g.v+1)
+ }else if(k===6){
+  if(!adjacent(w,i).length)return '先点岛间的 ＋ 架起藤桥'
+  if(s.bell>0)return '这里的风铃还在响'
+  w.isles.forEach(b=>b.bell=0);s.bell=140
+ }else{
+  a=find(w,id)
+  if(!a||a.a.trip)return '它已离开'
+  if(a.i===i)return '拖到另一座岛才会搬运'
+  if(s.anim.length>=18)return '目标岛太挤了'
+  let b=w.isles[a.i].anim;b.splice(b.indexOf(a.a),1);s.anim.push(a.a)
+  Object.assign(a.a,p,{wait:90,move:0,goal:null,act:'落地'})
+ }
+ pay(w,-n);event(w,i,p,k===7?'安家':tools[k][0],'#fff5ba','plant')
+ return ''
+}
+function adjacent(w,i){
+ let res=[]
+ if(i>0&&(w.links&(1<<(i-1))))res.push(i-1)
+ if(i<2&&(w.links&(1<<i)))res.push(i+1)
+ return res
+}
+function choose(w,g){
+ if(!w.offer?.includes(g))return false
+ w.perks.push(g);w.offer=null
+ if(g===0)pay(w,6);if(g===4)pay(w,4)
+ if(g===5)w.isles.forEach(s=>s.rain=Math.max(s.rain,200))
+ if(g===6)w.isles.forEach((s,i)=>sow(w,i,2))
+ log(w,'获得风的馈赠 · '+gifts[g][0]);return true
+}
+function nearest(a,arr,pred){
+ let target=null,min=Infinity
+ for(let b of arr)if(pred(b)){let d=dist(a,b);if(d<min){target=b;min=d}}
+ return target
+}
+function leave(w,s,a,i,eaten){
+ s.anim.splice(s.anim.indexOf(a),1)
+ s.litter.push({x:a.x,y:a.y,t:w.t})
+ if(!eaten){
+  w.stats.died++
+  event(w,i,a,a.en<=0?'饥饿':'老去','#fff3e9','fade')
+  log(w,names[i]+'的'+tools[a.k][0]+' #'+a.id+(a.en<=0?' 没找到食物':' 寿终'))
+ }
+}
+function walk(a,p,d){
+ let x=p.x-a.x,y=p.y-a.y,h=Math.hypot(x,y),m=Math.min(1,d/(h||1))
+ if(Math.abs(x)>.6)a.dir=Math.sign(x)
+ a.x+=x*m;a.y+=y*m;a.moving=h>1
+ bound(a,96)
+ return h
+}
+function think(w,s,a,i,weather,counts){
+ let guided=w.guide===a.id
+ let fox=a.k===3,enemy=fox?null:nearest(a,s.anim,b=>b.k===3&&!b.trip&&b.en<76&&b.cdH<=0)
+ let fleeing=enemy&&dist(a,enemy)<37
+ let target=fox?(a.en<76&&!a.cdH?nearest(a,s.anim,b=>b.k===2&&!b.trip):null):a.en<78?nearest(a,s.grass,g=>g.v):null
+ let speed=(a.trait===0?1.25:a.trait===1?.95:1)*(a.age<80?.86:1)
+ if(a.wait>0)a.wait--
+ if(guided){
+  let f=w.fruit
+  if(f&&f.i===i&&dist(f,a)<17){
+   w.fruit={until:w.t+70,i:-1};pay(w,6);a.en=Math.min(135,a.en+22)
+   event(w,i,a,'日露 +6','#ffe58a','dew')
+  }
+  if(w.aim){
+   let aim=w.aim
+   if(aim.dest!=null){
+    if(aim.dest===i||!adjacent(w,i).includes(aim.dest)||w.isles[aim.dest].anim.length>=18){
+     a.goal=null;w.aim=null;a.moving=false;a.act='等待';return
+    }
+    a.goal={x:94*Math.sign(aim.dest-i),y:0,dest:aim.dest}
+   }else{
+    a.goal=null
+    walk(a,bound({...aim}),4.9*speed);a.act='带路'
+    if(!target||dist(a,target)>10)return
+    fleeing=false
+   }
+  }else{a.moving=false;a.act='等待';a.goal=null;fleeing=false;if(!target||dist(a,target)>10)return}
+ }
+ if(!guided&&!a.wait&&a.age>50){
+  let to=adjacent(w,i).filter(j=>w.isles[j].anim.length<17)
+  let bell=!fox?to.find(j=>w.isles[j].bell):undefined
+  if(bell!==undefined||(w.t+a.id)%24===0){
+   let desirous=to.filter(j=>fox?(counts[j].r>counts[i].r+1&&a.en<72):(!s.bell&&(counts[j].leaf>counts[i].leaf+4||counts[j].r+3<counts[i].r||fleeing)))
+   if(bell!==undefined||desirous.length&&rand(w)<(a.trait===3?.7:weather===4?.52:!target&&a.en<67?.58:.19)){
+    let dest=bell??desirous[pick(w,desirous.length)]
+    a.goal={x:94*Math.sign(dest-i),y:0,dest}
+   }
+  }
+ }
+ if(a.goal?.dest!=null){
+  let dest=a.goal.dest
+  if(!adjacent(w,i).includes(dest)||w.isles[dest].anim.length>=18)a.goal=null
+  else{
+   a.act='赶往藤桥'
+   if(walk(a,a.goal,4.7*speed)<7){
+    a.trip={dest,progress:0};a.act='过桥';a.goal=null;if(guided)w.aim=null
+   }
+   return
+  }
+ }
+ if(fleeing){
+  let d=Math.atan2(a.y-enemy.y,a.x-enemy.x)+(Math.hypot(a.x,a.y)>75?1.45:.2)*(a.id%2?1:-1)
+  walk(a,{x:a.x+Math.cos(d)*12,y:a.y+Math.sin(d)*12},3.95*speed)
+  a.act='逃跑';a.move=0
+ }else if(target){
+  a.act=fox?'追猎':'觅食';a.move=0
+  if(walk(a,target,(fox?5.15:3.25)*speed)<(fox?13:9)){
+   a.bites++;a.act='进食'
+   if(fox){
+    leave(w,s,target,i,true);a.en=Math.min(138,a.en+(has(w,7)?85:60));a.cdH=120;w.stats.hunt++
+    if(has(w,7))pay(w,4)
+    if(a.trait===4)sow(w,i,1,a)
+    event(w,i,a,'捕食','#ffdeb0','hunt')
+   }else{
+    target.v--;a.en+=has(w,6)?44:34
+    if(a.bites%2===0)s.litter.push({x:a.x,y:a.y,t:w.t})
+    if(a.trait===4&&rand(w)<.26)sow(w,i,1,a)
+    if(a.bites%2===0)event(w,i,a,'','#beff5c','bite')
+   }
+  }
+ }else{
+  if(--a.move<=0||!a.goal){a.goal=pos(w);a.move=24+pick(w,64)}
+  a.act=walk(a,a.goal,1.65*speed)<3?'歇息':'散步'
+ }
+}
+function tick(w){
+ if(w.done||w.offer)return
+ w.t++;let weather=sky(w)
+ if(w.t%40===0)pay(w,has(w,1)?2:1)
+ if(w.guide&&(!w.fruit||w.t>=w.fruit.until)){
+  let hero=find(w,w.guide)
+  if(hero)w.fruit={...pos(w,70),i:hero.i,until:w.t+80}
+ }
+ if(w.t%20===0)w.fx=w.fx.filter(f=>w.t-f.t<18)
+ let counts=w.isles.map(summary)
+ for(let [i,s] of w.isles.entries()){
+  if(s.rain)s.rain--;if(s.bell)s.bell--
+  for(let g of s.grass)if(g.v<3){
+   g.g+=s.rain?3.5:weather===1?2:weather===2?.13:weather===3?.54:1
+   if(g.g>=155){g.g-=155;g.v++}
+  }
+  while(s.litter.length&&w.t-s.litter[0].t>430)s.litter.shift()
+  if(s.litter.length&&s.mush.length){
+   s.rot+=s.mush.length*(has(w,3)?2:1)
+   if(s.rot>=49){
+    s.rot=0;s.litter.shift();w.stats.rot++
+    let n=has(w,3)?4:2;pay(w,n)
+    event(w,i,s.mush[w.stats.rot%s.mush.length],'+'+n,'#ffe66c','dew')
+    let g=s.grass.slice().sort((a,b)=>a.v-b.v)[0];if(g&&g.v<3)g.v++
+   }
+  }
+  for(let a of [...s.anim]){
+   if(!s.anim.includes(a)||a.last===w.t)continue
+   a.last=w.t;a.age++;a.cd--;a.cdH=Math.max(0,(a.cdH||0)-1)
+   a.en-=(a.k===3?.227:.253)*(a.trait===2?.75:a.trait===0?1.12:1)*(weather===3&&a.trait!==1&&!has(w,2)?1.65:1)
+   if(a.en<=0||a.age>1550){leave(w,s,a,i);continue}
+   if(a.trip){
+    let dest=a.trip.dest
+    a.trip.progress+=a.trait===3?.055:.036
+    if(a.trip.progress>=1){
+     let target=w.isles[dest],ok=target.anim.length<18
+     if(ok){
+      s.anim.splice(s.anim.indexOf(a),1);target.anim.push(a);w.stats.cross++;a.x*=-1
+      event(w,dest,a,'抵达','#fffbd8','land')
+     }
+     a.trip=null;a.move=0;a.wait=100
+    }
+    continue
+   }
+   think(w,s,a,i,weather,counts)
+   let rabbit=a.k===2
+   if(!a.trip&&a.en>=(rabbit?95:120)&&a.cd<=0&&a.age>=130&&s.anim.length<18&&
+     (rabbit?counts[i].r<14:counts[i].f<4&&counts[i].r>=3)){
+    a.en-=rabbit?49:54;a.cd=(rabbit?214:345)*(has(w,2)?.75:1)*(a.trait===2?1.2:1)
+    animal(w,i,a.k,a,a)
+   }
+  }
+ }
+ let L=levels[w.lv]
+ if(w.guide&&!find(w,w.guide)){
+  let heir=w.isles.flatMap(s=>s.anim).find(a=>a.parent===w.guide)
+  w.guide=heir?.id||0;w.aim=null;w.fruit=null
+ }
+ if(w.lv===7&&w.t%DAY===0){
+  let d=day(w)-1,v=stats(w),pass=trials(w,d).every(([k,n])=>v[k]>=n)
+  if(pass)pay(w,5)
+  else w.lives--
+  log(w,'第 '+d+' 天'+(pass?'通过，获赠 5 滴日露':'失守，剩余 '+w.lives+' 颗心'))
+  if(!w.lives)w.done='out'
+  else if(d>=4){
+   let i=pick(w,3),s=w.isles[i]
+   s.grass.forEach(g=>g.v=Math.max(0,g.v-Math.min(3,Math.floor(d/4))))
+   log(w,'季风吹走了'+names[i]+'的部分草叶')
+  }
+ }
+ if(L.days){
+  let v=stats(w)
+  w.hold=L.tasks.every(([key,n])=>v[key]>=n)?w.hold+1:0
+  if(w.hold>=L.hold*10)w.done='win'
+  else if(w.t>=L.days*DAY)w.done='lose'
+ }
+ if(!w.done&&w.t%DAY===0){
+  log(w,'迎来'+types[weather]+'天，'+weatherInfo[weather])
+  if((L.days||w.lv===7)&&day(w)%3===0&&w.perks.length<gifts.length){
+   let pool=gifts.map((_,j)=>j).filter(j=>!has(w,j));w.offer=[]
+   while(w.offer.length<3&&pool.length)w.offer.push(pool.splice(pick(w,pool.length),1)[0])
+  }
+ }
+}
+function stars(w){
+ if(w.done!=='win')return 0
+ let b=levels[w.lv].bonus
+ return 1+Number(!w.used)+Number(stats(w)[b[0]]>=b[1])
+}
+return {DAY,trials,climate,names,types,weatherInfo,traits,tools,gifts,levels,day,sky,create,summary,stats,find,cost,bridge,action,choose,tick,stars}
+})()
+if(typeof module!=='undefined')module.exports=Wild
+</script>
+<script>// 像素画布。地形、树木和天空在尺寸变化时重绘，动物与风、水逐帧绘制。
+const Art=(()=>{
+const round=Math.round, floor=Math.floor, sin=Math.sin, cos=Math.cos, pi=Math.PI
+let c,rng=1
+function target(ctx){c=ctx;c.imageSmoothingEnabled=false}
+function rand(){rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296}
+function n(v){return floor(rand()*v)}
+function pick(a){return a[n(a.length)]}
+function sheet(w,h){let k=document.createElement('canvas');k.width=w;k.height=h;target(k.getContext('2d'));return k}
+function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(round(x),round(y),round(w),round(h))}
+function dot(x,y,f){rect(x,y,1,1,f)}
+function oval(x,y,w,h,f){
+ w=Math.max(1,w);h=Math.max(1,round(h))
+ c.fillStyle=f
+ for(let i=-h;i<=h;i++){
+  let a=round(w*Math.sqrt(1-i*i/(h+.22)**2))
+  c.fillRect(round(x)-a,round(y)+i,a*2+1,1)
+ }
+}
+function line(x,y,X,Y,f,d=1){
+ let count=Math.ceil(Math.max(Math.abs(X-x),Math.abs(Y-y)))||1
+ for(let i=0;i<=count;i++)rect(x+(X-x)*i/count,y+(Y-y)*i/count,d,d,f)
+}
+function poly(p,f){
+ let ys=p.map(q=>q[1])
+ for(let y=Math.ceil(Math.min(...ys));y<=Math.max(...ys);y++){
+  let xs=[]
+  for(let j=0;j<p.length;j++){
+   let a=p[j],b=p[(j+1)%p.length]
+   if((a[1]>y)!=(b[1]>y))xs.push(a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]))
+  }
+  xs.sort((a,b)=>a-b)
+  for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j]+1,1,f)
+ }
+}
+const palettes=[
+ ['#153847','#155153','#197164','#32a45d','#74c743','#b4e355','#eff982'],
+ ['#583655','#983c67','#c95378','#ec7196','#ff98af','#ffc3cc','#fff1d0'],
+ ['#613445','#a64635','#d76a30','#ee8e24','#ffb728','#ffdd4d','#fffba0'],
+ ['#16394a','#18505b','#15645b','#1d8266','#46a759','#87c952','#c1e96a']
+]
+function tuft(x,y,R,p){
+ // Clusters of leaves with stepped highlights
+ for(let layer=0;layer<5;layer++){
+  let radius=R*(1-layer*.103),X=x-layer*.075*R,Y=y+R*(.21-layer*.16)
+  oval(X,Y,radius,radius*.64,p[layer])
+  for(let j=0;j<R*1.35;j++){
+   let a=rand()*pi*2,u=radius*(.79+rand()*.18)
+   oval(X+cos(a)*u,Y+sin(a)*u*.67,1+rand()*R*.18,1+rand()*R*.14,p[layer])
+  }
+ }
+ for(let j=0;j<R*3;j++){
+  let a=rand()*6.28,u=Math.sqrt(rand())*R*.93,dx=cos(a)*u,dy=sin(a)*u*.67
+  let col=p[Math.max(0,Math.min(6,round(3.7-dy/R*3-dx/R*.75+rand()*2-1)))]
+  rect(x+dx,y+dy,1+n(3),1+n(2),col)
+  if(n(3))rect(x+dx-1,y+dy+1,1+n(2),1,col)
+ }
+}
+function branch(x,y,X,Y,d){
+ line(x-d/2,y,X-d/2,Y,'#452c3d',d+1)
+ line(x-d/2+1,y,X-d/2+1,Y,'#78403e',Math.max(1,d*.72))
+ if(d>=4)line(x-d/2+1,y,X-d/2+1,Y,'#bf6b47',Math.max(1,d*.22))
+}
+function tree(x,y,t,sz=1){
+ let p=palettes[t]
+ function limb(a,b,d,e,g){branch(x+a*sz,y+b*sz,x+d*sz,y+e*sz,Math.max(1,round(g*sz)))}
+ oval(x,y+2,19*sz,4*sz,'#417743')
+ for(let j=0;j<6;j++)limb(0,-6,n(36)-18,n(6)-2,3)
+ limb(-1,-6,5,-23,13);limb(5,-23,-1,-49,10)
+ limb(4,-18,-16,-28,7);limb(-16,-28,-29,-47,5)
+ limb(-14,-28,-37,-32,4);limb(-37,-32,-45,-43,2)
+ limb(4,-28,20,-33,8);limb(20,-33,38,-54,4);limb(23,-36,46,-39,3)
+ limb(0,-40,-10,-60,6);limb(4,-32,16,-54,4)
+ for(let [a,b,r] of [[-41,-43,19],[41,-44,20],[-22,-55,25],[24,-59,24],[2,-71,24],[-36,-54,14],[42,-50,12],[-9,-45,17],[13,-53,18],[-11,-67,19],[6,-76,15]]){
+  tuft(x+a*sz,y+b*sz,r*sz,p)
+ }
+ for(let j=0;j<78;j++){
+  let a=n(100)-50
+  rect(x+a*sz,y+(-35+n(31))*sz,n(2)+1,1,p[3+n(4)])
+ }
+}
+function pine(x,y,h,p=palettes[3]){
+ rect(x-1,y-h+5,3,h-5,'#533640')
+ for(let j=0;j<4;j++){
+  let v=y-h*(.12+.19*j),w=h*(.23-j*.036)
+  for(let u=0;u<w*1.8;u++){
+   let d=round(w*(1-u/(1.8*w)))+.8*rand()
+   rect(x-d,v-u,2*d+1,1,p[1+(u>2?1:0)])
+   rect(x-d,v-u,d+rand()*2,1,p[u>3?4:3])
+   if(n(3)===0)rect(x-d,v-u,2,1,p[5])
+  }
+ }
+}
+function stone(x,y,w){
+ let h=w*(.5+rand()*.58)
+ oval(x,y,w+1,2,'#487d42')
+ poly([[x-w,y],[x-w*.8,y-h*.68],[x-w*.4,y-h],[x+w*.52,y-h*.84],[x+w,y],[x+w*.4,y+1]],'#435465')
+ poly([[x-w+1,y-1],[x-w*.77,y-h*.7],[x-w*.4,y-h],[x+w*.18,y-h*.9],[x+w*.1,y-h*.25],[x-w*.3,y]],'#79858a')
+ line(x-w*.65,y-h*.75,x+w*.28,y-h*.86,'#c2bc98',2)
+}
+function flowers(x,y,t){
+ let col=pick(['#fffdf2','#fffcd7','#ffc442',t===2?'#fc6c39':'#ff83a0','#fff'])
+ let h=2+n(4)
+ rect(x,y-h,1,h,'#438838');rect(x-1,y-h,3,1,col);rect(x,y-h-1,1,3,col);dot(x,y-h,'#ffb521')
+}
+function mill(x,y){
+ oval(x,y,20,3,'#64752f')
+ poly([[x-14,y],[x-9,y-33],[x+9,y-33],[x+14,y]],'#5e3840')
+ poly([[x-12,y-1],[x-8,y-31],[x+8,y-31],[x+12,y-1]],'#fff2bf')
+ poly([[x+3,y-1],[x+3,y-31],[x+8,y-31],[x+12,y-1]],'#d99760')
+ for(let j of [-4,-17,-29])rect(x-11,y+j,23,2,'#85433b')
+ rect(x-5,y-10,8,11,'#4c3540');rect(x-4,y-9,5,9,'#a45037')
+ rect(x-3,y-25,5,6,'#663b40');rect(x-2,y-24,3,4,'#ffb333')
+ poly([[x-15,y-29],[x,y-46],[x+15,y-29]],'#672e42')
+ poly([[x-12,y-31],[x,y-44],[x+12,y-31]],'#c33e36')
+ line(x-10,y-32,x,y-44,'#ff9450',2)
+ rect(x,y-52,1,9,'#653e34');rect(x+1,y-51,9,4,'#ff6644')
+}
+function blades(x,y,t){
+ for(let j=0;j<4;j++){
+  let a=t*.43+j*pi/2,m=cos(a),b=sin(a)
+  let p=(r,w)=>[x+r*m-b*w,y+r*b+m*w]
+  poly([p(6,0),p(25,0),p(25,6),p(8,4)],'#783d35')
+  poly([p(7,1),p(24,1),p(24,5),p(8,3)],'#fff6d8')
+  for(let h=10;h<=22;h+=6)line(...p(h,0),...p(h,4),'#d9a471')
+  line(x,y,...p(26,0),'#713b35',2)
+ }
+ oval(x,y,4,4,'#6c3240');oval(x,y,2,2,'#ffbf3a')
+}
+function makeIsland(i){
+ rng=9746+523*i
+ let k=sheet(278,294),R=114,F=[-36,43,45][i],sh=['#162f44','#253652','#393857','#584659','#805053','#a76753','#c47f55']
+ c.translate(139,161)
+ // Irregular basalt columns, mossy ledges and tapering shards
+ function rim(x){return round(35*Math.sqrt(Math.max(0,1-x*x/(R*R)))+1.75*sin(x*.13)+1.3*sin(x*.29+i)+sin(x*.61))}
+ for(let x=-R;x<R;){
+  let width=Math.min(R-x,7+n(13)),u=x+width/2
+  let y=rim(u)-8,len=8+(1-Math.abs(u/R))*(45+n(37))+n(14)
+  let d=round(u*.06)
+  let b=1+n(3)
+  poly([[x-2,y-5],[x+width+2,y-6],[x+width-d,y+len*.79],[x+width/2-d,y+len+3],[x-d,y+len*.69]],sh[0])
+  poly([[x,y],[x+width-1,y],[x+width-1-d,y+len*.75],[x+width/2-d,y+len],[x-d,y+len*.63]],sh[b])
+  poly([[x,y],[x+width*.5,y],[x+width*.4-d,y+len*.47],[x-d,y+len*.65]],sh[b+2])
+  poly([[x+width*.5-d,y+len*.47],[x+width-d,y+len*.32],[x+width-d,y+len*.75],[x+width*.45-d,y+len*.99]],sh[1])
+  for(let j=0;j<17;j++)rect(x+n(width)-d*.5,y+n(len*.65),1+n(3),1+n(4),sh[1+n(4)])
+  x+=width
+ }
+ for(let x=-R;x<=R;x++){
+  let y=rim(x)
+  rect(x,y-7,1,20+n(5),'#443745')
+  rect(x,y,1,14+n(7),pick(['#915244','#9a553e','#ae6441']))
+  rect(x,y,1,10+n(4),'#224c3e')
+  rect(x,y,1,7+n(4),'#398341')
+  rect(x,y,1,4+n(3),'#83c42c')
+ }
+ for(let j=0;j<64;j++){
+  let x=n(213)-106,y=rim(x)+n(8),h=5+n(12)+(n(6)===1?24:0)
+  if(Math.abs(x-F)<11)continue
+  line(x,y,x-1,y+h,'#1b4a40')
+  for(let v=0;v<h;v+=2){
+   let b=pick(['#195645','#247745','#479638','#7bb633'])
+   rect(x+n(5)-3,y+v,2+n(3),2,b)
+   if(n(4)===0)dot(x-1,y+v,'#bfde36')
+  }
+ }
+ for(let x=-R;x<=R;x++){
+  let y=rim(x),back=-round(34*Math.sqrt(1-(x/R)**2))+round(sin(x*.21)*1.5)
+  rect(x,back,1,y-back+1,i===2?'#b4ce42':'#93d643')
+  rect(x,y-2,1,3,'#d4ee59')
+ }
+ for(let j=0;j<1100;j++){
+  let a=rand()*6.28,u=Math.sqrt(rand())*.95,x=u*R*cos(a),y=u*34*sin(a)
+  let col=pick(i===2?['#d9dc44','#a6c23a','#eef063','#9aba39','#c8d33c']:['#86ca36','#b0e249','#7bc139','#c3ea55','#9ddd3b'])
+  rect(x-2,y,2+n(6),1+n(2),col)
+  if(!n(5)){rect(x,y-2,1,2,'#66ad36');dot(x+1,y-1,'#f9f777')}
+ }
+ for(let j=0;j<18;j++){
+  let x=n(200)-100,y=-rim(x)+3
+  tuft(x,y,6+n(8),palettes[3])
+ }
+ if(i===0){
+  pine(-78,-17,63);pine(-18,-27,47);pine(23,-28,49);pine(42,-24,36);pine(76,-15,40)
+  tree(-44,-15,0,1.01)
+  pine(-92,-8,36);pine(61,-18,55)
+ }else if(i===1){
+  pine(-81,-16,43);pine(-71,-20,31);pine(69,-20,43);pine(85,-14,55)
+  tree(-7,-22,1,1.03)
+  // rope and hanging lanterns
+  for(let j=0;j<2;j++){
+   let x=[-42,24][j],y=-48+j*3
+   rect(x,y-12,1,13,'#6c393c');rect(x-2,y,5,7,'#ac3344');rect(x-3,y+1,7,5,'#ff6742')
+   rect(x-2,y+1,3,4,'#ffd252');rect(x,y+7,1,4,'#ec5e36')
+  }
+ }else{
+  pine(-82,-11,44);pine(17,-24,48);pine(88,-12,52)
+  tree(49,-17,2,.95)
+  mill(-40,-23)
+ }
+ for(let j=0;j<12;j++){
+  let x=n(208)-104,y=-rim(x)*.84
+  if(i===2&&Math.abs(x+40)<18)continue
+  if(n(2))stone(x,y,4+n(6));else tuft(x,y,6+n(7),palettes[n(2)?0:3])
+ }
+ let y=rim(F)
+ for(let j=0;j<4;j++)oval(F+sin(j)*4,y-1-j*3,11-j,4,['#bcf5a0','#3ba8ba','#39d3d6','#6efaf0'][j])
+ for(let j=0;j<7;j++)rect(F-7+n(12),y-n(10),3,1,'#d6ffff')
+ for(let j=0;j<58;j++){
+  let x=n(213)-106,h=rim(x)
+  if(Math.abs(x-F)<14)continue
+  let y=(n(3)?1:-1)*(h-1-n(6))
+  if(n(7)===1)stone(x,y,2+n(4))
+  else {for(let b=0;b<3;b++)flowers(x+n(7)-3,y+n(4)-2,i)}
+ }
+ for(let x of [-100,93,F-15,F+14]){
+  let y=rim(x)-1
+  tuft(x,y,5+n(4),palettes[0])
+ }
+ return {k,F,y}
+}
+
+function cloud(x,y,r,colors){
+ let balls=Array.from({length:15},()=>[n(100)*.02-1,rand()*.15,rand()*.21+.15])
+ for(let z=0;z<3;z++){
+  for(let [u,v,d] of balls)oval(x+u*r,y-r*(.22*(1-u*u)+v+z*.05),r*d,r*d*(.94-z*.13),colors[z])
+  oval(x,y-r*(.115+z*.06),r*(1.15-.05*z),r*(.16-z*.03),colors[z])
+ }
+}
+function distant(x,y,s,f){
+ let w=s*1.8
+ poly([[x-w,y],[x-w*.8,y+5],[x-s*.4,y+s*.74],[x,y+s],[x+s*.5,y+s*.65],[x+w,y]],f)
+ for(let i=0;i<13;i++){
+  let u=(rand()-.5)*w*1.72
+  oval(x+u,y,s*.32,s*rand()*.45,f)
+ }
+ for(let j of [-.75,-.37,.26,.69]){
+  let u=x+s*j,h=rand()*s
+  rect(u,y-h-3,s*.2,h+3,f);rect(u-1,y-h-4,s*.2+2,2,f)
+ }
+ rect(x-s*.8,y+s*.2,2,s*1.28,'#defffa99');rect(x-s*.65,y+s*.4,1,s*1.67,'#defffa99')
+}
+function backdrop(W,H){
+ let k=sheet(W,H);rng=513
+ let g=c.createLinearGradient(0,0,0,H)
+ ;['#419fe5','#73d3fa','#a8ecfa','#ffefca','#a5d8ec','#529fcd'].forEach((v,j)=>g.addColorStop([0,.26,.46,.67,.83,1][j],v))
+ rect(0,0,W,H,g)
+ for(let j=0;j<52;j++)rect(n(W),n(H*.51),n(35)+5,1+n(2),'#edfffd40')
+ for(let j=0;j<7;j++)cloud((j+rand())*W/7,H*(.18+rand()*.31),20+n(45),['#aee5fb','#c1f1ff','#efffff'])
+ for(let j=0;j<3;j++)distant(W*[.055,.297,.753][j],H*[.42,.29,.32][j],10+4*j,j===0?'#7dc3db':'#80c6dc')
+ for(let j=0;j<10;j++)cloud(W*(j+rand())/9,H*(.56+rand()*.19),65+n(55),['#badcf0','#e2f5fc','#fffbea'])
+ for(let layer=0;layer<3;layer++){
+  let p=['#98cee2','#74b8d5','#478cb6'][layer],q=['#bbe4eb','#95d3e2','#72bad4'][layer]
+  for(let j=0;j<12;j++){
+   let x=W*(j+rand())/11,h=(.55+layer*.112+rand()*.23)*H,r=28+n(68)
+   poly([[x-r,H],[x-r*.58,h+26],[x-r*.3,h+16],[x-r*.24,h+6],[x,h],[x+r*.23,h+8],[x+r*.41,h+22],[x+r,H]],p)
+   poly([[x-r,H],[x-r*.58,h+26],[x-r*.3,h+16],[x-r*.24,h+6],[x,h],[x-8,h+16],[x-r*.23,h+27]],q)
+  }
+  for(let j=0;j<11;j++)cloud((j+rand())*W/10,H*(.82+.126*layer+rand()*.1),55+n(72),[['#a2d8f2','#c3eafa','#fff9e9'],['#85bfed','#c3e8ff','#edfcfe'],['#729eda','#9dcdf4','#d4edff']][layer])
+ }
+ for(let j=0;j<5;j++){
+  let x=.1*W+n(W*.6),d=n(55)+10
+  poly([[x,0],[x+d,0],[x+d-H*.68,H],[x-H*.68,H]],'#fffbd515')
+ }
+ return k
+}
+function fall(x,y,t,height){
+ for(let j=0;j<height;j++){
+  let w=round(9-j*.029+sin(j*.2+t)*.75)
+  let u=sin(j*.08-t*1.4)*.8
+  if(w<=1)break
+  c.globalAlpha=Math.max(0,1-(j/height)**2)
+  rect(x-w+u,y+j,w*2,1,'#239fc8')
+  rect(x-w+u+1,y+j,w*1.54,1,'#40dadd')
+  rect(x-w+u-1,y+j,2,1,'#c9ffea')
+  rect(x+w-2+u,y+j,2,1,'#91f8fc')
+  if(j<5)rect(x-w+u,y+j,w*1.7,1,j<2?'#efffff':'#85f9f1')
+ }
+ for(let j=0;j<36;j++){
+  let h=(t*(41+(j%5)*9)+j*27)%height
+  c.globalAlpha=Math.max(0,1-h/height)
+  rect(x+((j*7)%20)-10+sin(h*.084-t),y+h,1+j%2,2+j%8,'#ecffff')
+ }
+ c.globalAlpha=1
+}
+
+const animalPics=[
+[
+'      ##   ##',
+'     #ww# #ww#',
+'     #wp# #wp#',
+'      #wp##wp#',
+'      #ww#ww#',
+'    ###wwwww##',
+'  ##wwwwwwwwww#',
+' #wwwwwwwwwwwww#',
+' #wwwwwwwww#www#',
+'##wwwwwwwww#wpr#',
+'#wqwwwwwwppwww#',
+' ##qqwwwwwwqq#',
+'  #qqqqqqqqq#',
+'  ##ww##ww##',
+'   ###  ##'
+],[
+'           #    #',
+'          #o#  #o#',
+'         #orp##pro#',
+' ###     #roooooor#',
+'#wwr#    #ooooohho#',
+'#wwwr#  #ohoooooooo#',
+' #woor###ooo#oowoow#',
+' #oooooorrwo#owww##',
+'  #roooooowwwwwww#',
+'   ##roooorwwwww#',
+'    #rroooorww##',
+'     #rrrrrrr#',
+'     #r#   #r#',
+'     ###   ###'
+]]
+const color=['#ed9551','#50c5f7','#86d94c','#c394ff','#ff79ab']
+function sprite(k,x,y,t=0,dir=1,trait=2,walk=false){
+ x=round(x);y=round(y)
+ if(k===2||k===3){
+  let fox=k===3,pic=animalPics[k-2],pal={'#':'#36263a',w:'#fffce5',q:'#d9c4ab',p:'#ff9997',o:'#ff8529',r:'#c64121',h:'#ffcc62'}
+  let jump=walk?round(Math.abs(sin(t*11))*(fox?2:4)):0
+  for(let j=0;j<pic.length;j++){
+   let row=pic[j]
+   for(let i=0;i<row.length;i++){
+    let a=row[i]
+    if(a===' ')continue
+    let ink=pal[a]
+    if(a==='w'&&(fox?i<4&&j<=5:j<=2))ink=color[trait]
+    if(a==='#'&&sin(t*1.7)>.985&&j===(fox?7:8)&&i===(fox?12:11))ink=fox?pal.o:pal.w
+    let foot=j>11&&walk?round(sin(t*12)*(i<8?1:-1)):0
+    dot(x+dir*(i-(fox?10:8)+foot),y+j-pic.length-jump,ink)
+   }
+  }
+ }else if(k===4){
+  rect(x-3,y-8,7,9,'#442845');rect(x-2,y-7,5,7,'#ffc28f');rect(x-1,y-7,3,7,'#fff0ba')
+  oval(x,y-7,8,3,'#382547');oval(x,y-9,7,5,'#382547')
+  oval(x,y-9,6,4,'#8742c1');oval(x,y-8,7,2,'#7334a2')
+  rect(x-6,y-7,13,2,'#ffc4e5')
+  oval(x-2,y-11,3,2,'#da87fb');rect(x-4,y-12,2,2,'#fff4fa');rect(x+2,y-10,2,2,'#fff4fa')
+  rect(x-6,y-9,2,1,'#fff');dot(x+4,y-6,'#fff')
+ }else if(k===1){
+  for(let j of [-1,1,0]){
+   let u=x+j*4,m=y-(j===0?9:5)
+   line(x-1,y-1,u,m,'#174737',3)
+   oval(u,m,3,3,'#174737')
+   oval(u,m,2,2,j===0?'#9bed25':'#3fc83f')
+   rect(u-1,m-2,2,2,'#eaff63')
+   line(x,y-1,u,m+1,'#84da1f')
+  }
+  rect(x-2,y-1,5,2,'#305438')
+ }else if(k===5){
+  oval(x,y-11,9,4,'#2b4567');oval(x,y-14,5,5,'#2b4567')
+  oval(x,y-11,8,3,'#82c6f8');oval(x,y-14,4,4,'#f4ffff');oval(x-4,y-12,3,2,'#f4ffff');oval(x+4,y-12,3,2,'#f4ffff')
+  for(let j of [-5,0,5]){line(x+j,y-5,x+j-2,y-2,'#1c4975',2);line(x+j,y-5,x+j-2,y-2,'#69eaff')}
+ }else if(k===6){
+  rect(x-1,y-20,3,5,'#704630');rect(x-2,y-5,5,5,'#963343');rect(x-1,y-5,3,4,'#ff6158')
+  poly([[x-8,y-6],[x-5,y-10],[x-4,y-15],[x,y-17],[x+4,y-15],[x+5,y-10],[x+8,y-6],[x+8,y-4],[x-8,y-4]],'#653835')
+  oval(x,y-11,4,4,'#ea8925');rect(x-4,y-11,9,5,'#f7a720')
+  rect(x-3,y-13,3,6,'#fff893');rect(x-6,y-7,13,2,'#ffdc47')
+ }else if(k===7){
+  poly([[x,y-17],[x-6,y-8],[x-6,y-4],[x-3,y],[x+3,y],[x+6,y-4],[x+6,y-8]],'#834628')
+  poly([[x,y-15],[x-5,y-7],[x-4,y-3],[x,y-1],[x+4,y-3],[x+5,y-7]],'#ffad11')
+  oval(x,y-7,4,4,'#ffdd29');rect(x-3,y-8,2,4,'#ffffbd');dot(x+1,y-4,'#fff')
+ }else if(k===8){
+  oval(x,y-10,6,6,'#e78f22')
+  for(let i=0;i<8;i++)line(x+cos(i*pi/4)*8,y-10+sin(i*pi/4)*8,x+cos(i*pi/4)*10,y-10+sin(i*pi/4)*10,'#ffb021',2)
+  oval(x,y-11,5,5,'#ffcf2c');oval(x-1,y-12,3,3,'#fff378')
+ }else if(k===9){
+  poly([[x-10,y-8],[x+10,y-8],[x,y]],'#6c4134')
+  oval(x,y-8,10,3,'#226345');oval(x,y-9,9,2,'#a8e83b');rect(x-1,y-17,2,8,'#663b31')
+  oval(x,y-18,7,4,'#1b6540');oval(x,y-20,6,4,'#7ac834');oval(x-2,y-21,3,2,'#d4ff66')
+  rect(x+3,y-9,3,8,'#53ccf8');rect(x+3,y-9,1,10,'#edffff')
+ }else if(k===0){
+  line(x+2,y-7,x+8,y-1,'#422f39',4);line(x+2,y-7,x+8,y-1,'#e5933d',2)
+  oval(x-2,y-12,8,8,'#46353b');oval(x-2,y-12,7,7,'#ffd672')
+  oval(x-2,y-12,5,5,'#2a606e');oval(x-2,y-12,4,4,'#61d4e2');rect(x-5,y-14,3,2,'#fff')
+ }else if(k===11){
+  for(let j=0;j<6;j++){
+   let a=j*pi/3
+   line(x,y-10,x+cos(a)*9,y-10+sin(a)*9,'#90ebff',2)
+   for(let b of [-1,1])line(x+cos(a)*5,y-10+sin(a)*5,x+cos(a+b*.39)*8,y-10+sin(a+b*.39)*8,'#e5faff')
+  }
+ }else if(k===12){
+  for(let i=0;i<3;i++){
+   let Y=y-15+i*5
+   rect(x-10+i*2,Y,15,2,'#bdf5f5')
+   rect(x+4+i*2,Y-2,2,3,'#bdf5f5')
+   rect(x+2+i*2,Y-3,3,2,'#bdf5f5')
+  }
+ }else if(k===13){
+  oval(x,y-11,9,9,'#ed6b2c');oval(x,y-11,7,7,'#ffc034')
+  line(x+1,y-18,x-3,y-11,'#b44625',2);line(x-3,y-11,x+2,y-11,'#b44625',2);line(x+2,y-11,x-1,y-5,'#b44625',2)
+ }else if(k===10){
+  rect(x-9,y-15,19,15,'#422e33');rect(x-8,y-17,17,15,'#c07537')
+  rect(x-6,y-15,13,11,'#72413a');rect(x-8,y-15,2,12,'#ffbf50')
+  rect(x-8,y-3,16,2,'#ffe7a3');rect(x-1,y-13,3,7,'#ffe796');rect(x-3,y-11,7,3,'#ffe796')
+ }
+}
+function icon(k){
+ let old=c,p=sheet(26,26)
+ sprite(k,12,k===9?25:22,0,1,k===3?0:2)
+ c=old;return p.toDataURL()
+}
+let W,H,z,islands=[],skyimg,view,tiles,canvas
+function resize(el){
+ canvas=el
+ let ratio=el.clientWidth/el.clientHeight
+ W=round(Math.max(640,405*ratio));H=round(W/ratio)
+ if(ratio<=1.2){W=480;H=round(W/ratio)}
+ el.width=W;el.height=H
+ let portrait=ratio<=1.2
+ z=portrait?Math.min(.93,H/740):Math.min(1.22,W/757,H/390)
+ let gap=portrait?W*.245:Math.min(W*.327,251*z)
+ islands=[0,1,2].map(i=>({
+  x:round(W/2+(i-1)*gap),y:round(H*(portrait?(i===1?.37:.681):(i===1?.443:i===0?.597:.577))),
+  s:z*(i===1?1.07:1)
+ }))
+ skyimg=backdrop(W,H)
+ tiles=tiles||[0,1,2].map(makeIsland)
+ view=el.getContext('2d')
+ target(view)
+}
+function point(i,x=0,y=0){
+ let s=islands[i]
+ return {x:s.x+x*s.s*1.04,y:s.y+y*s.s*.302}
+}
+function local(i,x,y){
+ let s=islands[i]
+ return {x:(x-s.x)/s.s/1.04,y:(y-s.y)/s.s/.302}
+}
+function islandAt(x,y){
+ for(let i of [1,0,2]){
+  let p=local(i,x,y)
+  if(Math.hypot(p.x,Math.min(0,p.y)*.29+Math.max(0,p.y)*.49)<111)return {i,p}
+ }
+}
+function link(j,u){
+ let a=point(j,94),b=point(j+1,-94)
+ if(W/H<=1.2){
+  a=point(j,j===0?55:85,j===0?-61:34)
+  b=point(j+1,j===0?-85:-55,j===0?34:-61)
+ }
+ return {x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u+sin(pi*u)*8*z}
+}
+function animalPoint(i,a){return a.trip?link(Math.min(i,a.trip.dest),a.trip.dest>i?a.trip.progress:1-a.trip.progress):point(i,a.x,a.y)}
+function animalAt(w,x,y){
+ let best,d=16*z
+ w.isles.forEach((s,i)=>s.anim.forEach(a=>{
+  let p=animalPoint(i,a),v=Math.hypot(p.x-x,p.y-y-8*z)
+  if(v<d){d=v;best={a,i}}
+ }))
+ return best
+}
+function drawBridge(j,on){
+ let p=link(j,0),b=link(j,1),count=Math.ceil(Math.hypot(p.x-b.x,p.y-b.y)/5)
+ for(let r=0;r<=count;r++){
+  let u=r/count,q=link(j,u)
+  if(on){
+   line(p.x-3,p.y-7,q.x-3,q.y-7,'#4d5732',2)
+   rect(q.x-5,q.y,11,4,'#653d36');rect(q.x-4,q.y,9,2,'#daa658')
+   if(r%3===0){rect(q.x-4,q.y-9,2,10,'#714331');rect(q.x-5,q.y-9,4,2,'#9cca33')}
+   line(p.x+4,p.y+2,q.x+4,q.y+2,'#387332',2)
+  }else{rect(q.x-1,q.y-1,3,3,'#21596390');rect(q.x-1,q.y-1,2,2,'#ffffe7')}
+  p=q
+ }
+}
+function island(i,t){
+ let a=islands[i],{k,F,y}=tiles[i]
+ c.save()
+ c.translate(a.x,a.y);c.scale(a.s,a.s)
+ c.drawImage(k,-139,-161)
+ if(i===2)blades(-40,-55,t)
+ fall(F,y-2,t+i,142)
+ c.restore()
+}
+
+function obj(i,p,k,sc,t,a){
+ c.save();c.translate(round(p.x),round(p.y));c.scale(sc,sc)
+ oval(0,0,k===1?5:8,2,'#2e52277d')
+ if(a){
+  sprite(k,0,0,t+a.id,a.dir,a.trait,a.moving||a.trip)
+  if(a.en<26){
+   rect(-1,-23,3,6,'#8b3037');rect(-1,-16,3,3,'#8b3037');rect(0,-22,1,4,'#fff5bd');dot(0,-15,'#fff5bd')
+  }
+ }else sprite(k,0,0,t)
+ c.restore()
+}
+function rain(i,t,weather){
+ let a=islands[i],snow=weather===3
+ for(let j=0;j<90;j++){
+  let x=a.x+((j*71)%246-123)*a.s,y=a.y+(((j*19+t*(snow?19:90))%118)-97)*a.s
+  if(snow)rect(x+3*sin(t+j),y,2,2,'#fffdf8')
+  else line(x,y,x-1,y+4,'#defdffb5')
+ }
+}
+let lastPos=new Map(),lastTime=0
+function render(w,t,hover,k,focus,running){
+ let prev=lastPos;lastPos=new Map()
+ let mix=running?1-Math.exp(-24*(t-lastTime)):1
+ lastTime=t
+ target(view);c.drawImage(skyimg,0,0)
+ let weather=Wild.sky(w)
+ for(let j=0;j<9;j++){
+  let x=(W+100)-(t*9+j*237)%(W+140),y=H*(.16+(j*7%10)*.039)+sin(t*.8+j)*4
+  for(let d of [-1,1])line(x,y,x+4*d,y-1.2+sin(t*4+j)*1.5,'#416b88')
+ }
+ for(let j of [0,1,2])island(j,t)
+ for(let j of [0,1])drawBridge(j,w.links&(1<<j))
+ for(let i=0;i<3;i++){
+  let s=w.isles[i],a=islands[i],d=a.s
+  if(hover?.i===i){
+   c.save();c.strokeStyle='#ffffc7bd';c.lineWidth=1.6;c.setLineDash([5,3])
+   c.beginPath();c.ellipse(a.x,a.y,111*d,35*d,0,0,pi*2);c.stroke();c.restore()
+  }
+  for(let g of s.grass){
+   let p=point(i,g.x,g.y)
+   if(g.v)obj(i,p,1,d*(.54+g.v*.173),t)
+   else {rect(p.x-3,p.y,6,1,'#845531');rect(p.x,p.y-2,2,2,'#ba822f')}
+  }
+  for(let g of s.litter.slice(-8)){
+   let p=point(i,g.x,g.y)
+   rect(p.x-2,p.y-2,5,3,'#905138');rect(p.x-1,p.y-3,3,2,'#da8832')
+  }
+  for(let m of s.mush)obj(i,point(i,m.x,m.y),4,d*1.05,t)
+  for(let b of s.anim.slice().sort((a,b)=>a.y-b.y)){
+   let p=animalPoint(i,b),prior=prev.get(b)
+   if(prior&&Math.hypot(prior.x-p.x,prior.y-p.y)<36*z){
+    p.x=prior.x+(p.x-prior.x)*mix;p.y=prior.y+(p.y-prior.y)*mix
+   }
+   lastPos.set(b,p)
+   if(focus===b.id){
+    let x=p.x,y=p.y-29*d+sin(t*6)*2
+    poly([[x-5,y-3],[x+5,y-3],[x,y+2]],'#543b35')
+    poly([[x-3,y-2],[x+3,y-2],[x,y+1]],'#fff272')
+   }
+   obj(i,p,b.k,d*(b.age<75?.96:1.33),running?t:w.t*.1,b)
+  }
+  if(w.fruit?.i===i&&w.guide){
+   let p=point(i,w.fruit.x,w.fruit.y),y=p.y-9+2*sin(t*5)
+   oval(p.x,p.y,9,3,'#f2f98e80')
+   oval(p.x,y,10,10,'#fff38770')
+   sprite(7,p.x,y+6)
+   rect(p.x-7,y-9,5,1,'#fff');rect(p.x-5,y-11,1,5,'#fff')
+  }
+  if(s.bell){sprite(6,a.x+sin(t*5)*3,a.y-39);oval(a.x,a.y-34,13,1,'#fff7a9')}
+  if(s.rain||weather===1||weather===3)rain(i,t,s.rain?1:weather)
+ }
+ let a=islands[1]
+ for(let j=0;j<50;j++){
+  let u=(t*.097+j*.251)%1
+  let x=a.x+(-52+(j*17)%90+sin(j+t*1.1)*8+u*54)*z
+  let y=a.y+(-69+u*122)*z
+  rect(x,y,1+round(Math.abs(cos(t*2+j))),1,j%3?'#ffb2cf':'#fff5ed')
+ }
+ for(let i=0;i<36;i++){
+  let x=(i*159+t*3)%W,y=H*.42+(i*137)%(H*.5)+sin(i+t)*5
+  let f=sin(i+t*1.65)
+  if(f>.42){dot(x,y,'#ffffab');if(f>.95){rect(x-1,y,3,1,'#ffffc1');rect(x,y-1,1,3,'#ffffb7')}}
+ }
+ let u=w.t%Wild.DAY/Wild.DAY
+ if(u>.73)rect(0,0,W,H,'rgba(255,114,54,'+(.21*sin((u-.73)*pi/.27))+')')
+ if(weather!==0)rect(0,0,W,H,['','#16639b25','#ff991522','#87bbff40','#50ffd310'][weather])
+ for(let f of w.fx){
+  let dt=(w.t-f.t)/12
+  if(dt>1)continue
+  let p=point(f.i,f.x,f.y)
+  c.globalAlpha=Math.min(1,2-2*dt)
+  for(let i=0;i<6;i++)rect(p.x+cos(i*2)*dt*14,p.y+sin(i*2)*dt*8-dt*13,2,2,f.color)
+  if(f.msg&&f.kind!=='plant'){
+   c.font='bold '+Math.max(9,round(9*z))+'px Microsoft YaHei, sans-serif';c.textAlign='center';c.lineWidth=2;c.strokeStyle='#203c3f';c.fillStyle=f.color
+   c.strokeText(f.msg,p.x,p.y-18-14*dt);c.fillText(f.msg,p.x,p.y-18-14*dt)
+  }
+  c.globalAlpha=1
+ }
+ if(hover&&k&&hover.raw){
+  c.globalAlpha=.78;sprite(k,hover.raw.x,hover.raw.y,t);c.globalAlpha=1
+ }
+}
+function xy(e){
+ let r=canvas.getBoundingClientRect()
+ return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}
+}
+function percent(p){return {x:p.x*100/W+'%',y:p.y*100/H+'%'}}
+return {resize,icon,render,xy,percent,animalAt,islandAt,link,point,animalPoint,color}
+})()
+</script>
+<script>(()=>{
+'use strict'
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
+const E=Wild,A=Art,canvas=$('#land'),cache={},prefix='windrest:v001:',el=$('#modal')
+const svg={
+ play:'<path fill="currentColor" d="M6 4L20 12 6 20Z"/>',
+ pause:'<path stroke-width="4" d="M8 5V19M16 5V19"/>',
+ plus:'<path stroke-width="3" d="M12 4V20M4 12H20"/>',
+ cut:'<path d="M5 6L19 18M5 18L19 6"/>',
+ sound:'<path d="M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16 M19 5Q25 12 19 19"/>',
+ mute:'<path d="M3 9H7L12 5V19L7 15H3Z M16 9L22 15M22 9L16 15"/>',
+ gear:'<path d="M10 2H14L15 5L17 6L20 5L22 9L20 11V13L22 15L20 19L17 18L15 19L14 22H10L9 19L7 18L4 19L2 15L4 13V11L2 9L4 5L7 6L9 5Z"/><circle cx="12" cy="12" r="3"/>',
+ flag:'<path d="M5 21V4Q8 1 13 4Q17 6 21 3V14Q17 16 13 14Q8 11 5 14" fill="currentColor"/>',
+ back:'<path d="M3 4V10H9 M3 10A9 9 0 1 1 5 18"/>'
+}
+function icon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+svg[k]+'</svg>'}
+function src(k){return cache[k]??(cache[k]=A.icon(+k))}
+function pic(k){return '<img alt="" src="'+src(k)+'">'}
+function bar(n,d){return '<div class="meter"><b style="width:'+Math.max(0,Math.min(100,n/d*100))+'%"></b></div>'}
+function stars(n){return '<span class="stars">'+'★'.repeat(n)+'☆'.repeat(3-n)+'</span>'}
+function btn(act,label,on=false){return '<button data-act="'+act+'" class="btn '+(on?'primary':'')+'">'+label+'</button>'}
+function put(selector,html){
+ let node=$(selector)
+ if(node._last!==html){node.innerHTML=html;node._last=html}
+}
+let w,L,speed=1,paused=true,started=false,tool=0,hover=null,focus=0,inspect=-1,drag=null,dialog='',hoverHint='',toastTimer
+let record=0,keys=new Set()
+let audio,sound=true,storeOK=true,scores={},lastDay=null,today=null,history=[],acc=0
+function read(key){
+ try{return JSON.parse(localStorage.getItem(prefix+key))}catch{return null}
+}
+function write(key,value){
+ try{localStorage.setItem(prefix+key,JSON.stringify(value))}catch{
+  if(storeOK)toast('本地存储不可用，进度仅在本次打开时有效')
+  storeOK=false
+ }
+}
+function save(){
+ write('profile',{scores,sound,record,current:w.lv})
+ write('slot'+w.lv,{w,started,today,lastDay,history})
+}
+function ding(kind=0){
+ if(!sound)return
+ try{
+  audio=audio||new AudioContext()
+  if(audio.state==='suspended')audio.resume()
+  let list=[[659],[523,784],[880,1175],[392,523,659,784,1047],[392,330,262],[587,880,784],[330,494],[392,587,880],[294,392,494]][kind]
+  list.forEach((f,i)=>{
+   let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.105
+   o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.00001,t);g.gain.exponentialRampToValueAtTime(.062,t+.014);g.gain.exponentialRampToValueAtTime(.00001,t+.48)
+   o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.49)
+  })
+ }catch{}
+}
+function toast(s){
+ let e=$('#toast');clearTimeout(toastTimer);e.hidden=false;e.textContent=s
+ toastTimer=setTimeout(()=>e.hidden=true,2150)
+}
+function resize(){
+ let W=innerWidth,H=innerHeight,portrait=W/H<=1.2
+ document.documentElement.style.setProperty('--scale',portrait?Math.min(1.07,W/562,H/765):Math.min(1.28,W/1370,H/790))
+ A.resize(canvas)
+ all('.bridge').forEach((b,j)=>{let p=A.percent(A.link(j,.5));b.style.left=p.x;b.style.top=p.y})
+}
+function sample(){
+ let s=E.stats(w);history.push([w.t,s.leaf,s.r,s.f,s.m])
+ if(history.length>190)history.shift()
+}
+function load(lv,fresh=false){
+ clearTimeout(toastTimer);$('#toast').hidden=true;keys.clear()
+ let data=fresh?null:read('slot'+lv)
+ L=E.levels[lv]
+ if(data?.w?.lv===lv&&data.w.isles?.length===3){
+  ;({w,started,today,lastDay,history}=data)
+ }else{
+  w=E.create(lv,lv>=6?Math.floor(Math.random()*1e7):713+lv*97)
+  started=false;history=[];sample();today=JSON.stringify(w);lastDay=null
+ }
+ paused=true;speed=1;acc=0
+ tool=0;focus=0;inspect=-1;hover=null;drag=null
+ initTools();closeDialog();update();save()
+ if(w.offer)gifts()
+ if(w.done)result()
+}
+function initTools(){
+ $('#tools').innerHTML=E.tools.map(([label],i)=>'<button class="tool" data-tool="'+i+'" aria-label="'+label+'"><b>'+(i+1)+'</b>'+pic(i)+'<span class="flex">'+label+(i&&E.cost(w,i)?pic(7)+E.cost(w,i):'')+'</span></button>').join('')
+}
+function begin(){
+ if(!started){started=true;paused=false}
+}
+function toggle(force){
+ if(w.offer||w.done||dialog)return
+ started=true;paused=force??!paused;acc=0
+ if(paused)save()
+ update()
+}
+function setTool(k){
+ w.guide=0;w.aim=null;keys.clear()
+ tool=k;inspect=-1;focus=0;hoverHint='';update()
+}
+function taskRows(s){
+ if(w.lv===7)return E.trials(w).map(([key,n,name])=>'<div class="goal '+(s[key]>=n?'good':'')+'"><i></i>'+name+'<strong>'+s[key]+' / '+n+'</strong></div>').join('')+'<div class="small">日落检查 · 还剩 '+Math.ceil((E.DAY-w.t%E.DAY)/10)+' 秒</div>'
+ if(!L.days)return '<div class="goal">最高世代<strong>第 '+s.gen+' 代</strong></div><div class="goal">性状多样性<strong>'+s.div+' / 5</strong></div>'
+ return L.tasks.map(([key,n,name])=>'<div class="goal '+(s[key]>=n?'good':'')+'"><i></i>'+name+'<strong>'+s[key]+' / '+n+'</strong></div>').join('')+
+ '<div class="flex small">'+bar(w.hold,L.hold*10)+'保持 '+Math.floor(w.hold/10)+' / '+L.hold+' 秒</div>'
+}
+function hint(s){
+ if(hoverHint)return hoverHint
+ if(w.guide){
+  let a=E.find(w,w.guide)?.a
+  return '<b>'+E.tools[a.k][0]+' #'+a.id+' · 体力 '+Math.ceil(a.en)+'</b>　点地面或按方向键移动，收集金露，选观察退出'
+ }
+ if(drag?.moving)return '拖到另一座岛松手 · 搬运花费 '+E.cost(w,7)+' 滴日露'
+ if(tool)return '<b>'+E.tools[tool][0]+'</b>　'+E.tools[tool][2]
+ if(!started)return w.lv===0?'选中 <b>灯菇</b>，点右岛种下第一株，唤醒群岛':L.tip
+ if(paused)return '<b>已暂停</b>　可以继续布置，按空格或点上方播放'
+ if(w.hold)return '<b>生态达标</b>　再保持 '+Math.ceil(L.hold-w.hold/10)+' 秒，留意草叶和捕食'
+ if(hover){
+  let {r,f,m,leaf}=E.summary(w.isles[hover.i])
+  return '<b>'+E.names[hover.i]+'</b>　草叶 '+leaf+' · 芽兔 '+r+' · 赤狐 '+f+' · 灯菇 '+m+'　点按查看'
+ }
+ if(!s.r)return '芽兔已经消失，选 <b>芽兔</b> 重新引入'
+ if(!w.lv&&s.garden<3)return '三岛都要有草叶和灯菇，缺草时可以 <b>播草</b> 或 <b>唤雨</b>'
+ if(!w.lv&&s.r<10)return '在左岛和中岛 <b>放兔</b>，数量达到 10 只后保持 12 秒'
+ return L.tip
+}
+function update(){
+ let s=E.stats(w),d=E.day(w),weather=E.sky(w)
+ put('#mission','<div class="head"><span class="flex mhead">'+icon('flag')+L.name+'</span><span class="tag">'+(L.days?L.days+' 天内':w.lv===7?'♥'.repeat(w.lives):'自由')+'</span></div>'+taskRows(s))
+ put('#weather',pic([8,5,13,11,12][weather])+'<div>第 '+(w.done==='lose'?L.days:d)+' 天　'+E.types[weather]+bar(w.t%E.DAY,E.DAY)+'</div>')
+ put('[data-act="pause"]',icon(paused?'play':'pause'))
+ $('[data-act="pause"]').classList.toggle('on',paused)
+ all('[data-speed]').forEach(b=>b.classList.toggle('on',!paused&&+b.dataset.speed===speed))
+ put('#sound',icon(sound?'sound':'mute'))
+ put('#census',['leaf','r','f','m'].map((v,k)=>'<span class="stat">'+pic(k+1)+s[v]+'</span>').join(''))
+ put('#dew','日露<div class="flex">'+pic(7)+'<strong>'+(w.lv!==6?w.dew:'∞')+'</strong>'+(w.lv!==6?'<small>/80</small>':'')+'</div>'+bar(w.dew,80))
+ all('[data-tool]').forEach((b,i)=>{
+  b.classList.toggle('active',i===tool);b.classList.toggle('poor',E.cost(w,i)>w.dew)
+ })
+ all('.bridge').forEach((b,i)=>{
+  let on=Boolean(w.links&(1<<i))
+  if(b._on!==on){b.innerHTML=icon(on?'cut':'plus');b._on=on;b.classList.toggle('built',on)}
+ })
+ put('#hint',hint(s))
+ detail()
+}
+function detail(){
+ let e=$('#details'),content=''
+ e.classList.toggle('opposite',innerWidth>innerHeight*1.2&&(inspect===2||E.find(w,focus)?.i===2))
+ if(focus){
+  let match=E.find(w,focus)
+  if(!match){focus=0;toast('这只动物已经离开族群')}
+  else{
+   let {i,a}=match,[name,info]=E.traits[a.trait]
+   content='<div class="head"><h3>'+pic(a.k)+E.tools[a.k][0]+' #'+a.id+'</h3>'+cross()+'</div>'+
+   '<div class="head"><strong>'+E.names[i]+' · '+a.act+'</strong><span>第 '+a.gen+' 代</span></div>'+
+   '体力 '+Math.ceil(a.en)+'　进食 '+a.bites+' 次'+bar(a.en,120)+
+   '<p><b style="color:'+A.color[a.trait]+'">◆ '+name+'</b>　'+info+'</p>'+
+   '<p class="small">'+(a.parent?'亲代 #'+a.parent:'初代引入')+'　年龄 '+Math.floor(a.age/10)+' 秒<br>拖到另一座岛可搬运 · '+E.cost(w,7)+' 滴日露</p><div class="buttons">'+btn('guide','化身 · 亲自带路',true)+'</div>'
+  }
+ }else if(inspect!==-1){
+  let a=w.isles[inspect],{r,f,m,leaf}=E.summary(a)
+  content='<div class="head"><h3>'+E.names[inspect]+'岛</h3>'+cross()+'</div>'+
+   '<p>甜叶草 '+a.grass.length+' / 12 丛　草叶 '+leaf+' 份<br>芽兔 '+r+' 只　赤狐 '+f+' 只<br>灯菇 '+m+' 株　残屑 '+a.litter.length+' 份</p>'+
+   '<p class="small">'+(a.rain?'降雨还剩 '+Math.ceil(a.rain/10)+' 秒':E.weatherInfo[E.sky(w)])+(a.bell?' · 风铃 '+Math.ceil(a.bell/10)+' 秒':'')+'</p>'+
+   '<p class="sub">'+(!leaf?'草叶耗尽，播草或唤雨':!m?'种下灯菇可回收日露':!r?'没有芽兔，试试过桥引入':f&&f*3>r?'猎物较少，当心兔群消失':leaf<r?'草叶紧缺，试试唤雨':'草叶充足')+'</p>'
+ }
+ e.hidden=!content
+ if(content)put('#details',content)
+}
+function cross(){return '<button class="close" data-act="close" aria-label="关闭">×</button>'}
+function openDialog(title,content,id='normal',locked=false){
+ keys.clear();dialog=id;hover=null;hoverHint='';drag=null
+ $('#veil').hidden=false
+ el.innerHTML='<div class="head"><h2>'+title+'</h2>'+(locked?'':cross())+'</div>'+content
+ el.scrollTop=0;el.querySelector('button')?.focus({preventScroll:true})
+ $('#hud').inert=true
+}
+function closeDialog(){
+ $('#hud').inert=false;dialog='';$('#veil').hidden=true;hoverHint='';hover=null;acc=0
+}
+function menu(){
+ openDialog('群岛手记','<div class="head"><h3>'+L.name+'　'+(L.days?stars(scores[w.lv]||0):'')+'</h3><span class="small">第 '+E.day(w)+' 天</span></div>'+
+ '<p>'+L.intro+'</p><div class="grid">'+btn('levels','选择关卡')+btn('goal','目标与提示')+btn('census','生态记录')+btn('book','玩法图鉴')+btn('restart','重新开局')+
+ '<button class="btn" data-act="undo" '+(lastDay&&!w.used?'':'disabled')+'>'+icon('back')+(w.used?'已用回溯':'回溯一天')+'</button></div>'+
+ '<p class="small">'+(storeOK?'每关独立自动保存。再次打开时暂停，进度留在当前浏览器。':'浏览器未允许保存，关闭后进度可能丢失。')+'<br>按 1–7 选择工具，空格暂停，右键或 Esc 回到观察。每关可回溯一次到前一天清晨。</p>'+
+ '<div class="buttons">'+btn('sound','音效 · '+(sound?'开启':'关闭'))+btn('close','返回群岛',true)+'</div>','menu')
+}
+function levels(){
+ openDialog('选择群岛','<p class="small">随时换关，回到原关会保留进度。自由群岛不限日露，季风试炼挑战生存天数。</p><div class="grid">'+E.levels.map((l,i)=>{
+  let slot=i===w.lv?w:read('slot'+i)?.w
+  return '<button class="option '+(w.lv===i?'sel':'')+'" data-act="lv'+i+'"><div class="head"><b>'+(i===7?'♥':i===6?'∞':'0'+(i+1))+'　'+l.name+'</b>'+(i<6?stars(scores[i]||0):'')+'</div><span class="small">'+(i===w.lv?'当前 · ':slot?'已保存 · ':'')+(slot?.done==='win'?'已过关':l.days?l.days+' 天 · 保持 '+l.hold+' 秒':i===7?'生存纪录 · '+record+' 天':'无期限 · 无限日露')+'</span></button>'
+ }).join('')+'</div><p class="small">最高星数　'+Object.values(scores).reduce((a,b)=>a+b,0)+' / 18</p>','levels')
+}
+function forecast(){
+ if(w.lv===7)return '<div class="forecast">'+Array.from({length:7},(_,i)=>'<span class="'+(i?'':'now')+'">'+(E.day(w)+i)+'<br>'+E.types[E.climate(w,E.day(w)+i)]+'</span>').join('')+'</div>'
+ let s=L.sky
+ return '<div class="forecast">'+[...s].map((a,i)=>'<span class="'+((E.day(w)-1)%s.length===i?'now':'')+'">'+(i+1)+'<br>'+E.types[+a]+'</span>').join('')+'</div>'
+}
+function goal(){
+ openDialog(L.name,'<p>'+L.intro+'</p><div class="box">'+taskRows(E.stats(w))+'</div>'+
+ (L.days?'<p class="small">第 '+L.days+' 天结束前，同时满足目标并连续保持 '+L.hold+' 秒。任一目标中断就重新计时。</p><p class="sub">★ 通关　★ 不回溯　★ '+L.bonus[2]+'</p>':'')+
+ '<h3>天气预报</h3>'+forecast()+'<p>'+L.tip+'</p><div class="buttons">'+btn('levels','选择关卡')+btn('close','知道了',true)+'</div>')
+}
+function weather(){
+ openDialog('风向与天气',forecast()+'<p>每天 22 秒。当前为'+E.types[E.sky(w)]+'天，'+E.weatherInfo[E.sky(w)]+'。</p>'+
+ E.types.map((a,j)=>'<div class="box"><b class="sub">'+a+'</b>　'+E.weatherInfo[j]+'</div>').join('')+
+ (w.lv!==6?'':'<p>自由群岛可以固定天气</p><div class="buttons">'+[...E.types,'自动'].map((s,i)=>btn('sky'+i,s,(w.override??5)===i)).join('')+'</div>'))
+}
+
+function book(j=0){
+ let row=(k,t,p)=>'<div class="box flex">'+pic(k)+'<div><h3>'+t+'</h3>'+p+'</div></div>'
+ let txt=[
+  '<p>你掌管三座浮岛。左边是青岚，中间是樱丘，右边是蜜野。点左上目标查看本关提示，点标题换关。</p>'+
+  row(4,'第一关 · 先补灯菇','点下方灯菇，再点右岛。时间开始流动。岛上残屑会被分解成日露，能买更多工具。')+
+  row(2,'再把芽兔养到 10 只','选芽兔，在左岛和中岛各点一次。保持草叶充足，数量达标后守住 12 秒。')+
+  row(6,'接通藤桥','点岛间的 ＋ 花 3 滴搭桥，点 × 免费拆桥。在目标岛摇风铃，邻岛芽兔会主动迁来。赤狐也可能自己过桥！')+
+  '<p class="small">观察模式点地面查看岛况，点动物看亲代，跨岛拖放搬家。空格暂停或继续，右键或 Esc 取消工具。点右上种群统计看曲线。每天 22 秒，第 3、6、9 天各可选一项馈赠。</p>',
+  row(1,'甜叶草 · 生产者','每丛储存 3 份草叶，吃完仍留草根。晴天每 15.5 秒长 1 份。每岛最多 12 丛。')+
+  row(2,'芽兔 · 食草','寻找最近的草，躲避饥饿的狐。每吃两口留下残屑。体力达到 95，满 13 秒且冷却完毕，可消耗 49 体力繁育。')+
+  row(3,'赤狐 · 捕食','体力低于 76 才追猎。体力达到 120 且岛上至少 3 兔，满足年龄和间隔后可繁育。饥饿的狐会追随兔群过桥。')+
+  row(4,'灯菇 · 分解者','全岛的残屑和死亡遗留都可回收。每株约 5 秒消化一份，产 2 滴日露并催生 1 份草叶。每岛最多 3 株。')+
+  '<p class="small">体力耗尽或超过 155 秒寿命会死亡。岛上最多 18 只动物，兔达到 14 只、狐达到 4 只后分别停止自然繁育。初代引入有随机年龄。过桥途中动物计入总数，抵达前不算岛内居民。</p>',
+  '<p>每只动物拥有一种性状。繁育时有 88% 机会直接继承，另有 12% 重新随机，可能仍与亲代相同。圆点颜色对应兔耳尖或狐尾尖。</p>'+
+  E.traits.map(([a,b],i)=>'<div class="box"><b style="color:'+A.color[i]+'">● '+a+'</b>　'+b+'</div>').join('')+
+  '<p class="small">观察中点一只动物选择化身。按方向键或点击地面，走近食物会自动进食。金露可恢复 22 体力，并给群岛 6 滴日露。点有桥相通的邻岛可过桥。化身死亡后，若有在世的直系子代可自动接替。想保护一支家系，可以把它搬到单独的岛，断开藤桥，补足草叶。单亲繁育、性状和天气均为虚构游戏规则。</p>',
+  row(7,'日露 · 上限 80 滴','每 4 秒自然得到 1 滴。灯菇可以加快回收。搭桥需 3 滴，搬动物需 4 滴，拆桥免费。')+
+  E.tools.slice(1).map(([name,cost,desc],i)=>row(i+1,name+' · '+cost+' 滴',desc)).join(''),
+  '<p>每逢第 3、6、9 天，时间暂停，从随机出现的三项中任选一项。效果保持到本关结束。</p>'+E.gifts.map(([n,d,k],i)=>row(k,(w.perks.includes(i)?'✓ 已获得 · ':'')+n,d)).join('')
+ ]
+ openDialog('群岛图鉴','<div class="tabs">'+['入门','物种','遗传','工具','馈赠'].map((t,i)=>'<button data-act="tab'+i+'" class="'+(i===j?'on':'')+'">'+t+'</button>').join('')+'</div>'+txt[j]+
+ '<div class="buttons">'+btn('close','返回群岛',true)+'</div>')
+}
+function census(){
+ let s=E.stats(w),colors=['#c2eb6a','#fff8df','#ff945e','#df9cff']
+ openDialog('生态记录','<div class="head">'+['草叶','芽兔','赤狐','灯菇'].map((a,j)=>'<strong style="color:'+colors[j]+'">'+a+' '+s[['leaf','r','f','m'][j]]+'</strong>').join('')+'</div>'+
+ '<canvas class="plot" width="560" height="140"></canvas><div class="small">每秒记录 · 最近 '+Math.min(190,history.length)+' 个样本 · 同一数量刻度</div>'+
+ '<div class="box">出生 '+s.birthR+' 兔 / '+s.birthF+' 狐　捕食 '+s.hunt+' 次　其他死亡 '+s.died+' 只<br>过桥 '+s.cross+' 次　分解 '+s.rot+' 份　当前最高第 '+s.gen+' 代</div>'+
+ '<div class="flex">'+E.traits.map(([a],j)=>'<span style="color:'+A.color[j]+'">'+a+' '+w.isles.reduce((n,b)=>n+b.anim.filter(v=>v.trait===j).length,0)+'</span>').join('')+'</div><h3>群岛日志</h3><div class="log">'+w.logs.slice(0,15).map(([day,t])=>'<div>第 '+day+' 天　'+t+'</div>').join('')+'</div>')
+ let c=$('.plot').getContext('2d'),max=Math.max(10,Math.ceil(Math.max(...history.flatMap(a=>a.slice(1)))/10)*10)
+ c.fillStyle='#bfdcdb';c.font='12px Arial'
+ for(let j=0;j<3;j++){let y=14+56*j;c.fillText(max-j*max/2,5,y+3);c.fillRect(32,y,518,.45)}
+ colors.forEach((col,j)=>{
+  c.lineWidth=2.7;c.strokeStyle=col;c.beginPath()
+  history.forEach((q,i)=>c.lineTo(33+i*516/Math.max(1,history.length-1),126-q[j+1]*112/max));c.stroke()
+  c.fillStyle=col;c.fillRect((history.length>1?549:33)-3,123-history.at(-1)[j+1]*112/max,6,6)
+ })
+}
+function gifts(){
+ openDialog('第 '+E.day(w)+' 天 · 风的馈赠','<p>选择一种帮助，效果持续到本关结束。</p>'+w.offer.map(i=>{
+  let [n,d,k]=E.gifts[i]
+  return '<button class="option flex" style="margin:12px 0;width:100%" data-act="gift'+i+'">'+pic(k)+'<div><h3>'+n+'</h3><span>'+d+'</span></div></button>'
+ }).join('')+'<p class="small">今天是'+E.types[E.sky(w)]+'天，'+E.weatherInfo[E.sky(w)]+'。</p>','gift',true)
+}
+function result(){
+ if(w.lv===7){
+  let n=Math.floor(w.t/E.DAY)
+  record=Math.max(record,n);save()
+  openDialog('季风试炼 · 第 '+n+' 天','<div class="center stars">生存 '+n+' 天</div><p>最佳纪录 '+record+' 天。共诞生 '+w.stats.birthR+' 只兔、'+w.stats.birthF+' 只狐，最高第 '+w.stats.top+' 代。</p><p>'+L.tip+'</p><div class="buttons">'+btn('levels','选择关卡')+(!w.used&&lastDay?btn('undo','回溯一天'):'')+btn('retry','再次挑战',true)+'</div>','result',true)
+  return
+ }
+ let win=w.done==='win',s=E.stats(w),n=E.stars(w)
+ if(win){scores[w.lv]=Math.max(scores[w.lv]||0,n);save()}
+ openDialog((win?'复苏成功':'时限已到')+' · '+L.name,
+ (win?'<div class="center stars">'+stars(n)+'</div>':'<p>连续达标时间还差 '+Math.ceil(L.hold-w.hold/10)+' 秒。'+L.tip+'</p>')+
+ '<div class="box">'+taskRows(s)+'</div>'+
+ '<p class="sub">'+(!w.used?'✓':'○')+' 不回溯　'+(s[L.bonus[0]]>=L.bonus[1]?'✓':'○')+' '+L.bonus[2]+'</p>'+
+ '<p>出生 '+s.birthR+' 兔、'+s.birthF+' 狐，共捕食 '+s.hunt+' 次，过桥 '+s.cross+' 次，分解 '+s.rot+' 份残屑。最高繁育至第 '+s.top+' 代。</p>'+
+ '<div class="buttons">'+btn('levels','选择关卡')+btn('retry','再来一次')+
+ (win?btn('lv'+(w.lv+1),w.lv===5?'自由群岛':'下一关',true):!w.used&&lastDay?btn('undo','回溯一天',true):'')+'</div>','result',true)
+}
+function rewind(){
+ if(!lastDay||w.used)return
+ w=JSON.parse(lastDay);w.used=true;today=lastDay;lastDay=null;history=history.filter(a=>a[0]<=w.t)
+ started=true;paused=true;focus=0;inspect=-1;tool=0;closeDialog();update();save()
+ if(w.offer)gifts()
+ else toast('已回到第 '+E.day(w)+' 天清晨，按空格继续')
+}
+function dismiss(){
+ if(!dialog){setTool(0);return}
+ if(['result','gift'].includes(dialog))return
+ closeDialog()
+ if(w.done)result()
+}
+function act(a){
+ if(a==='guide'&&E.find(w,focus)){
+  w.guide=focus;w.aim=null;focus=0;inspect=-1;toggle(false);save()
+ }else if(a==='close')dismiss()
+ else if(a==='sound'){sound=!sound;save();update();if(dialog==='menu')menu()}
+ else if(a==='pause')toggle()
+ else if(a==='weather')weather()
+ else if(a==='goal')goal()
+ else if(a==='levels')levels()
+ else if(a==='menu')menu()
+ else if(a==='book')book()
+ else if(a==='census')census()
+ else if(a==='dew')book(3)
+ else if(a==='undo')rewind()
+ else if(a==='restart')openDialog('重新开局','<p>将用新的开局替换本关进度，已获得的最高星数和其他关卡不受影响。</p><div class="buttons">'+btn('menu','取消')+btn('retry','确认重开',true)+'</div>')
+ else if(a==='retry')load(w.lv,true)
+ else if(a.startsWith('lv')){save();load(+a.slice(2))}
+ else if(a.startsWith('tab'))book(+a.slice(3))
+ else if(a.startsWith('sky')&&w.lv===6){let i=+a.slice(3);w.override=i===5?null:i;closeDialog();begin();save();update()}
+ else if(a.startsWith('gift')&&E.choose(w,+a.slice(4))){closeDialog();save();update();ding(7)}
+}
+function change(error,kind){
+ if(error){toast(error);ding(4);return}
+ begin();ding(kind);update();save()
+}
+document.addEventListener('click',e=>{
+ if(e.target===$('#veil'))return dismiss()
+ const b=e.target.closest('button')
+ if(!b)return
+ let d=b.dataset
+ if(d.link!=null){hoverHint='';change(E.bridge(w,+d.link),6);return}
+ if(d.tool!=null)setTool(tool===+d.tool?0:+d.tool)
+ if(d.speed){speed=+d.speed;toggle(false)}
+ if(d.act)act(d.act)
+ ding()
+})
+document.addEventListener('mouseover',e=>{
+ let b=e.target.closest('button')
+ if(!b||dialog)return
+ let d=b.dataset
+ if(d.link!=null)hoverHint=w.links&(1<<d.link)?'免费拆桥 · 途中动物仍会抵达':'搭建藤桥 · '+E.cost(w,8)+' 滴日露　相邻岛的动物可以自由往来'
+ if(d.tool!=null)hoverHint=E.tools[+d.tool][2]
+ if(d.act==='dew')hoverHint='每 4 秒自然积露，灯菇分解残屑也能产露。'
+ if(d.act==='census')hoverHint='草叶份数 · 芽兔 · 赤狐 · 灯菇　点按查看生态记录'
+ if(d.act==='title')hoverHint='选择关卡 · 六个挑战与自由群岛'
+ if(d.act==='goal')hoverHint='点按查看三星条件、天气预报和过关提示'
+ if(d.act==='weather')hoverHint=E.weatherInfo[E.sky(w)]+'　点按查看天气'
+ if(hoverHint)update()
+})
+document.addEventListener('mouseout',e=>{
+ if(e.target.closest('button')&&hoverHint){hoverHint='';update()}
+})
+function hit(e){
+ let p=A.xy(e),info=A.islandAt(p.x,p.y)
+ return {p,info,animal:A.animalAt(w,p.x,p.y)}
+}
+function steer(p,info){
+ let hero=E.find(w,w.guide)
+ if(!hero||hero.a.trip||!info)return
+ if(info.i===hero.i){
+  const i=info.i,s=w.isles[i]
+  const food=hero.a.k===2?s.grass.filter(a=>a.v):s.anim.filter(a=>a.k===2&&!a.trip)
+  if(w.fruit?.i===i)food.unshift(w.fruit)
+  const target=food.find(a=>Math.hypot(a.x-info.p.x,(a.y-22-info.p.y)*.3)<12)
+  w.aim=target?{x:target.x,y:target.y}:info.p
+ }
+ else if(w.isles[info.i].anim.length>=18)toast('目标岛已满')
+ else if(Math.abs(info.i-hero.i)===1&&(w.links&(1<<Math.min(info.i,hero.i))))w.aim={dest:info.i}
+ else toast('先搭藤桥，再点相邻岛')
+}
+canvas.onpointerdown=e=>{
+ if(dialog||e.button!==0)return
+ const {p,animal,info}=hit(e)
+ if(w.guide){steer(p,info);return}
+ canvas.setPointerCapture(e.pointerId)
+ drag={p,id:!tool&&animal?.a.id,moving:false,key:e.pointerId}
+}
+canvas.onpointermove=e=>{
+ if(dialog)return
+ let {p,info,animal}=hit(e)
+ if(w.guide&&e.buttons)steer(p,info)
+ if(drag?.id&&Math.hypot(drag.p.x-p.x,drag.p.y-p.y)>5)drag.moving=true
+ hover=info?{...info,raw:p}:null
+ canvas.style.cursor=drag?.moving?'grabbing':tool?'crosshair':animal?'grab':info?'pointer':'default'
+ put('#hint',hint(E.stats(w)))
+}
+canvas.onpointerleave=()=>{hover=null;hoverHint='';update()}
+canvas.onpointercancel=()=>{drag=null;hover=null}
+canvas.onpointerup=e=>{
+ if(dialog||!drag||drag.key!==e.pointerId)return
+ let d=drag;drag=null
+ let {info}=hit(e)
+ if(d.moving){
+  if(info)change(E.action(w,7,info.i,info.p,d.id),5)
+  else toast('搬家要落在另一座岛上')
+ }else if(tool){
+  if(info)change(E.action(w,tool,info.i,info.p),tool===6?7:tool===5?5:tool===4?2:1)
+  else toast('请点岛上的草地')
+ }else{
+  focus=d.id||0;inspect=focus?-1:info?.i??-1;ding();update()
+ }
+ if(e.pointerType==='touch')hover=null
+}
+document.oncontextmenu=e=>{e.preventDefault();if(!dialog)setTool(0)}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){dismiss();return}
+ if(dialog||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
+ if(w.guide&&e.key.startsWith('Arrow')){keys.add(e.key);e.preventDefault();return}
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ else if(/^[1-7]$/.test(e.key)){setTool(+e.key-1);ding()}
+ else if(e.key.toLowerCase()==='b')book()
+ else if(e.key.toLowerCase()==='r')menu()
+})
+document.addEventListener('keyup',e=>{if(keys.delete(e.key)&&!keys.size)w.aim=null})
+window.addEventListener('blur',()=>keys.clear())
+function advance(){
+ let id=w.guide
+ if(id&&keys.size){
+  let a=E.find(w,id).a
+  w.aim={x:a.x+9*(keys.has('ArrowRight')-keys.has('ArrowLeft')),y:a.y+16*(keys.has('ArrowDown')-keys.has('ArrowUp'))}
+ }
+ let prevDay=E.day(w),hunt=w.stats.hunt,born=w.stats.birthR+w.stats.birthF
+ E.tick(w)
+ if(id&&id!==w.guide)toast(w.guide?'亲代离开，化身由子代 #'+w.guide+' 接替':'没有在世子代，已返回观察')
+ if(w.t%10===0)sample()
+ if(w.done){ding(w.done==='win'?3:4);save();result()}
+ else if(E.day(w)!==prevDay){
+  lastDay=today;today=JSON.stringify(w)
+  if(w.lv===7)record=Math.max(record,E.day(w)-1)
+  save()
+  if(w.offer){ding(7);gifts()}
+  else if(w.lv===7){toast(w.logs.find(q=>q[1].includes('失守')||q[1].includes('通过'))?.[1]||'迎来新一天');ding(5)}
+  else{toast('第 '+E.day(w)+' 天 · '+E.types[E.sky(w)]+'　'+E.weatherInfo[E.sky(w)]);ding(5)}
+ }else if(hunt!==w.stats.hunt)ding(6)
+ else if(born!==w.stats.birthR+w.stats.birthF)ding(2)
+ if(w.t%50===0)save()
+ update()
+}
+let before=performance.now(),paint=0
+function frame(now){
+ let dt=Math.min(220,now-before);before=now
+ let running=!dialog&&!paused&&!drag?.id&&!document.hidden
+ if(running){
+  acc+=dt*speed
+  while(acc>=100&&!dialog){acc-=100;advance()}
+ }
+ if(now-paint>=30){
+  A.render(w,now/1000,hover,drag?.moving?(E.find(w,drag.id)?.a.k||0):tool,w.guide||focus,running)
+  paint=now
+ }
+ requestAnimationFrame(frame)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();drag=null;acc=0}before=performance.now()})
+window.addEventListener('pagehide',save)
+window.addEventListener('resize',resize)
+all('[data-art]').forEach(i=>i.src=src(i.dataset.art))
+$('#settings').innerHTML=icon('gear')
+let profile=read('profile')
+record=profile?.record||0;scores=profile?.scores||{};sound=profile?.sound??true
+resize();load(E.levels[profile?.current]?profile.current:0)
+requestAnimationFrame(frame)
+})()
+</script>
+</body></html>

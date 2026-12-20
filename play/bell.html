@@ -1,0 +1,1803 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>雾钟来信 · 世界本身的谜题</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+:root{--ink:#071d28;--gold:#f4ca84;--line:#c6dbc538;--dim:#a4c1bf;--paper:#f8efda;--book:"STSong","Songti SC","SimSun",serif;color:var(--paper);font:16px/1.65 "Microsoft YaHei",sans-serif;background:#03121d}
+body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden}
+#stage{position:relative;width:min(100vw,177.7778dvh);aspect-ratio:16/9;overflow:hidden;container-type:inline-size;user-select:none}
+canvas,#hud,#cover,#spots{position:absolute;inset:0;width:100%;height:100%}
+#hud,#spots{pointer-events:none;font-size:max(13px,1.18cqw)}
+button,select,input,textarea{color:inherit;font:inherit}
+button,select{pointer-events:auto;cursor:pointer;border:1px solid #c2d3b64a;background:#0d2b36e8;border-radius:5px;padding:.48em 1em;transition:background .13s,border-color .13s}
+button:hover,button:focus-visible,select:hover,.active{border-color:var(--gold);background:#274955;color:var(--gold)}
+button:disabled{opacity:.48;cursor:default}
+button.gold{background:var(--gold);color:#122432;font-weight:bold;border:1px solid #ffe6ae}
+button.gold:hover{background:#ffe6b0}
+#cover{background:linear-gradient(90deg,#021522ed 0,#03162591 28%,transparent 56%);padding:14cqw 0 0 8cqw;font-size:1.42cqw;line-height:1.95;letter-spacing:.12em}
+.en,#location small,.eyebrow{color:var(--gold);font-size:.77em;letter-spacing:.31em;font-weight:600}
+h1,h2,h3{font-family:var(--book);line-height:1.25;margin:0;letter-spacing:.09em}
+h1{font-size:6.55cqw;margin:.22em 0 .36em;text-shadow:0 5px 22px #021422}
+.stroke{height:1px;width:23cqw;background:linear-gradient(90deg,var(--gold),transparent)}
+#cover p{margin:1.7em 0 2.1em;text-shadow:0 1px 4px black}
+#cover button{padding:.55em 1.6em;margin-right:.6em;letter-spacing:.1em}
+#location{position:absolute;left:3%;top:4%;text-shadow:0 2px 5px #031520}
+#location b{display:block;font: bold 2em var(--book);letter-spacing:.16em}
+#tools,#foot{position:absolute;display:flex;align-items:center;gap:.6em}
+#tools{right:3%;top:4%}
+#tools button,#foot button{background:#051c2ad9;box-shadow:0 3px 15px #03142133}
+#tools button:hover,#foot button:hover{background:#245464}
+#tools button:first-child{color:var(--gold);border-color:#f4ca8499}
+#foot{bottom:3.6%;left:3%;right:3%}
+#foot span{margin-right:auto;text-shadow:1px 2px 4px #00111d}
+#foot button{color:#ffe0a4}
+.point{position:absolute;transform:translate(-50%,-100%);padding:.27em .74em;border-radius:2em;background:#081f2ded;white-space:nowrap;box-shadow:0 3px 13px #0018216e}
+.point::after{content:"";position:absolute;top:calc(100% + .42em);left:calc(50% - .29em);width:.58em;height:.58em;background:#fff1bf;transform:rotate(45deg);border:1px solid #765c36;box-shadow:0 0 8px #ffc475}
+.point.done{color:#b2d3cd;font-size:.86em}
+.point.task{border-color:#e2b575;color:#ffe3a1}
+.point.boat{width:4em;height:3em;background:transparent;border:none;box-shadow:none;transform:translate(-50%,-50%)}
+.boat::after{display:none}.boat:hover,.boat:focus-visible{outline:1px dashed #ffeda9}
+#toast{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);padding:.48em 1.15em;background:#061925ed;border-radius:4px;text-align:center;color:var(--gold)}
+#toast:empty{display:none}
+dialog{color:var(--paper);background:linear-gradient(137deg,#153643,#081e2a 75%);border:1px solid #bc9f69;width:min(94vw,680px);max-width:96vw;max-height:94dvh;padding:0;border-radius:9px;box-shadow:0 20px 80px #00121bd6;scrollbar-color:#548281 #0c2330}
+dialog::backdrop{background:#01101db5;backdrop-filter:blur(4px)}
+dialog.wide{width:min(96vw,1060px)}
+header,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{padding:15px 24px;background:#0a2330;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:3}
+footer{border:0;border-top:1px solid var(--line)}
+header button:last-child{margin-left:auto}
+h2{font-size:26px}h3{font-size:21px;color:var(--gold);margin:12px 0}
+.body{padding:20px 26px}
+p{margin:.6em 0 1.1em}
+small,.muted{color:var(--dim);font-size:14px}
+b,strong{color:var(--gold)}
+#location b{color:var(--paper)}
+.letter{font:20px/1.95 var(--book);padding:20px 26px;background:#f3e2bd;color:#312d29;box-shadow:inset 0 0 45px #b2946442;border-radius:2px}
+.letter b{color:#9e472f}
+dialog.tape{width:min(46vw,595px);margin:auto 5vw auto auto;background:#061a28de;box-shadow:0 10px 80px #00121e55}
+body:has(.tape[open]) #hud{visibility:hidden}
+.tape::backdrop{backdrop-filter:none;background:linear-gradient(90deg,transparent 25%,#00162499)}
+.tape header,.tape footer{background:transparent}
+.recording{font:20px/1.92 var(--book)}
+.tape p{color:var(--gold);margin-bottom:0}
+@media(max-width:850px){dialog.tape{width:60vw}.recording{font-size:16px;line-height:1.66}}
+@media(max-width:580px){dialog.tape{width:90vw}}
+.cols{display:grid;grid-template-columns:1.38fr 1fr;gap:22px}
+aside{border-left:1px solid var(--line);padding-left:20px;max-height:62vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#6a9693 transparent}
+details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;color:var(--gold)}summary:hover{color:white}
+details p{line-height:1.8}
+summary small{margin-right:8px}
+.grid{display:grid;gap:4px;margin:12px auto;width:min(100%,340px)}
+.grid button,.grid span{display:grid;place-items:center;aspect-ratio:1;font-size:20px;position:relative;padding:0;background:#143744;border-radius:3px}
+.grid button:hover,.grid .lit,.lit{background:#48605c;color:var(--gold);border-color:var(--gold)}
+.grid .route{background:#e3bf7d;color:var(--ink)}
+.grid .route:last-of-type{outline-offset:-4px}
+.grid i{position:absolute;font:12px sans-serif;left:4px;top:0;color:#bbdad3}
+.grid .mirror{font-size:31px;color:#ffd890}
+.grid .lit::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 14px #ffca5438;pointer-events:none}
+.glyph{height:1.55em;width:1.55em;vertical-align:middle;margin:0 .09em;color:#ffda8c}
+.ribbon{border:1px solid #dbb87573;background:#001a2696;padding:.7em;text-align:center;border-radius:4px;margin:.7em 0;font-size:1.2em;letter-spacing:.1em}
+.center{text-align:center;justify-content:center}
+.big{font-size:22px}
+.msg{color:#ffdb94;min-height:1.8em;margin-top:.55em}
+textarea{display:block;width:100%;background:var(--ink);border:1px solid var(--line);resize:vertical;padding:10px;margin-top:12px}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0;text-align:center}
+.map button{min-height:67px}
+.map small{display:block}
+table{border-collapse:collapse;width:100%}td,th{padding:5px 2px;text-align:center;font-weight:400}
+select{padding:.47em}
+option{background:var(--ink)}
+svg.rings{display:block;width:min(100%,340px);margin:auto}
+@media(max-width:790px){.cols{display:block}aside{max-height:none;border:0;border-top:1px solid var(--line);margin-top:16px;padding:0}header,footer,.body{padding:12px}.grid{width:245px}.letter{padding:14px;font-size:17px}select{padding:5px}#foot span{font-size:0}#tools,#foot{gap:4px}#hud button{padding:.24em .56em}#location b{font-size:1.4em}}
+@media(max-height:630px){dialog{font-size:14px}header{padding:7px 14px}h2{font-size:20px}.grid{width:215px}.grid .mirror{font-size:21px}.body{padding:9px 15px}.rings{max-height:190px}.map button{min-height:40px;padding:1px}.map{gap:3px}.map small{display:inline;font-size:11px}}
+@container (max-width:960px){#hud{font-size:clamp(10px,1.55cqw,13px)}#tools,#foot{gap:4px}#tools button,#foot button{padding:.28em .6em}#location b{font-size:1.45em}#tools{max-width:76%;justify-content:flex-end;flex-wrap:wrap}#foot span{max-width:34%;line-height:1.25}}
+@media(orientation:portrait){#stage:after{content:'建议横屏游玩 · 点击标记调查';position:fixed;left:0;bottom:6vh;width:100vw;text-align:center;color:#acc6ce;pointer-events:none}#hud{font-size:9px}#tools{max-width:70%;flex-wrap:wrap;justify-content:flex-end}#tools button{padding:.2em}#cover{font-size:2cqw}}
+.altStart{margin-top:.65em}
+#cover .altStart button{background:#081e28c7;color:#ffd794;padding:.22em 1em;font-size:.88em}
+#cover{padding-top:11cqw}
+#foot span{max-width:43%;line-height:1.35}
+#tools .innerLink,#foot .innerLink{background:#a24935;color:#fff2c6}
+#tools button{padding:.4em .78em}
+.point.peek:not(:focus,:hover){color:transparent;background:none;box-shadow:none;border-color:transparent}
+.point.peek:not(:focus,:hover)::after{background:#ffe2a245;border:1px solid #fff0cb}
+.inland{min-width:4em}
+.inland:before{content:"";position:absolute;top:99%;left:0;width:100%;height:5em}
+#panel .sunlit{color:#fff3bf;background:#845236;box-shadow:inset 0 0 20px #e9bf69ab;border-color:var(--gold);font-size:1.5em}
+#panel .rock{background:#05151d;color:#527785;font-size:1.8em}
+.fabric{margin:15px auto;display:grid;width:min(100%,338px);grid-template-columns:repeat(6,1fr);align-items:stretch;gap:3px}
+.fabric small{display:grid;place-content:center;line-height:1.15;text-align:center;color:var(--gold)}
+.fabric button{aspect-ratio:1;padding:0}
+.gauge{display:flex;margin:18px 0;border:1px solid #857455}
+.gauge i{flex:1;height:30px}
+.colour{width:96px;height:96px;border:3px solid #97764e;border-radius:50%;margin:10px auto}
+.jar{display:grid;place-content:center;text-align:center;margin:1.5em 0;height:155px;width:22%;background:linear-gradient(0deg,#297f92 var(--fluid),#0a2633 var(--fluid));border:2px solid #e6d196;border-top:0;border-radius:0 0 21px 21px;box-shadow:inset 8px 0 #ffffff16}
+.district{display:grid;grid-template-columns:1.05fr repeat(4,1fr);align-items:center;gap:.5em;padding:.37em 0;border-bottom:1px solid var(--line)}
+.district button{padding:.45em .1em}
+.trace{display:flex;align-items:center;gap:1.15em;border-bottom:1px solid var(--line);padding:.5em 0}
+.people{display:grid;grid-template-columns:repeat(2,1fr);column-gap:2em}
+.net{display:block;width:100%;max-height:56vh}
+.net g{cursor:pointer}
+.net g:hover text{fill:white}
+.net g:hover rect,.net g:hover circle{stroke:white;stroke-width:3}
+.choices{margin:.8em 0}
+.choices button{padding:.5em .7em}
+.choices .active{color:#121e25;background:var(--gold)}
+.card{border-bottom:1px solid var(--line);padding:.7em 0}
+.card button{font-size:13px}
+.ruled{text-decoration:line-through;opacity:.47}
+#cover .knell{position:absolute;top:52%;width:5%;height:15%;padding:0;background:transparent;border:0}
+#cover .knell:hover,#cover .knell:focus-visible{background:#ffeab117;outline:1px dashed #ffeab158}
+@container(max-width:1030px){#hud{font-size:clamp(10px,1.53cqw,15px)}#tools{gap:.33em}#tools button,#foot button{padding:.32em .5em}#foot span{max-width:28%}#location b{font-size:1.5em}}
+@media(max-width:840px){.people{display:block}.district{font-size:13px;gap:3px}.district button small{display:none}.trace{gap:6px}.fabric{width:235px}.altStart button{font-size:12px}}
+#panel:has(.district){width:min(96vw,1080px)}
+@media(max-height:800px){
+.district{padding:.19em 0}
+.district button{padding:.34em .08em}
+#panel:has(.gauge) .body,#panel:has(.grid) .body{padding-block:10px}
+#panel:has(.grid) .grid{max-width:280px}
+}
+@media(max-height:560px){.district{font-size:13px}.fabric{width:216px}.jar{height:95px}.net{max-height:none}}
+
+</style></head>
+<body><main id="stage">
+<canvas aria-label="返潮岛沿岸栈道，点击行走"></canvas>
+<div id="cover">
+<div class="en">A LETTER FROM THE FOG　/　世界本身的谜题</div>
+<h1>雾钟来信</h1>
+<div class="stroke"></div>
+<p>十七年前，母亲熄灭了整座岛唯一的灯。<br>今天，我收到了她的来信。</p>
+<button class="gold" id="start">拆开来信　→</button>
+<button id="load">读入存档</button>
+<button aria-label="敲大钟" class="knell" style="left:48.0%" onclick="secretKnock(0)"></button><button aria-label="敲中钟" class="knell" style="left:53.230000000000004%" onclick="secretKnock(1)"></button><button aria-label="敲小钟" class="knell" style="left:58.46%" onclick="secretKnock(2)"></button><div class="altStart"><button id="inland">进入内岛　·　世界本身的谜题</button></div>
+</div>
+<div id="hud" hidden>
+<div id="location"></div><div id="tools"></div><div id="spots"></div>
+<div id="foot"></div><div id="toast" role="status"></div>
+</div></main>
+<dialog id="panel" aria-labelledby="heading"></dialog>
+<input type=file accept=".json" hidden id="file">
+<script>
+const V=6,edition='世界本身的谜题'
+const names=['引潮渡口','停摆钟庭','西风磨坊','沉船潮井','东岸报房','玻璃花圃','折光灯塔','无名礁']
+const puzzles=['渡船铜钟','末班值簿','引光镜阵','潮汐航盘','逆写电报','缺角花版','三重透镜','归航小调']
+const links=[[1],[2,0,4,6],[1,3],[2],[1,5],[4],[1,7],[6]]
+function opened(i,w=S.win){return [true,w[0],w[0],w[2],w[0],w[4],w[1],w[6]][i]}
+const blocked=['','敲响渡船铜钟','敲响渡船铜钟','接通磨坊的光路','敲响渡船铜钟','破译报房的电报','复原钟庭值簿','校正塔顶透镜']
+const pos=[[[450,441],[1100,310],[803,364]],[[368,442],[1040,345],[730,191]],[[1110,447],[410,362],[669,421]],[[353,445],[809,418],[687,188]],[[392,444],[1043,307],[855,414]],[[1116,439],[457,336],[659,241]],[[397,441],[1090,341],[895,275]],[[475,440],[1063,382],[803,370]]]
+const boats=[0,2,4,6],boatX=[586,890,542,695]
+const parts=['第三拍 · 中钟','第一拍 · 小钟','第四拍 · 大钟','第二拍 · 小钟']
+const scraps=['你总说中钟像敲在搪瓷碗上。','睡不着就折一只船。折够四只，我就唱歌。','你学会了最后一声。那是我见过最骄傲的小脸。','风从窗子钻进来，也想学第二句。']
+const words=['月','鸟','舟','花','山','火']
+const paths=['M18 3H6V21H18M11 12H21','M3 5L12 14L21 5M12 14V22M5 15L12 21L19 15','M2 8L7 19H17L22 8M12 3V14M7 9H17','M12 2L21 11L12 20L3 11ZM2 20L22 2','M2 19L9 5L16 19M13 13L17 6L22 19','M4 20L12 4L20 20ZM4 10H20']
+function glyph(i){return '<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-label="岛印 '+(i+1)+'"><path d="'+paths[i]+'"/></svg>'}
+function format(t){return t.replace(/\{(\d)\}/g,(_,i)=>glyph(+i))}
+const letter='阿满，<br>如果有人问起那一晚，别替我辩解。<br>去一趟返潮岛。按下怀表的表冠，你就能看到十七年前的黄昏。门口那三口钟还认得我们。<br><br>把灯转回去。你会看见我最后照亮的东西。<br>　　　　　　　　　　妈妈'
+const intro='信上没有邮戳。父亲去世后，我在他的外套里发现这封写给我的信。岛上早已无人。事故公报只有一句话我倒背如流。<br>「末班船载十二人离港。二十一时三十分，主灯熄灭，守塔人沈棠失踪。」'
+// Two records per shore per period. Deduction clues are marked for quick reference.
+const notes=[
+['封蜡与潮痕','铜钟下的说明只剩半行。「从左往右读旗。宽旗敲大钟，窄旗敲小钟，中旗敲中钟。」绳子上只剩下五个绳结。'],
+['废弃的塔影','明明封了十七年，塔上仍有一点光。怀表在掌心发烫。表盖内刻着「指针照见的是回忆，机关只在今夜回应」。'],
+['出港旗语','黄昏的五面旗还在。长短相同，只看宽度。<div class="ribbon">▇　▏　▍　▇　▍</div>老船工念着「宽、窄、中、宽、中」。'],
+['月下的船票','两个印记下方各有一行小字。<div class="ribbon">{0} 月　 {2} 舟</div>票根背面是我小时候画的三个人。父亲、母亲，还有比他们两个都高的我。'],
+['值班章程','那晚仅有许澈、罗川、沈棠三位值班员，每人只值一班。三处岗位各上报一次，分别用鸟、舟、月三种印记，互不重复。'],
+['烧焦的木牌','黑灰抹去后，露出两行译文。<div class="ribbon">{1} 鸟　 {5} 火</div>西边的磨坊管着潮井，东边的报房管着花圃。'],
+['印泥未干','鸟印还湿着，月印压在它飞溅出的墨点之上。<b>盖月印的班次晚于鸟印。</b>',1],
+['母亲的便条','「满满，塔上有盏灯，你在海上看见它的时候，也有人在灯底下看着你。」便条下面密密麻麻地写着十二个名字。最后一个是我的。'],
+['磨坊地契','旧界碑是座两峰并立的山，底下有凿痕。<div class="ribbon">{4} 山</div>旁边系着一截救生绳，结还打得好好的。'],
+['透光纸','四颗光珠要在同一道光里亮起，末端还要照到右上出口。镜框上的黄铜片能在斜杠与反斜杠之间翻转。'],
+['工友的口供','「罗川说船得成双才平安。他连袖口都缝着自己的私印。」<br><b>罗川只用舟印。</b>',1],
+['测向抄件 · 鸟','我从鸟标望向塔，塔在<b>东北</b>。抄录员把「从鸟标望」圈了三次。塔上的人看过来，方向恰好相反。',2],
+['排水表','海图记着当年的水深。小艇吃水两尺。每过一格，水位就在平潮和落一尺之间轮换。出发时是平潮，第一步就落潮。'],
+['井口值签','两张值签还连在一起，撕口刚好拼上。<br><b>潮井紧接报房的下一班，中间没有别人。</b>',1],
+['浅滩测绘','那时井里还没有淤泥。水深都写在格子里。点航盘的「叠上旧图」就能把这页压在航线上。'],
+['被划掉的艇号','小艇「白羽」，限载一人。出勤记录只有去程。有人用力擦掉了终点，又在旁边写了一个「礁」字。'],
+['压花信封','信封上别着一枝干花，标签上的笔迹是母亲的。<div class="ribbon">{3} 花</div>「若字迹淡了，用怀表看看往日。」'],
+['倒走的纸带','空卷轴在右，满卷轴在左。<b>从最右一字向左读。</b> 电报按六个不同的印记逐字译成岛语。'],
+['报员的留声','许澈的声音从喇叭里出来。「轮到潮井那会儿，我已经交完班，赶去给码头的人分毯子了。」<br><b>许澈值班早于潮井。</b>',1],
+['测向抄件 · 舟','塔楼值守手册。<b>从塔看舟标，朝正东。</b> 旁边有人写道「我从小窗里看小船，一直看到它缩成一个句点」。',2],
+['旧版说明','花版和底图各有一个三角缺口。保持文字朝上看底图，只转动花版。对准缺口后，按孔号从一到四，取出底下的印记。'],
+['沾着泥的鞋','玻璃下压着一张儿童画。有人举着一束光，海上的人沿光爬上了礁石。标题却被老师改成了「熄灯」。'],
+['修塔凭据','「塔上的月印缺了一角，新章明春才到。」<br><b>灯塔只用月印。</b>',1],
+['测向抄件 · 月','月标的刻度被藤蔓吃了一半。剩下的字正好够读。<br><b>从塔看月标，朝西北。</b>',2],
+['灯座划痕','透镜外圈对第一班的印记，中圈对第二班，内圈对最后一班。所有方向以塔为起点，北在正上方。'],
+['海事公报','「21 时 30 分，主航道灯光消失。」当晚的观测点在主航道。它看不见岛的另一面。'],
+['护栏上的红线','一圈红毛线绕在栏杆上。围巾是父亲织的，一头长，一头短。母亲把短的一端塞进了大衣。'],
+['最后的录音','「十二个人，十二个人都上船了吧？……什么，白羽还在外面？把那张海图给我。」耳机里传来镜片齿轮吃力的响声。'],
+['浮标里的铁盒','盒盖贴着两张照片。左边是母亲在礁上，披着一条一头长一头短的围巾。右边是年迈的父亲，站在同一块石头上。'],
+['白羽的残骸','小艇底板上钉着一块铜牌。「赠给那位把整座灯塔转向我的人。许澈。」<br>桅杆的裂缝里卡着一枚鸟印。'],
+['潮声里的合唱','母亲敲响三口钟，把一首四拍的歌装进四只小纸船。它们漂过渡口、磨坊、报房和灯塔。'],
+['远处的渔船','有人在挥手。太阳快落下去了，一艘小船从外海靠岸。甲板上堆满毯子，露出一条短了半截的红围巾。']
+]
+const solved=[
+'五声铜钟穿过海雾。闸门抬起，通往钟庭的栈桥从水里浮了上来。表盖里还藏着一片叠景镜。按 F 寻找天空里的半枚印记，星图里有另一封信。',
+'齿轮重新咬合，停了十七年的钟走了一秒。最后一行只有四个字，「主灯转向」。通往灯塔的门开了。',
+'光珠依次亮起。风叶开始加速，潮井里的水声渐渐低下去。西侧升降笼可以通行了。',
+'白羽号按最后一次航行的轨迹滑过海图。航盘里升起半块黄铜钥匙，上面刻着「值簿 · 左」。另有一页报告，许澈在船离港后独自划向外礁，去取落在那里的求救电台。',
+'电报机吐出一把带泥的钥匙。玻璃花圃解锁了。报文底下还有一行小字，「返航时别看港口，找我的光。」',
+'四片玻璃叠成一朵花，花蕊是半块黄铜钥匙，上面刻着「值簿 · 右」。钥匙下压着一张便条，「海雾太重，我要下塔去接他」。',
+'光束从主航道移开。对岸的人会以为灯灭了。可我看见一条明亮的小路，一直伸到无名礁。',
+'钟声里夹着一段笑。有人从铁盒夹层里喊我的小名。'
+]
+const ending=[
+['第一封回信','一个装着旧磁带的防水袋系在白羽的船舷上。<br><br>「阿满，塔没有坏。我转了灯，划着巡逻艇去找许澈。我们爬上礁石，等到天亮，等到一艘向北的渔船。」'],
+['迟了十七年的信','「他们把我送到北岸医院。医生说我没几天了。你爸赶到时，把我那条破围巾又缝好了。他说你每天都去港口等我。<br><br>我不知道怎样告诉你别再等了。只好把怀表留给你。长大以后，要是想我，就来看一看黄昏。」'],
+['把灯留给归人','父亲没能亲口说出这段话。他替我收着磁带的地址，也替我守了十七年的渡口。<br><br>我在公报背面写下母亲和许澈的名字。东边亮了。<br>我把灯转回去，等第一班船。'],
+['藏在第四拍里的声音','「再来一次，妈妈。最后一下我会！」<br><br>第四声钟敲得歪歪扭扭。母亲笑得接不上气。原来我一直记得那一夜，却忘了我们一起度过的那么多个早晨。<br><br>我按下录音键，跟四岁的自己合唱。']
+]
+
+const bellsKey=[0,2,1,0,1],melody=[2,2,1,0],radio=[5,3,2,0,4,1]
+const mirrors=[1,3,4,11,15,18,20,24],beads=[6,17,22,9]
+const depth=[2,3,2,1,3,1,3,3,2,3,3,3,2,3,2,3,2,1,3,1,3,3,2,3,2]
+const marks=[6,12,14],flowers=[4,0,1,5,3,4,0,2,2,5,3,1,0,1,5,4],holes=[1,11,12,6]
+const dirs=['北','东北','东','东南','南','西南','西','西北']
+const roles=[['罗川','沈棠','许澈'],['灯塔','报房','潮井'],['舟','月','鸟']]
+const solution=[2,1,2,0,2,0,1,0,1]
+const eq=(a,b)=>a.join(',')===b.join(',')
+const runes=arr=>arr.map(glyph).join(' ')
+function trace(bits){
+ let p=10,dx=1,dy=0,seen=new Set(),lit=[],arrows={}
+ while(!seen.has([p,dx,dy].join())){
+ seen.add([p,dx,dy].join());lit.push(p)
+ let j=mirrors.indexOf(p)
+ if(j>=0){let f=bits[j]?1:-1;[dx,dy]=[dy*f,dx*f]}
+ arrows[p]=dx===1?'→':dx===-1?'←':dy===1?'↓':'↑'
+ let col=p%5+dx,row=Math.floor(p/5)+dy
+ if(col<0||col>4||row<0||row>4)return {lit,arrows,out:p===4&&dx===1}
+ p=row*5+col
+ }
+ return {lit,arrows,out:false}
+}
+function rotate(i){return (i%4)*4+3-Math.floor(i/4)}
+const bouquet=holes.map(i=>flowers[rotate(i)])
+function routeError(a,n){
+ if(a.length>=11)return '已走完十步，可点击旧脚印退回。'
+ let b=a.at(-1)
+ if(Math.abs(b%5-n%5)+Math.abs(Math.floor(b/5)-Math.floor(n/5))!==1)return '每一步只能走到上下左右相邻的一格。'
+ if(depth[n]<2+a.length%2)return '触礁。这里在本步水位下不足两尺。'
+ if(marks.includes(n)&&marks.indexOf(n)!==a.filter(v=>marks.includes(v)).length)return '航标顺序不对，先去找前一个航标。'
+ return ''
+}
+function check(r,a){
+ switch(r){
+ case 0:return eq(a,bellsKey)
+ case 1:return eq(a,solution)
+ case 2:{let z=trace(a);return z.out&&beads.every(i=>z.lit.includes(i))}
+ case 3:return a.length===11&&a.at(-1)===4&&marks.every(i=>a.includes(i))
+ case 4:return eq(a,radio)
+ case 5:return eq(a,bouquet)
+ case 6:return eq(a,[5,2,7])
+ case 7:return eq(a,melody)
+ }
+}
+function blank(){return [[],Array(9).fill(-1),[1,0,1,1,0,1,0,1],[20],[],[],[0,0,0],[]]}
+const hints=[
+['用怀表回到黄昏，查看渡口左侧的出港旗语。','旗宽代表钟身宽度，别按音高排。第一声是大钟。','从左向右敲大、小、中、大、中。'],
+['手记里的「值班」分类可以筛出五条证词。先试着把报房和潮井排在最后两班。','如果报房在第二班，塔只能排第一。塔用月印，但月晚于鸟，矛盾。因此报房最早。','依次填许澈／报房／鸟，罗川／潮井／舟，沈棠／灯塔／月。'],
+['光从左边第三行射入，金色箭头显示实际方向。先让光向上。','先经过上方的珠，再折向下穿过第四行，绕到左下角。','按从上到下、每行从左往右的顺序，八面镜中只有第 2、7 面用反斜杠，其余用正斜杠。'],
+['叠上旧图。第一、三、五等奇数步会落潮，必须走标着 3 的格。','第一块航标要用四步抵达，从起点先上再右。第六步抵达第二块。','从左下起，依次走上、右、上、上、右、下、右、右、上、上。'],
+['查看报房纸带卷轴。渡口的旧船票、钟庭木牌、磨坊地契、报房信封能凑齐六种印记。','从右往左译，第一字是火，第二字是花。','按顺序输入火、花、舟、月、山、鸟。'],
+['今夜花版的缺口在上，黄昏的底图缺口在右。把花版顺时针转九十度。','叠好两层后，按孔号取印。第一孔落在第二行末尾。','点下方六个印记中的第 3、2、5、4 个。'],
+['打开右边的三份测向抄件和钟庭值簿。按早到晚，把三枚印记分给外中内圈。','鸟标看塔与塔看鸟标相反。先调外圈，再调中圈，最后调内圈。','外圈指向西南，中圈指向东，内圈指向西北。重置后分别按 5、5、2 次。'],
+['渡口、磨坊、报房、灯塔四处栈桥上，各有一只不挂牌的小纸船。','按船底的拍号排序，同一口钟可以连敲。','敲小、小、中、大。']
+]
+const failures=['钟舌停住了。再看看旗子的宽度和先后。','印泥没有干。检查岗位、印记和证词之间的关系。','光线要经过所有光珠，再从右上角向右射出。','从起点到终点刚好十步，并按序经过三个航标。','纸带被退了回来。检查卷轴方向和译文。','没有吻合。核对缺口与孔号。','焦点落在海里。检查测向时人站在哪里。','歌声断了。按纸船上的拍号再试。']
+function grid(n,fn){return '<div class="grid" style="grid-template-columns:repeat('+n+',1fr)">'+Array.from({length:n*n},(_,i)=>fn(i)).join('')+'</div>'}
+function cell(i,t,cls='',label=''){return '<button data-do="play" data-i="'+i+'" class="'+cls+'" aria-label="'+(label||('格 '+(i+1)))+'">'+t+'</button>'}
+function ringSVG(a){
+ let t='<svg class="rings" viewBox="-180 -180 360 360">'
+ for(let i=0;i<8;i++)t+='<text text-anchor="middle" x="'+(sin(i*TAU/8)*158)+'" y="'+(-cos(i*TAU/8)*158+6)+'" font-size="16" fill="#fff2d2">'+dirs[i]+'</text>'
+ a.forEach((v,i)=>{let d=120-i*38,col=['#e7b673','#7fcecd','#fc8965'][i]
+ t+='<g transform="rotate('+v*45+')"><circle r="'+d+'" fill="none" stroke="'+col+'" stroke-width="30" opacity=".17"/><circle r="'+(d-15)+'" fill="none" stroke="'+col+'"/><path fill="'+col+'" d="M0 -'+(d+15)+'l-12 25 12 -6 12 6Z"/></g>'})
+ return t+'<circle r="11" fill="#ffdf94"/></svg>'
+}
+let layer=false,angle=0
+function mechanism(r,a){
+ if(r===0||r===7){
+ let count=r===0?5:4
+ return '<p>'+(r?'把藏在四只纸船里的曲子送回海上。':'铜钟由大到小排列。根据出港旗语，敲出五声。')+'</p><div class="row center">'+['大','中','小'].map((v,i)=>btn('play','<svg width="'+(76-15*i)+'" viewBox="0 0 80 80"><path d="M10 62Q20 54 21 29Q40 -9 59 29Q60 54 70 62Z" fill="#c28248" stroke="#ffdf94" stroke-width="3"/><circle cx="40" cy="68" r="6" fill="#ffdf94"/></svg><br>'+v+'钟',i)).join('')+'</div><div class="ribbon">'+Array.from({length:count},(_,i)=>'大中小'[a[i]]||'＿').join('　')+'</div>'+btn('replay','▷ 重听已敲的钟')
+ }
+ if(r===1)return '<p>每个人、岗位和印记各出现一次。把三班记录补全。</p><table><tr><th>时刻</th><th>值班人</th><th>岗位</th><th>印记</th></tr>'+[0,1,2].map(j=>'<tr><td>21 : '+(j+1)+'0</td>'+roles.map((opts,k)=>'<td><select aria-label="第'+(j+1)+'班 '+['值班人','岗位','印记'][k]+'" data-id="'+(3*j+k)+'">'+['未定',...opts].map((v,i)=>'<option value="'+(i-1)+'" '+(a[3*j+k]===i-1?'selected':'')+'>'+v+'</option>').join('')+'</select></td>').join('')+'</tr>').join('')+'</table>'
+ if(r===2){let {lit,out,arrows}=trace(a)
+ return '从左侧第三行入射。翻转镜片，让光穿过四颗珠子，从右上角向右出射。'+grid(5,i=>{
+ let j=mirrors.indexOf(i),z=lit.includes(i),cl=z?'lit':'',content=(i===10?'<i>入</i>':i===4?'<i>出</i>':'')+(j>=0?(a[j]?'＼':'／'):beads.includes(i)?(z?'●':'○'):arrows[i]||'·')
+ return j>=0?cell(j,content,cl+' mirror','镜片 '+(j+1)):'<span class="'+cl+'">'+content+'</span>'})+'光珠　'+beads.filter(i=>lit.includes(i)).length+' / 4　　出口　'+(out?'贯通':'无光')}
+ if(r===3)return '左下起航，上下左右走十步到右上，依次经 ① ② ③。点击脚印回退。水深至少两尺，奇数步落一尺。'+grid(5,i=>cell(i,(layer?'<i>'+depth[i]+'</i>':'')+(i===a.at(-1)?'舟':i===20?'起':i===4?'终':marks.includes(i)?'①②③'[marks.indexOf(i)]:'·'),a.includes(i)?'route':''))+btn('layer',layer?'收起旧图':'叠上旧图')+'　已走 '+(a.length-1)+' / 10　'+(a.length===11?'停船':a.length%2?'下步需 3':'下步需 2')
+ if(r===4)return '按收报顺序，把岛印译成六个字。<div class="ribbon">'+runes([...radio].reverse())+'</div><div class="row center">'+words.map((w,i)=>btn('play',w,i)).join('')+'</div><div class="ribbon">'+a.map(i=>words[i]).join(' ')+' ＿'.repeat(6-a.length)+'</div>'
+ if(r===5){
+ let q=holes.map(j=>{for(let i=0;i<angle;i++)j=rotate(j);return j})
+ return '底图缺口在右。转动花版对齐，按孔号输入印记。<div class="row">'+btn('layer',layer?'收起底图':'叠上黄昏底图')+btn('turn','花版 ↻ 90°')+' 缺口在'+'上右下左'[angle]+'</div>'+grid(4,i=>'<span class="'+(q.includes(i)?'lit':'')+'"><i>'+('①②③④'[q.indexOf(i)]||'')+'</i>'+(layer?glyph(flowers[i]):q.includes(i)?'○':'·')+'</span>')+'<div class="row center">'+words.map((_,i)=>btn('play',glyph(i),i)).join('')+'</div><div class="ribbon">'+runes(a)+' ＿'.repeat(4-a.length)+'</div>'
+ }
+ return '从塔望向三枚印记。外、中、内圈按值班先后排列。每次顺转一格，带动紧邻的内侧圈。'+ringSVG(a)+'<div class="row center">'+a.map((v,i)=>btn('play','外中内'[i]+' ↻ '+dirs[v],i)).join('')+'</div>'
+}
+
+// The coastline is painted in depth order. Only spray, ripples, actor and machinery move.
+const cv=document.querySelector('canvas'), ctx=cv.getContext('2d'), plate=document.createElement('canvas')
+plate.width=cv.width=1440;plate.height=cv.height=810
+let c=ctx, seed=93, dusk=false
+const TAU=2*Math.PI, sin=Math.sin, cos=Math.cos
+function rnd(a=1,b){seed=(1664525*seed+1013904223)>>>0;let n=seed/4294967296;return b===undefined?n*a:a+n*(b-a)}
+function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function path(p,f,s,w=1,close=true){
+ c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1])
+ if(close)c.closePath()
+ if(f){c.fillStyle=f;c.fill()}
+ if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}
+}
+function line(p,s,w=1){path(p,null,s,w,false)}
+function oval(x,y,r,h,f,s,w=1){c.beginPath();c.ellipse(x,y,r,h,0,0,TAU);if(f){c.fillStyle=f;c.fill()}if(s){c.lineWidth=w;c.strokeStyle=s;c.stroke()}}
+function disc(x,y,r,f,s,w){oval(x,y,r,r,f,s,w)}
+function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,h);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+function glow(x,y,r,color='#ffb454'){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color+'99');g.addColorStop(.36,color+'38');g.addColorStop(1,color+'00');disc(x,y,r,g)}
+function local(x,y,s,fn,a=0){c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);fn();c.restore()}
+const ink='#071e2a',deep='#0c3240',slate='#235464',copper='#c7814d',cream='#ffedb0',red='#c44e38'
+function pine(x,y,h,col){
+ path([x,y-h*1.05,x-h*.022,y-h*.89,x+h*.022,y-h*.89],col);rect(x-h*.013,y-h*.92,h*.026,h*.92,col)
+ for(let i=0;i<19;i++){let t=i/20,w=h*(.025+t*.126)*rnd(.54,1.17),v=y-h+h*t*.84
+ for(let d of [-1,1])path([x,v,x+d*w*.55,v+h*.08,x+d*w,v+h*.128,x+d*w*.57,v+h*.112,x+d*w*.7,v+h*.134,x,v+h*.1],col)}
+}
+function rock(x,y,w,h,col,face){
+ path([x-w,y,x-w*.84,y-h*.61,x-w*.28,y-h,x+w*.42,y-h*.89,x+w,y],col)
+ path([x-w,y,x-w*.84,y-h*.61,x-w*.28,y-h,x+w*.42,y-h*.89,x-w*.25,y-h*.86,x-w*.42,y-h*.3,x-w*.38,y-h*.68],face)
+ for(let i=0;i<w/8;i++){let u=x+rnd(-.7,.6)*w,v=y-rnd(.1,.65)*h;line([u,v,u-rnd(w*.13),v+rnd(h*.32)],'#020f203d',rnd(1,5))}
+}
+const moons=[690,505,952,660,345,1040,485,820]
+function sky(r){
+ let x=moons[r],y=r===7?258:218
+ rect(0,0,1440,506,dusk?grad(0,498,'#544760','#dc7965','#ffbe77','#fff6c9'):grad(0,490,'#061a31','#114563','#368097','#92c3be'))
+ if(!dusk)for(let i=0;i<400;i++)disc(rnd(1440),rnd(405),rnd(.25,1.36),'#ebffffad')
+ glow(x,y,370,dusk?'#ffce80':'#8ddadb')
+ disc(x,y,81,dusk?'#fff1b2':'#fff4cf');disc(x,y,91,null,'#ffe3ae3d');disc(x,y,104,null,'#ffe3ae29')
+ c.save();c.clip() // fine markings around the lunar disc
+ for(let i=0;i<45;i++)oval(x+rnd(-80,80),y+rnd(-78,78),rnd(2,19),rnd(1,8),'#b1997020')
+ c.restore()
+ for(let i=0;i<29;i++){let a=rnd(-150,1350),b=rnd(138,415),w=rnd(90,330)
+ for(let j=0;j<9;j++){let u=rnd(w),h=rnd(1,10);oval(a+u,b+rnd(15)-u*.05,rnd(15,118),h,dusk?'#fff1b526':'#c6eeee16')}}
+ for(let j=0;j<3;j++){
+ let col=(dusk?['#c87961','#9c5354','#55384a']:['#528798','#286077','#163e56'])[j]
+ let phase=rnd(9),top=a=>405+24*j+sin(a*.012+phase)*39+cos(a*.025)*9+sin(a*.004+phase)*52+sin(a*.09)*3
+ let p=[0,510]
+ for(let a=0;a<=1450;a+=5){let v=top(a)+rnd(-5,5);p.push(a,v);if(j>0&&rnd()<.62)pine(a,v+9,rnd(9,26+j*8),col)}
+ path([...p,1450,510],col)
+ rect(0,330,1440,175,grad(330,505,'#fff9e500',dusk?'#ffb47477':'#b6ebe775'))
+ }
+ rect(0,493,1440,317,dusk?grad(493,810,'#eeaa74','#985457','#271e36'):grad(493,810,'#5598a0','#14516b','#041d33'))
+ for(let i=0;i<950;i++){let a=rnd(1440),v=rnd(493,810);rect(a,v,rnd(2,40),rnd(.5,2.3),'#b9fff21c')}
+ for(let i=0;i<380;i++){let v=rnd(493,810);rect(x+rnd(-1,1)*(v-343)*rnd(.55),v,rnd(2,34),rnd(.3,3),'#fff5bd77')}
+ for(let i=0;i<24;i++)rock(rnd(1440),rnd(500,550),rnd(15,76),rnd(10,39),deep,slate)
+}
+function windowAt(x,y,w,h,on=true){
+ rect(x-4,y-4,w+8,h+10,ink);rect(x,y,w,h,on?grad(y,y+h,'#ffae49',cream):slate)
+ rect(x+w*.5-1,y,2,h,deep);rect(x,y+h*.34,w,2,deep);rect(x-7,y+h,w+14,4,copper)
+ if(on)glow(x+w/2,y+h/2,w*1.7)
+}
+function tower(x,y,k,on){
+ local(x,y,k,()=>{
+ rect(-9,-368,18,40,ink);rect(-1,-437,2,89,ink);disc(0,-437,4,copper)
+ path([0,-425,53,-417,24,-410,0,-411],red)
+ path([-69,0,-37,-276,38,-276,69,0],dusk?'#ffdc9e':'#bcd4c3',ink,4)
+ for(let j=0;j<2;j++){let a=64-j*15,v=-38-j*120;path([-a,v,a,v,a-6,v-50,-a+6,v-50],red)}
+ path([0,0,10,-276,38,-276,69,0],'#0d30488a')
+ for(let i=0;i<290;i++){let v=rnd(-270,0);rect(rnd(-34,25)*(1.6+v*.002),v,rnd(3,11),rnd(1,4),'#17344824')}
+ for(let h of [-221,-113,-40])windowAt(-18,h,13,26,on)
+ rect(-56,-343,112,64,ink);rect(-43,-336,86,52,on?cream:slate)
+ for(let j=-30;j<40;j+=20)rect(j,-336,4,52,deep)
+ for(let j=-68;j<=68;j+=17)rect(j,-305,3,36,ink)
+ rect(-70,-306,140,4,ink);rect(-73,-276,146,13,ink);rect(-66,-266,132,3,copper)
+ path([-67,-343,0,-391,67,-343],red,ink,5);path([0,-391,67,-343,14,-343],'#672639')
+ if(on)glow(0,-309,121)
+ })
+}
+function dawn(t){
+ let q=Math.max(0,Math.min(1,t/8))
+ seed=38
+ rect(0,0,1440,810,grad(0,492,'#061a31','#114563','#e99875','#ffda95'))
+ glow(455,457-q*170,344,'#ffc46e')
+ disc(455,457-q*170,79,'#fff5c6')
+ for(let j=0;j<2;j++){
+ let p=[0,490]
+ for(let a=0;a<=1440;a+=4)p.push(a,404+j*42+sin(a/145+2*j)*24+sin(a/43)*15+rnd(8))
+ path([...p,1440,490],j?'#3d4756':'#885c60')
+ }
+ rect(0,487,1440,323,grad(487,807,'#efae7d','#834544','#102638'))
+ for(let i=0;i<690;i++){let a=rnd(1540),v=rnd(492,816)
+ rect(a+sin(t*2+i)*6,v,rnd(6,59),rnd(1,3),Math.abs(a-445)<rnd(10,190)?'#ffe6a5be':'#ffd3ac4a')}
+ rock(113,540,255,150,deep,slate);tower(178,427,.68,true)
+ for(let j=0;j<21;j++)pine(rnd(0,178),rnd(450,530),rnd(100,300),ink)
+ for(let i=0;i<7;i++){let a=140+(t*27+70*i)%1160,v=160+sin(i+t*.45)*32+i*7,u=sin(t*3+i)*7
+ line([a-13,v-u,a-4,v-2,a,v+2,a+4,v-2,a+13,v-u],ink,2)}
+ ferry(312+Math.min(1,t/24)*297,591+sin(t*2)*3,.69)
+ rect(0,0,1440,810,'rgba(2,14,33,'+(.48*(1-q))+')')
+ rect(0,0,1440,810,grad(530,810,'#04162500','#041625d6'))
+}
+function house(x,y,k,roof=red){
+ local(x,y,k,()=>{
+ rect(-135,-146,270,146,deep)
+ rect(67,-227,33,68,ink);rect(63,-232,41,10,copper)
+ for(let i=-131;i<134;i+=10)rect(i,-139,2,139,'#92cbca35')
+ path([-162,-144,-102,-212,93,-212,161,-144],roof,ink,6)
+ for(let j=0;j<8;j++)line([-102-7*j,-210+j*8,94+8*j,-210+j*8],'#231e3588',2)
+ path([-91,-139,0,-240,95,-139],slate,ink,6);line([-99,-139,0,-244,99,-139],'#e6ac70',4)
+ rect(-31,-95,62,95,ink);rect(-23,-85,46,85,'#743c35');disc(12,-36,3,cream)
+ disc(0,-163,23,ink,copper,4);disc(0,-163,16,cream);rect(-2,-181,4,36,ink);rect(-18,-165,36,4,ink)
+ for(let j of [-108,60])windowAt(j,-102,46,57)
+ rect(-142,-12,284,12,ink)
+ })
+}
+function cable(x,y,b,v,sag,flags=false){
+ let at=t=>y+(v-y)*t+4*sag*t*(1-t),ax=t=>x+(b-x)*t,p=[]
+ for(let i=0;i<=60;i++)p.push(ax(i/60),at(i/60))
+ line(p,ink,2.5)
+ if(flags)for(let t=.04;t<.99;t+=.055){let a=ax(t),z=at(t);path([a,z,a+17,z+3,a+15,z+rnd(19,36)],rnd()>.5?red:'#ffbd71')}
+}
+function lantern(x,y,k=1){
+ local(x,y,k,()=>{rect(-10,-20,20,28,ink);rect(-7,-17,14,21,'#ffca64');rect(-13,-20,26,4,copper);rect(-12,6,24,4,ink);glow(0,-7,78);disc(0,-7,5,cream)})
+}
+function ferry(x,y,k){
+ local(x,y,k,()=>{
+ rect(-70,-85,21,59,ink);rect(-70,-71,21,13,red);rect(-35,-85,109,64,deep)
+ rect(-47,-91,131,9,ink)
+ for(let i=-24;i<=42;i+=33)windowAt(i,-77,22,26)
+ rect(14,-165,4,74,ink);cable(15,-157,-155,-27,28);cable(16,-157,159,-40,28)
+ path([-169,-47,-19,-34,165,-60,107,3,-132,3],ink);line([-162,-36,-19,-24,157,-48],red,6)
+ for(let i=-112;i<130;i+=52)disc(i,-17,10,deep,ink,5)
+ lantern(16,-151,.6)
+ })
+}
+function bells(x,y){
+ local(x,y,1,()=>{
+ for(let v of [-119,108]){rect(v,-188,13,188,ink);rect(v,-185,3,175,copper)}
+ rect(-135,-189,270,15,ink);path([-146,-190,-123,-207,123,-207,146,-190],red,ink,3)
+ for(let i=-1;i<2;i++)local(i*75,-122,1-i*.23,()=>{
+ rect(-2,-64,4,58,ink);disc(0,27,7,copper)
+ path([-30,21,-22,11,-17,-16,-10,-24,11,-24,17,-16,22,11,30,21],copper,ink,3)
+ path([-19,12,-15,-14,-6,-22,-9,10],cream);rect(-31,18,62,5,'#ffc36e');rect(-20,6,40,4,deep)
+ })
+ })
+}
+function station(x,y){
+ rect(x-8,y-284,16,284,ink)
+ for(let i=0;i<6;i++)line([x-10,y-i*41,x+10,y-i*41-20,x-10,y-i*41-41],copper,2)
+ local(x,y-235,1,()=>{
+ path([-117,-30,129,-30,106,11,69,44,29,58,-33,58,-79,37,-102,12],slate,ink,7)
+ oval(6,-31,124,25,deep,'#94bbb1',5)
+ for(let i of [-111,119,-47,65])line([i,-32,3,-122],ink,3)
+ disc(3,-119,9,red);glow(3,-119,35)
+ },.56)
+}
+function scene(r){
+ dusk=S.old;seed=281+r*73;c=plate.getContext('2d');sky(r)
+ let m=[1100,730,410,1170,984,560,895,300][r]
+ rock(m,545,r===5?540:380,144,deep,slate)
+ for(let i=0;i<80;i++){let a=rnd(-290,290);pine(m+a,490+Math.abs(a)*.15,rnd(38,135),rnd()>.4?'#103747':'#144555')}
+ if(r===0||r===6||r===7)tower(m,438,r===6?.91:r===7?.47:.74,r===0||dusk||S.win[6])
+ if(r===0){rock(927,506,124,70,deep,slate);house(921,483,.52);ferry(242,577,.85)}
+ if(r===1){rock(1014,533,208,90,deep,slate);rock(472,534,177,84,deep,slate);house(479,505,.96);house(998,505,1.15,'#426570')
+   local(730,579,1,()=>{rect(-102,-355,204,355,deep);rect(-88,-344,176,336,slate)
+   for(let i=-69;i<=69;i+=46)rect(i,-176,23,176,deep)
+   path([-126,-353,0,-482,126,-353],red,ink,6)
+   rect(-7,-498,14,32,ink);disc(0,-492,7,cream)
+   disc(0,-265,83,ink,copper,6);disc(0,-265,71,'#f7df9e')
+   local(0,-265,1,()=>{for(let i=0;i<12;i++){rect(-2,-65,4,11,ink);c.rotate(TAU/12)}
+   line([0,55,0,0,-37,10],ink,7);disc(0,0,8,red)})
+   })}
+ if(r===2){house(595,497,.77);path([280,499,358,212,462,212,534,499],'#cba779',ink,6)
+ path([258,259,409,139,553,259],red,ink,6);windowAt(386,342,37,67);house(1150,529,.59)}
+ if(r===3){for(let x of [0,1200])for(let i=0;i<10;i++)rock(x+rnd(240),570,rnd(100,230),rnd(150,530),ink,deep)
+ for(let x of [538,895]){rect(x,220,22,350,ink);rect(x,220,4,350,copper)}
+ rect(487,212,483,27,deep);rect(478,207,500,7,copper)
+ for(let y of [308,312])disc(726,y,81,null,ink,9)
+ for(let i=0;i<8;i++)local(726,308,1,()=>rect(-3,-80,6,160,deep),i*TAU/8)
+ disc(726,308,26,copper,ink,7);rect(645,302,5,277,ink);rect(802,302,5,211,ink)
+ for(let i=0;i<30;i++)rect(523+i*14,486,12,90,slate)}
+ if(r===4){station(1005,427);house(928,552,1.12);house(1201,522,.51)}
+ if(r===5){oval(609,484,346,317,'#86edce7d',ink,9)
+ for(let i=45;i<=345;i+=60)oval(609,484,i,317,null,deep,5)
+ for(let i=0;i<5;i++){let v=202+i*64,w=345*Math.sqrt(1-((v-484)/317)**2);rect(609-w,v,w*2,6,deep)}
+ rect(259,417,700,118,deep)
+ for(let i=0;i<76;i++){let x=rnd(296,931),h=rnd(51,150);line([x,546,x-5,546-h],slate,5)
+ for(let j=0;j<4;j++)oval(x-5+cos(j*1.57)*10,546-h+sin(j*1.57)*10,10,10,['#e67d62','#f0b655','#e9ece2'][i%3]);disc(x-5,546-h,6,copper)}
+ house(611,556,.65,'#517d70')}
+ if(r===6){house(1090,514,.74);for(let i=0;i<5;i++)rock(820+i*60,552,125,83,ink,deep)}
+ if(r===7){ferry(984,555,1.23);for(let i=0;i<18;i++)rock(rnd(1440),rnd(538,620),rnd(40,130),rnd(38,94),ink,slate)}
+ for(let side of [0,1440]){rock(side,569,166,176,ink,deep)
+ for(let i=0;i<17;i++)pine(Math.abs(side-rnd(132)),532,rnd(160,495),ink)}
+ for(let x of [158,1282]){rect(x,316,13,304,ink);rect(x-21,338,56,9,ink);rect(x+2,321,2,276,slate);lantern(x+7,369)}
+ cable(0,257,162,344,27);cable(1285,338,1450,205,41)
+ if(r===1||r===4||r===5){cable(162,338,690,312,69,true);cable(690,312,1285,338,81,true)}
+ if(r===0||r===7)bells(803,606)
+ if(r===0&&dusk){
+ let a=298
+ for(let w of [48,14,31,48,31]){path([a,339,a+w,339,a+w,382,a+w*.5,371,a,382],red,ink,2);a+=w+14}
+ line([162,335,550,339,683,397],ink,3)
+ }
+ let a=[450,368,1110,353,392,1116,397,475][r]
+ rect(a-8,467,16,158,ink);rect(a-48,466,96,70,'#84372e',ink);rect(a-53,461,106,10,red);rect(a-29,483,58,8,ink);rect(a-13,502,26,18,cream)
+ for(let i=0;i<=15;i++){let u=i*103
+ rect(u,620,22,185,ink);line([u,634,u+103,730],ink,13);line([u,735,u+105,635],ink,9)
+ for(let j=0;j<6;j++)rect(u-2,652+j*5,26,3,'#355159')
+ if(i%3===0){rect(u,541,20,81,ink);rect(u,540,21,5,slate);if(i<12)cable(u+8,550,u+315,550,33)}
+ }
+ rect(0,619,1440,33,ink);rect(0,630,1440,4,slate)
+ for(let a=-30;a<1460;a+=52){path([a,602,a+51,602,a+39,622,a-12,622],rnd()>.4?'#8b5b43':'#735043',ink,1.6)
+ for(let j=0;j<5;j++)rect(a+rnd(14),rnd(605,620),rnd(31),1,'#efb66653')}
+ rect(0,603,1440,2,'#e8b066')
+ for(let i=0;i<28;i++){let x=rnd()>.5?rnd(-28,166):rnd(1265,1488);rock(x,810,rnd(64,189),rnd(33,142),'#061624','#0b2936')}
+ let pix=c.getImageData(0,0,1440,810),d=pix.data
+ for(let i=0;i<d.length;i+=4){let v=rnd(-9,9);d[i]+=v;d[i+1]+=v;d[i+2]+=v}
+ c.putImageData(pix,0,0);c=ctx
+}
+
+let x=300,goalX=300,facing=1,pending=null,previous=0,step=0,keys={},hover=-1
+function actor(t,walking){
+ local(x,615,1,()=>{
+ oval(0,0,26,5,'#07192791')
+ c.scale(facing,1)
+ for(let d of [-1,1]){let v=d*(walking?sin(step)*11:6),lift=walking?Math.max(0,d*cos(step))*6:0
+ line([0,-29,v,-6-lift,v+6,-5-lift],ink,10)}
+ c.translate(0,sin(t*3)*1.2+(walking?Math.abs(cos(step))*3:0))
+ path([-9,-57,-39,-52+sin(t*6)*3,-56,-58+sin(t*7)*6,-41,-43,-13,-43],red)
+ path([-14,-54,-25,-17,18,-18,9,-54],'#e55435',ink,2);path([-13,-49,-18,-21,-9,-20,0,-45],'#9d302b')
+ disc(1,-64,16,ink);oval(9,-63,10,12,'#ffd398');disc(14,-65,1.7,ink)
+ path([-19,-57,-16,-78,-5,-86,10,-83,24,-70,3,-70,-3,-52],red,ink,2)
+ line([-13,-78,0,-84,11,-81,21,-71],'#ffb766',3)
+ line([-10,-52,11,-51],'#ffba4c',7)
+ line([1,-46,13,-32,24,-39],ink,8);lantern(27,-25,.66)
+ })
+}
+function animate(now){
+ let dt=Math.min(.05,(now-previous)*.001);previous=now
+ const t=S.still?1:now*.001,r=splash?0:S.room
+ let walk=false
+ if(!panel.open&&playing){
+ let dir=lens?0:+(keys.d||keys.arrowright||false)- +(keys.a||keys.arrowleft||false)
+ if(dir){goalX=dir>0?1350:90;pending=null}
+ if(Math.abs(goalX-x)>.2){facing=Math.sign(goalX-x);x+=facing*Math.min(dt*465,Math.abs(goalX-x));step+=dt*17;walk=true}
+ else if(pending!==null){let h=pending;pending=null;use(h)}
+ }
+ if(playing&&L().at>=0){innerFrame(t,walk);requestAnimationFrame(animate);return}
+ if(mode==='story'&&creditsAt){
+ dawn(S.still?14:(now-creditsAt)/1000)
+ requestAnimationFrame(animate);return
+ }
+ c.drawImage(plate,0,0)
+ for(let i=0;i<100;i+=3){let v=658+i; c.globalAlpha=.21*(1-i/100);c.drawImage(plate,180,600-i*2,1080,4,180+sin(i*2+t*3)*12,v,1080,3)}
+ c.globalAlpha=1
+ for(let i=1;i<=65;i++){let a=220+(i*573%994),y=655+(i*277%96);rect(a,y,13+12*sin(t*2+i),1.5,'#97e8e764')}
+ if((r===0||r===6||r===7)&&(r===0||S.old||S.win[6])){
+ let a=[1100,0,0,0,0,0,895,300][r],v=438-309*(r===0?.74:r===6?.91:.47),b=r===7?1:-1
+ let g=c.createLinearGradient(a,v,a+b*920,v)
+ g.addColorStop(0,'#fffccf80');g.addColorStop(1,'#fff5c400')
+ let h=sin(t*.58)*64+49
+ path([a,v-8,a+920*b,v+h-92,a+920*b,v+h+92,a,v+8],g);glow(a,v,91)
+ }
+ if(r===2)local(410,254,1,()=>{
+ for(let i=0;i<4;i++){rect(-5,-198,10,198,ink);rect(-46,-194,41,130,'#ffe3ab');for(let j=0;j<8;j++)rect(-46,-194+j*17,41,3,copper);c.rotate(TAU/4)}
+ disc(0,0,24,ink,copper,6)
+ },t*(S.win[2]?.48:.045)+.5)
+ for(let i=0;i<10;i++){
+ let a=(i*109+t*28)%1780-160,v=240+sin(i*6.75+t*.48)*35+i*4,u=sin(t*3+i)*5
+ line([a-10,v-u,a-4,v-2,a,v+2,a+4,v-2,a+10,v-u],ink,1.8)
+ }
+ for(let i=0;i<44;i++){let a=90+(i*413.791+t*9)%1260,v=550+sin(i*4.78)*65+cos(t+i)*9
+ disc(a,v,1.3+sin(t*2+i)*.82,'#ffe29cbb')}
+ if(!playing&&V===6)signal(t)
+ if(playing){
+ let j=boats.indexOf(r)
+ if(j>=0&&!S.boats[j]){
+ let a=boatX[j],v=574+sin(t*2)*3
+ path([a-21,v,a+23,v-4,a+11,v+8,a-11,v+9],'#fff7cf');path([a-11,v,a+4,v-15,a+12,v-3],'#efb75d')
+ glow(a,v,26)
+ }
+ actor(t,walk);skyPaint(t)
+ }
+ rect(0,0,1440,132,grad(0,132,'#00121fd9','#00121f00'));rect(0,667,1440,143,grad(667,810,'#01151f00','#01151fed'))
+ requestAnimationFrame(animate)
+}
+
+// A watch lens superimposes the two skies at the pointer, revealing whole island marks.
+let lens=false,lx=720,ly=280,other=document.createElement('canvas')
+other.width=1440;other.height=810
+const skyMarks={1:[320,192,3,3],3:[985,162,0,1],5:[277,242,5,4],7:[1110,252,2,2]}
+const skyKey=Object.values(skyMarks).sort((a,b)=>a[3]-b[3]).map(a=>a[2])
+function mark(x,y,id,n,together,t){
+ local(x,y,1,()=>{
+ if(together){disc(0,0,73,'#001b31cf','#f9ca73',1.6);disc(0,0,67,null,'#f9ca7366')}
+ for(let i=0;i<n;i++){
+ let u=20*i-(n-1)*10,v=-47
+ glow(u,v,(together?13:9)+sin(t*4)*3)
+ path([u-5,v,u-1.5,v-1.5,u,v-8,u+1.5,v-1.5,u+5,v,u+1.5,v+1.5,u,v+8,u-1.5,v+1.5],together?cream:'#ffefbcaa')
+ }
+ if(!together){c.beginPath();c.rect(S.old?-44:0,-43,44,90);c.clip()}
+ c.translate(-36,-31);c.scale(3,3);c.strokeStyle=together?'#ffe69f':S.old?'#7b32348c':'#f8f9c97d';c.lineWidth=together?1.2:.72
+ c.stroke(new Path2D(paths[id]))
+ })
+}
+function toggleLens(){
+ if(!S.win[0])return
+ lens=!lens;pending=null;goalX=x
+ if(lens){
+ S.old=!S.old;scene(S.room);other.getContext('2d').drawImage(plate,0,0)
+ S.old=!S.old;scene(S.room)
+ tone(784);toast(skyMarks[S.room]?'天空里有半枚岛印。移动镜片，点击合拢的印记。':'此处天空没有岛印。打开星图查看线索。')
+ }
+ hud()
+}
+function skyPaint(t){
+ let p=skyMarks[S.room]
+ if(!lens){if(p&&S.win[0]&&!S.stars.includes(S.room))mark(...p,false,t);return}
+ c.save();c.beginPath();c.arc(lx,ly,136,0,TAU);c.clip()
+ c.globalAlpha=.64;c.drawImage(other,0,0);c.globalAlpha=1
+ if(p)mark(...p,true,t)
+ c.restore()
+ disc(lx,ly,135,null,cream,3);disc(lx,ly,142,null,'#ac7548',5)
+ for(let i=0;i<32;i++)local(lx,ly,1,()=>rect(-1,121,2,i%4?5:11,cream),i*TAU/32)
+}
+function aim(e){let z=cv.getBoundingClientRect();lx=(e.clientX-z.left)*1440/z.width;ly=(e.clientY-z.top)*810/z.height}
+cv.onpointermove=e=>{if(lens)aim(e)}
+function capture(){
+ let p=skyMarks[S.room]
+ if(p&&Math.hypot(lx-p[0],ly-p[1])<=80){
+ if(!S.stars.includes(S.room))S.stars.push(S.room)
+ save();toggleLens();chime(2);starBook()
+ }else toast(p?'让整枚岛印落在镜片中央，再点击。':'此处没有岛印。试试别处。')
+}
+function starBook(){
+ let list=S.stars.map(r=>'<div class="ribbon">'+names[r]+'　'+'✦'.repeat(skyMarks[r][3])+'　'+glyph(skyMarks[r][2])+'</div>').join('')
+ let complete=S.stars.length===4
+ modal('stars','怀表背面 · '+S.stars.length+' / 4','<p>黄昏刻了一半，今夜刻了另一半。打开叠景镜，在天空寻找闪烁的星点，点亮星点下方的岛印。钟楼、井架、玻璃穹顶、白羽号各看守一片天空。</p>'+list+
+ (S.post?'<h3>隐章 · 从前慢</h3><p>表底弹开，里面夹着父亲寄不出去的邮票。</p><div class="letter">满满，后来我才懂。你一直在等的，也许只是一次好好的告别。<br>邮票留给你。写一张吧，寄给谁都可以。</div><textarea id="reply" maxlength="56" placeholder="写给故人，或写给此刻的自己。">'+escapeText(S.reply)+'</textarea><small>用当前岸边风景制作明信片。仅保存在本机。</small>':complete?'<p>把岛印译成字，沿着星光由少到多排列。</p><div class="row center">'+[3,4,2,5,1,0].map(i=>btn('word',words[i],i)).join('')+'</div><div class="ribbon">'+S.code.map(i=>words[i]).join(' ')+' ＿'.repeat(4-S.code.length)+'</div><div class="msg"></div><details><summary>对照词典</summary><p>'+words.map((w,i)=>glyph(i)+w).join('　')+'</p></details>':'<small>不同年代都可以使用叠景镜。按 F 或点击按钮收放，方向键移镜，Enter 记录。</small>'),
+ S.post?btn('postcard','保存明信片 PNG','','gold'):complete?btn('verify','开表','','gold')+btn('erase','退一字'):btn('lens','举起叠景镜','','gold'))
+}
+function starAction(cmd,i){
+ if(cmd==='stars')starBook()
+ if(cmd==='word'&&S.code.length<4){S.code.push(i);save();starBook()}
+ if(cmd==='erase'){S.code.pop();save();starBook()}
+ if(cmd==='verify'){if(eq(S.code,skyKey)){S.post=true;save();hud();chime(2);starBook()}else $('.msg').textContent='指针没有转动。数一数每枚印记上的星点。'}
+ if(cmd==='postcard'){
+ let card=document.createElement('canvas');card.width=1440;card.height=997
+ let p=card.getContext('2d');p.drawImage(cv,0,0);p.fillStyle='#f8e5bf';p.fillRect(0,810,1440,187)
+ p.fillStyle='#142f3c';p.font='34px SimSun,serif'
+ let a=Array.from(S.reply.replace(/\s/g,' ')||'灯一直亮着。')
+ for(let j=0;j<2;j++)p.fillText(a.slice(j*28,j*28+28).join(''),68,892+50*j,998)
+ p.fillStyle='#ad4835';p.strokeStyle='#ad4835';p.lineWidth=3;p.strokeRect(1130,850,253,106)
+ p.font='bold 28px SimSun,serif';p.fillText('返潮岛 · '+names[S.room],1145,895);p.font='22px serif';p.fillText('雾钟来信　/　'+(S.old?'黄昏':'今夜'),1152,932)
+ let b=document.createElement('a');b.href=card.toDataURL();b.download='雾钟来信-'+names[S.room]+'.png';b.click()
+ }
+}
+
+// Each line is a place with a physical clue, an action and its reasoning.
+// Answers use zero-based indices in the alphabet printed beside each task.
+const boroughs=['四窗邮舍','鲸骨镜厂','雨水走廊','听潮剧场','长青山','候鸟学堂','年轮井','沉默街','潮外岛']
+const rooms=`邮差小径 分拣厅 顶楼暗房 第四扇窗
+碎光滩 吹玻璃房 月镜阁 水银暗室
+闸前石桥 配水间 泵塔上层 退潮地窖
+幕前广场 道具库 提词人楼座 幕布背面
+落籽坡 标本馆 树冠温床 地下根窟
+环礁栈桥 航海教室 测星平台 反写书库
+化石湾 校时所 日晷天台 纪年深井
+旧报街口 洗印铺 阁楼电台 证物库
+逆潮港 无针表坊 天球仪室 第一座灯`.split(/\s+/)
+const eras=['八十年前 · 初潮','三十五年前 · 盛夏','十七年前 · 黄昏','今夜 · 雨季','五十年后 · 林海']
+const toolsData=[
+ ['旧邮戳','螺纹杆','三角钥片','开窗摇柄','抽开底屉','挂毯','卷起挂毯，墙后是一排黄铜齿。'],
+ ['破镜框','曲面镜','绿晶夹','滤光镜','掀开风箱','镜柜','转开镜柜，强光从墙的另一面射出。'],
+ ['旧钓轮','绕线轮','铁钩','起井钩','拨开木桶','排水栅','推开排水栅，水底能看见一个活环。'],
+ ['残面具','半张脸','金羽','夜莺面具','掀起舞衣','化妆台','挪开桌子，后台门认得演员的脸。'],
+ ['松果罐','油松脂','燧石','引火灯','翻开草席','藤墙','扯开藤墙，树洞里一片漆黑。'],
+ ['断罗盘','磁针','软木','浮针','挪动书堆','水盆','移开盆盖，盆底的石环随着磁极移动。'],
+ ['发条盒','游丝','金摆','校时摆','拉下长索','摆柜','拉开柜门，摆钟正等着一次心跳。'],
+ ['相机','快门','玻璃底片','针孔相机','翻出底片','布景','掀开布景，拍下墙上的暗字就能找到门。'],
+ ['贝壳匣','骨哨','气囊','唤潮笛','翻起地垫','鲸骨','抬起鲸骨，门后传来鲸的呼吸。']
+]
+const letters=[
+ '爸爸替我量过那面墙。第四扇窗后，藏着一间只收退信的邮局。信封上有九只咬在一起的齿轮。落款是我的名字，日期却在五十年后。',
+ '工匠把潮水封在玻璃里。敲一敲，它会重复昨晚的浪声。把玻璃磨成表面那么薄，又会发生什么？',
+ '三十五年前，每家每户都向井里倒进一瓢水。后来人们听见年幼的自己在井底喊，水凉，快上来。',
+ '台上的人一律戴着面具。他们想证明潮水只记得声音。散场后，镜面却留下所有人的脸。最后一排坐着一位没有影子的钟表匠。',
+ '我数了树桩的年轮。岛上的树都有同一年被火烧过的伤疤，连灾后新种的也有。我们脚下的岛在重复发芽。',
+ '岛语里的「月」是回看，「舟」是送往远方。古人把两者写在一起，教孩子和记忆告别。门背刻着一句话，塔只是指针。',
+ '井底有一块嵌着螺的表盘。钟表匠拾起它的一瓣，做了这块怀表。从此岛上每次退潮，它就会多出一分钟。',
+ '公报的铅字背后还有一行反字。「被删去的名字也会长成树。」那不是预言，是有人请后来的人替他们说话。',
+ '岛屿是一只倒扣在海上的钟。有人把舍不得忘的那一分钟，借给整座岛。现在，轮到我把时间还回去了。'
+]
+// name | scene evidence | request | symbols | solution | direction | rationale
+const riddles=`四扇窗|门楣画了四扇窗，屋里只通三间。邮差沿街从左到右画下窗花：花、舟、鸟、月。|按窗花次序敲前三扇，再敲藏起来的末窗。|舟月花鸟|2031|数一数房檐下的窗户。|花舟鸟在室内，月窗封在夹墙里。
+倒邮戳|邮戳盖在吸墨纸上，透过背面能读到 2047。印泥上方留一道横线。|保持上下不变，把透过纸背看到的数字顺序复原。|0123456789|7402|像站在镜子对面一样读。|左右互换，末位在最前。
+暗房的光|父亲用红灯洗照片。旧笔记写着「先让纸遇光，再显影，最后定影。水洗永远排在定影后」。|依次拉下四支药槽的把手。|洗显光定|2130|先后关系写在药瓶侧面。|光、显、定、洗才能使影像留住。
+无人领取|一份退信单标着岛语 {2}{0} 和 {1}{5}。附注写着，两组交换位置，组内不倒置。|照附注译出四字。|月鸟舟花山火|1520|从渡口与钟庭的印记找译文，或查下方词典。|第二组鸟火在前，第一组舟月随后。
+晒镜架|早晨太阳在东。架子正面朝北，背面朝南。影子从长缩短，到午时指北，傍晚再拉长。|填清晨、正午和傍晚影子指向。|东南西北|230|清晨的影子背向太阳。|日出向西，午时向北，日落向东。
+玻璃的颜色|红光和绿光合成黄，绿光和蓝光合成青，红蓝合成紫。三盏灯分别漏了红、绿、蓝。|黄灯补回漏掉的红，青灯补回绿，紫灯补回蓝。依次写出修理前还亮着的颜色。|红绿蓝|120|从原来的组合里去掉漏色。|黄剩绿、青剩蓝、紫剩红。
+反照月|两块平面镜分别把左右和上下对换。镜后的箭头依次朝北、西、南、东。|逆推原来四支箭头的方向。|东南西北|1032|两次不同轴的反射合成一次半转。|南、东、北、西各自指向相反一边。
+光的脚印|一束光朝东。遇第一片镜向右折，第二片向左折，第三片仍向左，第四片再向右。|记下每次折射后的方向，起点不计。|东南西北|1030|每次转九十度。|东转南，回东，再北，再东。
+桥下水刻|水尺零点在桥底下方九尺。船桅露出水面四尺，过桥还要多留一尺。|水尺读数为 2、5、4、7 时，依次决定放行或等潮。|行等|0101|水面到桥底至少要有五尺。|读数不超过四尺时可行。
+三支水管|甲每分入三升，乙每分出两升，丙每分入一升。空池起步，依次运行甲两分、乙一分、丙三分。|输入每段结束后的水量，单位为升。|0123456789|647|每次从上次的水位开始。|先得六，减二，再加三。
+浮标电池|木塞能浮，铜块会沉。木塞可带两块铜，带三块就会沉。架上四组分别为一木三铜、两木三铜、一木两铜、两木五铜。|依次记录四组的浮沉。|浮沉|1001|每一木提供两个位置。|可带的上限依次为二、四、二、四。
+退潮刻|正午满潮。每隔三小时依次经过半落、最低、半涨、满潮，再循环。|依次写出下午六点、晚九点、次日凌晨三点的水势。|满落低涨|231|在时钟上向前数三小时一格。|两格最低，三格半涨，五格半落。
+空席回声|远处的拍手声重复三次。台阶上刻着「原音 • • —　回声把短拍变长，长拍变短」。|输入原音及紧跟的第一次回声。|短长|001110|先照抄，再反相。|短短长之后是长长短。
+面具排练|燕子紧跟狐狸，鹿在狐狸前。鲸最后一个登台，谁也没有重复。|排出四位演员出场顺序。|狐鹿鲸燕|1032|把狐狸和燕子当成一组。|鹿在狐燕之前，鲸压轴。
+节拍缺页|一小节四拍。长音占两拍，短音一拍，休止一拍。残谱「长 短 □／休 □ 短／□ 长 休」。缺的都要发声。|依次填补三处缺音。|短长|010|凑齐每节四拍。|第一节缺一拍，第二节缺两拍，第三节缺一拍。
+提词纸条|幕后一张纸写着「月照长舟，鸟过空山，火映红花」。上面压着一张剪去中间两列的纸。|依次读出各句露出的首尾。|月鸟舟花山火|021453|读完一行再换行。|月舟、鸟山、火花。
+种子的旅行|松子的记录：风起先离枝，落地才会裂壳，下雨后冒根，最后见绿。|依次拼出四幅生长图。|根叶落裂|2301|先离树，最后朝着光。|落、裂、根、叶。
+夜行的花|三种花各开四小时。白花 20 时开，蓝花午夜开，红花凌晨四时开。开花时间前闭后开。|按 22 时、次日 05 时、01 时、23 时的顺序辨认。|白蓝红|0210|跨过午夜再查。|白花在前夜，蓝花午夜，红花清晨。
+落叶方向|坡上三株树排成一线。风总向东。松针最东，枫叶在银杏西，三种叶片飞行距离相等。|从西到东排列母树。|松枫杏|120|叶片飞行距离不改变次序。|枫在杏西，松在最东。
+菌丝来电|根网从甲分到乙和丙，乙只通丁，丙只通戊，戊通己。电信只向前走，每段耗时相同。|从甲出发，输入最晚收到消息的一条完整路径。|甲乙丙丁戊己|0245|找分支最长的根须。|经丙、戊才能到达第三层的己。
+归雁|观察员背向北方，向前一步，向左一步，后退一步，再向右一步。全程没转身。|依次写下四次行进的绝对方向。|东南西北|1032|面朝南，左边是东。|南、东、北、西。
+逆风课堂|纸条上写「花开在山南。舟泊于月下。火引归鸟。」老师只在名词下画了线。|从最后一句向前读，句内保持顺序，译出六个岛印。|月鸟舟花山火|512034|反转三个句子，忽略介词和动词。|火鸟、舟月、花山。
+北斗缺口|星历依次画着月牙朝左、上、右、下。每晚转四分之一圈。第一晚朝左。|写出第三、六、九、十二晚朝向。|左右上下|1203|每四晚重复。|右、上、左、下。
+古岛句法|旧碑上刻「舟 月」意为回望船，「山 火」意为照亮山。动作写在对象之后，鸟代表传信。|用岛印写下「照亮船、回望山、给花传信」。|月鸟舟花山火|254031|先写动作作用的对象。|舟火、山月、花鸟。
+螺的年表|石螺压在灰层下，灰层盖住红砂，红砂压住石螺。白盐在灰层上。|从最早到最晚依次选择。|灰螺盐砂|1302|越早沉积的位置越低。|螺、砂、灰、盐。
+走慢的钟|正午对时，之后每过一小时慢五分钟。到下午三点，分针突然往前拨了十分钟。|刚拨完钟面显示几点几分？用 24 小时制四位数字。|0123456789|1455|慢十五，再加十。|比十五点慢五分钟。
+日晷残片|影子从西到北再到东，三次记录分别相隔三小时。正午时影子指北。|写出西影和东影各自对应的整点，四位数字。|0123456789|0915|正午前后三小时。|九点与十五点。
+时间信标|怀表以今夜为零。旧城距今三十五年，建塔距今八十年，灾夜距今十七年，林海在未来五十年。|按离今夜从近到远排序。|塔城灾林|2103|只比较距离的大小。|十七、三十五、五十、八十。
+被改的报头|三行铅字从左至右「潮晚报／钟夜海／信来灯」。排字匠圈出从右上至左下的斜线。|沿斜线依次取字。|灯报信夜钟|132|右上角是报。|报、夜、信。
+底片上的人|照片左起为许、沈、罗、顾。底片先左右翻转，再把正中两人互换。|写出修复员最后看到的顺序。|沈顾罗许|1023|翻转后顾在最左。|顾罗沈许，互换得顾沈罗许。
+三次广播|短波台每六分广播一次，灯船每八分一次。两者 19 时整同时开机。|写下下一次重合的时刻，四位数字。|0123456789|1924|同时是六和八的倍数。|二十四分首次重合。
+署名|签名处只有三段残句「山高水长／舟过月下／鸟归火旁」。说明写着「取首字，末行先行」。|恢复署名。|月鸟舟花山火|124|从下往上。|鸟、舟、山。
+潮外的路|海图上北下南。第一段向西，过鲸骨后原路折返一格，再连续两次向左拐。|写出四段方向。|东南西北|2032|折返后面朝东。|西、东、北、西。
+空表盘|表盘上只有六个等分的字，顺时针为月鸟舟花山火。从月起，顺两格、逆三格、顺五格。|依次记录三次落点。|月鸟舟花山火|254|经过月后继续循环。|落在舟、火、山。
+星海反照|北天从左至右是鸟、花、月。水面只翻转上下。潜水员从水下看向相反的岸，左右又反一次。|先读岸上的倒影，再读潜水员笔记，均从左往右。|月鸟舟花山火|130031|第一组不改变左右。|鸟花月，月花鸟。
+初灯之约|岛人把「月」写作回望，「火」写作照亮，「舟」写作远送。动词在对象之后。|翻译「回望花，照亮山，送走鸟」。|月鸟舟花山火|304512|每两个字一组。|花月、山火、鸟舟。`.split('\n').map(row=>row.split('|'))
+const stanzas=['霜落灯芯，给迟归的人留一格空白。','砂粒烧成玻璃之前，曾在海里走过几个春天？','今天我关了一道闸，十年后有人能走过这里。','观众席有人哭了，我就把散场的铃又敲迟了一分钟。','一粒松子能记住的事，比我写在纸上的还多。','等候鸟回来，替我问问北岸的秋天。','如果你听见两次滴答，第二次来自将来。','不要再替不在场的人签字。','我们从来没有发明时间。只学会了借走它。']
+const voices=['守门人的粉笔','学徒的账页','阁楼上的留字','封存信笺']
+const sectors=[0,0,4,6,7,8,9][V],zone=i=>Math.floor(i/4)
+function landFresh(){return {at:-1,era:3,visited:[],searched:[],won:[],split:[],made:[],unlocked:[],flags:[],memory:[],cases:[],sealed:[],lines:[],crossed:[],ends:[],seq:[],spin:Array(9).fill(0),runs:{},hint:{},assist:false,hidden:false,clock:false}}
+function landOK(o){
+ if(o.v===1){o.land=landFresh();o.v=V;return true}
+ if(!Number.isInteger(o.v)||o.v<2||o.v>V)return false
+ let q=o.land,n=[0,0,4,6,7,8,9][o.v]*4,ok=(i,k)=>Number.isInteger(i)&&i>=0&&i<k
+ if(!q||!ok(q.at+1,n+1)||!ok(q.era,5)||![q.hidden,q.assist,q.clock].every(t=>typeof t==='boolean'))return false
+ for(let [k,max] of Object.entries({visited:n,searched:76,won:2*n,split:9,made:9,unlocked:9,flags:12,memory:20,cases:4,sealed:9,lines:400,crossed:20,ends:6,seq:6,spin:4})){
+ let a=q[k];if(!Array.isArray(a)||a.length>Math.max(max,9)||!a.every(i=>ok(i,max)))return false
+ }
+ if(q.spin.length!==9||!q.runs||!q.hint||Array.isArray(q.runs)||Array.isArray(q.hint))return false
+ for(let [k,a] of Object.entries(q.runs))if(!/^\d{1,3}$/.test(k)||!Array.isArray(a)||a.length>350||!a.every(i=>ok(i,36)))return false
+ for(let [k,h] of Object.entries(q.hint))if(!/^\d{1,3}$/.test(k)||!ok(h,4))return false
+ o.v=V;return true
+}
+const L=()=>S.land, has=(k,i)=>L()[k].includes(i), add=(k,i)=>{if(!has(k,i))L()[k].push(i)},flip=(k,i)=>has(k,i)?L()[k].splice(L()[k].indexOf(i),1):add(k,i)
+function available(d){return d<sectors&&(d!==8||L().hidden)}
+function winAt(i,part=0){return has('won',i*2+part)}
+function openAt(i){return available(zone(i))&&(i%4<2||i%4===2&&winAt(i-2)||i%4===3&&has('unlocked',zone(i)))}
+
+// Independent hand-authored starting layouts. Each board replays its move history.
+const lamps=['100010001','010111001','101110011','011010110','100100111','111011101']
+const tanks=[[8,5,3,4],[10,7,3,5],[12,7,5,6],[9,5,4,3],[11,8,3,6],[13,9,4,7]]
+const mosaics=[
+'00100/01110/11111/00100/01110','01110/11011/10001/11011/01110','10001/11011/01110/00100/00100','00010/00110/01110/11111/01110','00100/10101/11111/01110/00100','10101/11111/01010/11111/10001'
+].map(s=>s.replaceAll('/',''))
+// terrain, player, crate, target (5 by 5)
+const docks=[['3 8 16 17',20,11,0],['7 12 17',4,8,24],['6 16 18',20,12,3],['2 10 14 22',0,12,9],['8 10 16 18',1,17,24],['0 3 7 17 21',24,13,5]]
+const gears=[[2,1,3,2],[3,0,2,1],[1,2,3,0],[0,3,1,2],[2,2,0,3],[3,1,1,2]]
+const floes=[['2 8 12 19',3,21],['6 8 13 17',15,2],['1 9 11 18 21',4,12],['4 6 12 17 23',11,2],['1 7 12 18 20',14,22],['5 8 13 16 22',0,2]]
+const types=['潮灯','分水','暗纹','移箱','齿环','滑冰']
+const how=['每按一盏，自己和相邻的上下左右一起反转。让九盏都亮。','每次把一瓶倒往另一瓶，直到倒空或装满。让任意一瓶达到目标。','点格子涂黑。左侧和上方数字依序表示每段连续黑格的长度，段之间至少一空。','把人旁边的箱子推到圆圈。人可走，箱子只能推，不能拉。','所有指针起初向北。每按一环，它顺时针转一格，右邻反转一格。末环只转自己。','点方向后一直滑到墙或边缘。必须正好停在圆圈上，经过不算。']
+const moves4=['↑','→','↓','←'],pairs=[[0,1],[0,2],[1,0],[1,2],[2,0],[2,1]]
+const spans=s=>(s.match(/1+/g)||[]).map(x=>x.length).join(' ')||'0'
+function strip(s,i){return i<5?s.slice(i*5,i*5+5):s.split('').filter((_,j)=>j%5===i-5).join('')}
+function puzzleData(r){
+ let k=r%6,j=Math.floor(r/6),z=[lamps,tanks,mosaics,docks,gears,floes][k][j]
+ if(k===0)return {k,z,start:z,actions:[0,1,2,3,4,5,6,7,8]}
+ if(k===1)return {k,z,start:[z[0],0,0],actions:[0,1,2,3,4,5]}
+ if(k===2)return {k,z,start:'0'.repeat(25),actions:Array.from({length:25},(_,i)=>i)}
+ if(k===4)return {k,z,start:[0,0,0,0],actions:[0,1,2,3]}
+ return {k,z,blocks:z[0].split(' ').map(Number),start:z.slice(1,-1),actions:[0,1,2,3]}
+}
+function hop(b,p,d){let v=p+[-5,1,5,-1][d];return v<0||v>24||b.blocks.includes(v)||Math.abs(p%5-v%5)>1?p:v}
+function stepBoard(b,a,m){
+ if(!b.actions.includes(m))return a
+ if(b.k===0||b.k===2)return a.split('').map((v,i)=>i===m||b.k===0&&Math.abs(i%3-m%3)+Math.abs(Math.floor(i/3)-Math.floor(m/3))===1?1-v:v).join('')
+ let t=a.slice()
+ if(b.k===1){let [x,y]=pairs[m],n=Math.min(a[x],b.z[y]-a[y]);t[x]-=n;t[y]+=n}
+ if(b.k===3){let v=hop(b,a[0],m);if(v===a[1]){let w=hop(b,v,m);if(w===v)return a;t[1]=w}t[0]=v}
+ if(b.k===4){t[m]=(t[m]+1)%4;if(m<3)t[m+1]=(t[m+1]+3)%4}
+ if(b.k===5){while(hop(b,t[0],m)!==t[0])t[0]=hop(b,t[0],m)}
+ return t
+}
+function boardWin(b,a){
+ if(b.k===0)return a==='111111111'
+ if(b.k===1)return a.includes(b.z[3])
+ if(b.k===2)return Array.from({length:10},(_,i)=>i).every(i=>spans(strip(a,i))===spans(strip(b.z,i)))
+ if(b.k===4)return eq(a,b.z)
+ return a.at(-1)===b.z.at(-1)
+}
+function findWay(b,a){
+ if(boardWin(b,a))return []
+ if(b.k===2)return b.actions.filter(i=>a[i]!==b.z[i])
+ let seen=new Set([String(a)]),q=[[a,[]]]
+ for(let [v,p] of q)for(let d of b.actions){
+ let t=stepBoard(b,v,d),key=String(t);if(seen.has(key))continue
+ if(boardWin(b,t))return [...p,d]
+ seen.add(key);q.push([t,[...p,d]])
+ }
+ return null
+}
+function moveName(b,m){
+ if(b.k===1)return pairs[m].map(i=>'甲乙丙'[i]).join('→')
+ if(b.k===4)return '甲乙丙丁'[m]
+ if(b.k===0||b.k===2){let n=b.k?5:3;return (1+Math.floor(m/n))+'行'+(1+m%n)+'列'}
+ return moves4[m]
+}
+function boardUI(b,a){
+ let t=how[b.k]
+ if(b.k===0)return t+grid(3,i=>btn('zmove',a[i]==1?'☀':'○',i,a[i]==1?'sunlit':''))
+ if(b.k===2)return t+'<div class="fabric"><i></i>'+Array.from({length:5},(_,i)=>'<small>'+spans(strip(b.z,i+5)).replaceAll(' ','<br>')+'</small>').join('')+Array.from({length:5},(_,i)=>'<small>'+spans(strip(b.z,i))+'</small>'+Array.from({length:5},(_,j)=>btn('zmove',a[i*5+j]==1?'◆':'·',i*5+j,a[i*5+j]==1?'sunlit':'')).join('')).join('')+'</div>'
+ if(b.k===1)return t+'<b>目标 '+b.z[3]+' 升</b><div class="row center">'+a.map((v,i)=>'<div class="jar" style="--fluid:'+v/b.z[i]*100+'%">'+'甲乙丙'[i]+'<br>'+v+' / '+b.z[i]+'</div>').join('')+'</div>'+controls(b)
+ if(b.k===4)return t+'<p class="ribbon">目标　'+b.z.map(i=>moves4[i]).join('　')+'</p><div class="row center">'+a.map((v,i)=>btn('zmove','甲乙丙丁'[i]+'<br><b class="big">'+moves4[v]+'</b>',i)).join('')+'</div>'
+ return t+grid(5,i=>'<span class="'+(b.blocks.includes(i)?'rock':i===b.z.at(-1)?'lit':'')+'">'+(i===a[0]?'人':i===a[1]?'箱':b.blocks.includes(i)?'▦':i===b.z.at(-1)?'◎':'·')+'</span>')+controls(b)
+}
+function controls(b){return '<div class="row center">'+b.actions.map(i=>btn('zmove',moveName(b,i),i)).join('')+'</div>'}
+
+const tints=['#a85039','#227b88','#345772','#803d55','#44634c','#356783','#675778','#86533f','#345067']
+const skyTones=[['#423350','#c86c54','#ffcb8a'],['#1a5575','#59a4a6','#ffdf9c'],['#75435d','#de785f','#ffd789'],['#05182c','#0c3856','#739baf'],['#263b42','#428276','#d1d997']]
+const accent=['#ffb366','#9bf6e8','#53cfed','#f8aaac','#b5ea88','#fff4bf','#dcaff4','#ffae88','#67efef']
+function trimPanel(x,y,w,h,col=deep){
+ rect(x,y,w,h,ink);rect(x+5,y+5,w-10,h-10,col);rect(x+5,y+5,w-10,3,'#dfae7375')
+ for(let u of [x+10,x+w-10])for(let v of [y+10,y+h-10])disc(u,v,2,copper)
+}
+function cog(x,y,s,a,col){
+ local(x,y,s,()=>{
+ for(let j=0;j<12;j++){rect(-6,-62,12,16,col);rect(-3,-52,6,52,col);c.rotate(TAU/12)}
+ disc(0,0,48,null,col,12);disc(0,0,15,ink,col,5);disc(0,0,4,cream)
+ },a)
+}
+function glass(x,y,w,h,d){
+ local(x,y,1,()=>{
+ rect(-w/2-10,-10,w+20,h+26,ink)
+ rect(-w/2,0,w,h,'#35688245')
+ for(let i=-1;i<2;i++)rect(i*w/4-4,0,8,h,deep)
+ rect(-w/2,h*.36,w,8,deep);rect(-w/2,h*.81,w,7,ink)
+ rect(-w/2-17,h,w+34,14,'#935d42');rect(-w/2-17,h,w+34,3,copper)
+ for(let side of [-1,1]){c.save();c.scale(side,1)
+ path([w*.14,0,w*.5,0,w*.5,h,w*.4,h-9,w*.415,h*.57,w*.26,h*.32],tints[d],ink,3)
+ line([w*.23,0,w*.45,h*.56,w*.456,h], '#f6cb885d',5);rect(w*.38,h*.55,w*.14,10,copper);c.restore()}
+ })
+}
+function botanical(x,y,h,n){
+ for(let i=0;i<n;i++){let u=x+rnd(-112,112),v=y-rnd(.45,1)*h
+ line([x,y,(x+u)*.5,v+38,u,v],'#69866a',3)
+ for(let j=0;j<6;j++)local(u+(x-u)*j*.08,v+7*j,1,()=>oval(14,0,23,7,['#255956','#598361','#9caa61'][j%3]),j%2?-.6:3.7)
+ disc(u,v,7,i%2?cream:'#fa8252')
+ }
+}
+function emblem(d,x,y,s,col){
+ local(x,y,s,()=>{
+ disc(0,0,118,ink,copper,5);disc(0,0,109,'#143844',col,1.5)
+ for(let i=0;i<60;i++){rect(-1,-104,2,i%5?5:12,col);c.rotate(TAU/60)}
+ if(d===0||d===7){
+ for(let j=0;j<3;j++)local(j*17-20,j*20-24,.87,()=>{
+ trimPanel(-65,-42,130,84,'#dcb980')
+ line([-59,-34,0,12,59,-34],ink,3);disc(0,7,13,red);disc(0,7,9,null,'#ffc072',2)
+ },(j-1)*.28)}
+ if(d===1){path([-78,52,0,-78,78,52],'#71d8e85c',col,5)
+ line([-104,-20,-29,-25,39,-11,99,-38],cream,4)
+ for(let i=-2;i<=2;i++)line([39,-11,99,-38+i*14],['#ff886f','#ffac5f',cream,'#83eee8','#87aaff'][i+2],4)}
+ if(d===2){for(let i=0;i<9;i++){rect(-8,-82,16,75,copper);rect(-6,-82,12,28,col);c.rotate(TAU/9)}disc(0,0,23,deep,copper,6)}
+ if(d===3){for(let i of [-1,1])local(32*i,0,.85,()=>{
+ path([-43,-62,42,-62,42,8,23,52,0,70,-31,41,-45,4],i<0?'#de7859':'#fbe2b0',ink,3)
+ for(let j of [-1,1])oval(j*19,-15,12,7,ink)
+ line([-15,27,0,27+10*i,15,27],ink,6)},i*.27)}
+ if(d===4)botanical(0,65,144,9)
+ if(d===5||d===8){for(let i=0;i<8;i++){path([0,-93,12,-11,0,0],i%2?col:copper);path([0,-93,-12,-11,0,0],slate);c.rotate(TAU/8)}disc(0,0,12,red,cream,2)}
+ if(d===6){cog(-22,-19,.97,.6,col);cog(40,38,.62,0,copper)}
+ })
+}
+function insideArt(){
+ let q=L(),i=q.at,d=zone(i),k=i%4,e=q.era,col=accent[d]
+ seed=1234+i*427;c=plate.getContext('2d');dusk=e===2
+ rect(0,0,1440,810,grad(0,540,...skyTones[e]))
+ for(let m=0;m<145;m++)disc(rnd(1440),rnd(380),rnd(.3,1.7),e===3?'#fff9d298':'#ffffff50')
+ let mx=[538,809,441,890][k],my=201
+ glow(mx,my,245,col);disc(mx,my,62,cream);disc(mx,my,72,null,'#ffeba54b',2)
+ for(let j=0;j<3;j++){let p=[0,563];for(let a=0;a<=1450;a+=7){
+ let v=362+sin(a*.007+d+j)*65+cos(a*.018)*22+rnd(-5,6)+49*j;p.push(a,v)
+ if(j===2&&a%3===0)pine(a,v+8,rnd(32,100),deep)
+ }path([...p,1450,564],['#68929a95','#2c6376bc',deep][j])}
+ rect(0,493,1440,200,grad(493,650,slate,ink))
+ for(let m=0;m<200;m++)rect(rnd(1440),rnd(493,599),rnd(10,60),2,'#f6e2a34a')
+ if(k===0){
+ if(e!==0)tower(1216,480,.61,e!==4)
+ if(d===2||d===6)for(let u of [487,957]){rect(u-14,161,28,384,ink);rect(u-14,165,5,380,copper);cog(u,172,.7,.22,col)}
+ if(d===5||d===8)ferry(456,530,.94)
+ if(e!==0&&d!==4){
+ house(690,582,1.41,tints[d])
+ for(let a=0;a<4;a++){
+ let u=539+a*89;windowAt(u,327,52,58,a!==3||has('unlocked',d))
+ if(!d){rect(u+2,331,48,48,'#2d2532');local(u+6,335,1.7,()=>{c.strokeStyle=cream;c.lineWidth=1.7;c.stroke(new Path2D(paths[[3,2,1,0][a]]))})}
+ }
+ }else{rock(700,575,230,156,deep,slate);pine(756,473,304,deep)}
+ for(let a of [0,1440])for(let v=0;v<12;v++)pine(Math.abs(a-rnd(164)),590,rnd(290,540),ink)
+ cable(0,146,680,201,75,true);cable(680,201,1440,125,67,true)
+ }else{
+ for(let u=0;u<1440;u+=40){if(k===3||!(u>=280&&u<600||u>=840&&u<1160)){
+ rect(u,68,40,532,k===3?'#122c3b':tints[d]);rect(u,68,40,532,'#071722a6')
+ for(let j=0;j<6;j++)rect(u+rnd(39),rnd(120,500),1.5,rnd(15,94),'#ffdca316')
+ rect(u,68,3,532,ink)}}
+ if(k!==3)for(let a of [440,1000]){glass(a,143,320,308,d)
+ path([a-125,148,a-25,148,a+254,593,a+38,593],'#fdf1aa11')}
+ if(k===3){for(let u of [401,1029]){emblem((d+2)%9,u,311,.8,col);cable(u,0,u+2,224,4)}
+ for(let m=0;m<40;m++)rock(rnd(1440),598,rnd(36,131),rnd(49,143),ink,deep)}
+ rect(0,0,1440,100,ink)
+ for(let u of [24,202,605,808,1214,1374]){trimPanel(u,81,42,534,'#352e2c');rect(u-10,116,62,12,copper);rect(u-10,531,62,14,copper)}
+ for(let u of [0,91,474]){rect(0,u,1440,23,ink);rect(0,u+18,1440,3,'#986947')}
+ for(let j=0;j<2;j++)for(let u of [65,1260]){
+ let v=200+j*141
+ for(let m=0;m<9;m++){let a=u+m*13,h=rnd(53,112);rect(a,v+116-h,12,h,[copper,red,slate,'#666635'][Math.floor(rnd(4))]);rect(a,v+105,12,3,'#eab575')}
+ rect(u-8,v+116,139,12,ink)}
+ if(k===1||k===2){
+ for(let j=0;j<9;j++){let a=1170+j*30;rect(a,575-j*23,165,32,ink);rect(a,575-j*23,164,5,copper)}
+ line([1170,480,1438,275],copper,9)}
+ if(k===2||e===4){botanical(467,591,176,13);botanical(952,591,197,13)}
+ }
+ for(let u of [282,1106]){rect(u-3,101,6,155,ink);lantern(u,258,1.8)}
+ rect(0,597,1440,213,grad(597,810,'#875236','#291e25','#081827'))
+ for(let j=0;j<34;j++)line([j*45,597,j*58-220,810],ink,2)
+ for(let j=0;j<800;j++)rect(rnd(1440),rnd(602,790),rnd(5,74),1,'#ffc88332')
+ for(let a of [607,654,718,787]){rect(0,a,1440,3,ink);rect(0,a+4,1440,2,'#f6b36744')}
+ for(let j=0;j<2;j++)line([0,630+j*6,1440,630+j*6],copper,1.6)
+ rect(499,611,406,37,tints[d]);rect(507,616,390,23,ink)
+ for(let j=0;j<13;j++)disc(520+j*30,627,4,col)
+ furnish(d,k,e,col)
+ // Different kinds of searchable containers
+ let u=260,v=525,open=has('searched',i)
+ if(k===0){trimPanel(189,439,142,143,tints[d]);trimPanel(177,420,166,24,copper)
+ rect(206,466,108,11,ink);rect(233,497,54,54,ink);rect(252,562,16,34,ink)
+ if(open)rect(214,475,74,44,cream)}
+ if(k===1){trimPanel(156,402,212,197,'#543936')
+ for(let j=0;j<4;j++){let b=open&&j===3?49:0;trimPanel(164+b,411+j*45,196,43,b?ink:'#88533b');disc(262+b,433+j*45,7,copper)}}
+ if(k===2){trimPanel(137,352,246,12,copper);trimPanel(144,363,234,234,'#663c32')
+ for(let j=0;j<2;j++){let a=151+j*114;trimPanel(a,372,105,214,open?ink:tints[d]);disc(a+53,481,8,copper)}
+ if(open)botanical(263,585,157,6)}
+ if(k===3){rock(251,591,131,121,ink,slate);trimPanel(181,431,150,85,tints[d]);trimPanel(171,open?369:412,170,31,copper)}
+ if(open)glow(266,511,114)
+ if(d===4||e===4)for(let m=0;m<10;m++)botanical(m*159,113+rnd(102),71,4)
+ trimPanel(581,475,247,117,'#483439')
+ emblem(d,704,k?395:453,k?1.02:.55,col)
+ for(let j=0;j<3;j++){disc(645+j*60,548,20,ink,copper,3);disc(645+j*60,548,11,[open,winAt(i),winAt(i,1)][j]?cream:slate)}
+ // gear console on right, responsive to lever
+ if(k===1&&has('searched',i+40))trimPanel(1212,262,125,304,has('unlocked',d)?'#33706d':ink)
+ trimPanel(1014,452,186,144,deep)
+ if(k===1&&!has('searched',i+40)){maskDoor(d,col)}
+ else{cog(1098,468,1.11,i,col);cog(1164,526,.57,.1,copper)}
+ if(V>=4&&d<4&&has('flags',d+8)&&e>=2){
+ if(!d){pine(849,598,e===4?511:329,'#13352f');botanical(849,508,186,23)}
+ if(d===1){path([757,346,1263,122,1286,153,749,354],'#ffd88181')}
+ if(d===2){rect(397,470,89,130,ink);for(let j=0;j<6;j++)rect(397,477+21*j,89,6,copper)}
+ if(d===3){for(let j=0;j<4;j++)lantern(457+j*49,156+sin(j)*18)}
+ }
+ if(e===4){rect(0,537,1440,81,'#337d8d61');for(let j=0;j<133;j++)rect(rnd(1440),rnd(537,609),rnd(40),1,'#addada8c')}
+ let pix=c.getImageData(0,0,1440,810),a=pix.data
+ for(let m=0;m<a.length;m+=4){let f=rnd(-8,8);a[m]+=f;a[m+1]+=f;a[m+2]+=f}
+ c.putImageData(pix,0,0);c=ctx
+}
+let fadeFrom=0,fadeDir=0
+const snap=document.createElement('canvas');snap.width=1440;snap.height=810
+function innerFrame(t,walk){
+ let q=L(),r=q.at,k=r%4,d=zone(r)
+ if(!panel.open&&((x<94&&(keys.a||keys.arrowleft))||(x>1346&&(keys.d||keys.arrowright)))){
+ let dir=x<94?-1:1;keys={};goSide(dir);return}
+ c.drawImage(plate,0,0)
+ if(!k&&q.era===3)for(let j=0;j<200;j++){let u=(j*211.7+t*64)%1440,v=(j*81.7+t*571)%625;line([u,v,u-3,v-21],'#dbeaff37',1)}
+ for(let j=0;j<4;j++)oval(160+j*398+sin(t*.4+j)*86,575+sin(t*.8+j)*18,292,48,'#c3f4f709')
+ if(q.era<3&&V>=5&&r<20){c.save();c.globalAlpha=.36+sin(t)*.06
+ local(477,592,.89,()=>{disc(0,-96,19,cream);path([-15,-76,-37,-19,36,-19,16,-76],accent[d]);rect(-13,-21,9,21,cream);rect(7,-21,9,21,cream)})
+ c.restore()}
+ for(let a of [282,1106])glow(a,250,118+sin(t*3+a)*13)
+ if(V>=3&&(k!==1||has('searched',r+40)))cog(1098,468,1.11,r+t*(winAt(r,1)?.74:.12),accent[d])
+ for(let j=0;j<62;j++){let a=(141*j+t*12)%1440,b=511+sin(j*7.13)*104+sin(t+j)*11;disc(a,b,1.4+sin(t+j),'#ffe28f8f')}
+ actor(t,walk)
+ rect(0,0,1440,145,grad(0,145,'#02121ef4','#01152200'));rect(0,650,1440,160,grad(650,810,'#02121e00','#011322f9'))
+ let u=(performance.now()-fadeFrom)/420
+ if(fadeFrom&&u<1&&!S.still){c.globalAlpha=1-u;c.drawImage(snap,-fadeDir*140*u,0);c.globalAlpha=1}
+}
+
+// Each tool has its own physical effect. Reconstruct the mechanism from reversible inputs.
+const locks=[
+ ['窗框后的锁舌','左柄使左舌前进一格，右柄同时推动两舌。转满四格回到零。两舌都要抵住黄线。','左柄 右柄','先调右舌。','右柄四次会复原，全程只需三次操作。',[1,1,0]],
+ ['碎色分光','三道玻璃分别控制红绿蓝光，重叠会混色。门徽是一颗黄色的太阳。','红片 绿片 蓝片','两色光相加。','绿色与红色等量混合。',[0,1]],
+ ['打捞井环','钩子每动一下，暗流就把它向右推一格，超出右岸会绕回左岸。沉到第四层时，正好勾住井环。','向左 下沉 向右','向左可以抵消水流。','起点与井环同列。',[0,0,0,0]],
+ ['夜莺的答句','舞台上三盏灯发出「低、高、中、高」。面具背面写着，照镜子唱，先后不变，高低互换。','低 中 高','中音是镜面。','开头应当是高音。',[2,0,1,0]],
+ ['林中余火','先让燧石擦出火花，再添松脂。满三格时吹气引燃。连续擦石只会留下第一颗火星。','擦石 添脂 吹气','空灯没有余温，吹早了会熄灭。','每份松脂在有火星时加一格。',[0,1,1,2]],
+ ['浮针渡海','磁针起初向南。磁石顺时针拨三格，铜片逆时针拨两格。停在西北方。','靠近磁石 插入铜片','八方罗盘。','从南顺时针数三格。',[0]],
+ ['校时的摆','短摆每拍走三格，长摆每拍走两格。恰好在两摆同时落在第十二格时合闸。','拨短摆 拨长摆 合闸','两摆都不能超过十二。','短摆四拍，长摆六拍。',[0,1,1,0,0,1,1,0,1,1,2]],
+ ['显影叠片','上下两片的洞口各有三处。向右推片，越界绕回。让亮孔重合在标有金点的三列。','推上片 推下片','对准三枚标记。','先把上片最左边的孔移到第三列。',[0,0,1]],
+ ['潮声入喉','短吹加两格，长吹加五格，排气减三格。用三次操作使气压恰好为九。','短吹 长吹 排气','听不到也能看刻度。','只用一次长吹。',[0,1,0]]
+]
+function latchState(d,seq){
+ let a=0,b=0,y=0,w=0
+ let lamps=[false,false,false]
+ for(let m of seq){
+ if(d===0){a=(a+1)%4;b=(b+m)%4}
+ if(d===1)lamps[m]=!lamps[m]
+ if(d===2){a=(a+m)%5;y++}
+ if(d===4){if(m===0&&!a)a=1;if(m===1&&a)a++;if(m===2){w=a===3?1:0;a=0}}
+ if(d===5)a=(a+(m===0?3:6))%8
+ if(d===6){if(m===0)a+=3;if(m===1)b+=2;w=m===2&&a===12&&b===12?1:0}
+ if(d===7){a=(a+1-m)%6;b=(b+m)%6}
+ if(d===8)a+= [2,5,-3][m]
+ }
+ let success=[a===3&&b===2,lamps[0]&&lamps[1]&&!lamps[2],y===4&&!a,eq(seq,locks[3][5]),!!w,a===3,!!w,a===2&&b===1,a===9&&seq.length===3][d]
+ return {a,b,y,w,lamps,success}
+}
+function instrument(d,seq){
+ let {a,b,y,w,lamps}=latchState(d,seq)
+ const bar=(v,n,target)=>'<div class="gauge">'+Array.from({length:n},(_,j)=>'<i style="background:'+(j<v?'#8ac6c1':'#152c38')+';border-right:'+(j===target-1?'4px solid #ffbd5c':'1px solid #254353')+'"></i>').join('')+'</div>'
+ if(d===0)return bar(a,4,3)+bar(b,4,2)
+ if(d===1)return '<div class="ribbon"><div class="colour" style="background:rgb('+lamps.map(v=>v?255:0).join(',')+')"></div>'+(['红','绿','蓝'].filter((v,j)=>lamps[j]).join('＋')||'无光')+'</div>'
+ if(d===2)return grid(5,j=>'<span class="'+(j===20?'lit':'')+'">'+(y*5+a===j?'钩':j===20?'◎':'·')+'</span>')
+ if(d===3)return '<div class="ribbon">低 高 中 高<br>'+seq.map(i=>'低中高'[i]).join(' ')+' ＿'.repeat(4-seq.length)+'</div>'
+ if(d===4)return bar(a,5,3)+'<div class="center">'+(w?'火焰已亮':a>3?'松脂太厚':a?'余温 '+a:'灯芯冰凉')+'</div>'
+ if(d===5)return '<div class="ribbon">北<br><span style="display:inline-block;font-size:58px;transform:rotate('+(180+45*a)+'deg)">↑</span><br>指向 '+dirs[(a+4)%8]+'</div>'
+ if(d===6)return '短摆 '+a+bar(a,12,12)+'长摆 '+b+bar(b,12,12)+(w?'已合闸':'')
+ if(d===7)return '<div class="ribbon" style="font-family:monospace">'+[2,a,b+1].map((v,j)=>Array.from({length:6},(_,i)=>([0,1,3].includes((i-v+6)%6)?j?'○':'●':'·')).join('　')).join('<br>')+'</div>'
+ return bar(a,12,9)+'气压 '+a+'　·　'+seq.length+' / 3 次'
+}
+function latch(d,msg=''){
+ let h=120+d,t=locks[d],q=L(),seq=q.runs[h]??=[],n=q.hint[h]||0,labels=t[2].split(' ')
+ sub('bolt',toolsData[d][3]+' · '+t[0],'<p>'+t[1]+'</p>'+instrument(d,seq)+'<div class="row center">'+labels.map((v,i)=>B('boltMove',v,i)).join('')+'</div><div class="msg">'+msg+'</div>'+[t[3],t[4],t[5].map(m=>labels[m]).join(' → ')].slice(0,n).join('<br>'),B('boltCheck','开门','','gold')+B('boltUndo','撤回')+B('boltClear','复位')+(n<3?B('boltHint',n===2?'揭晓':'提示'):''))
+ save()
+}
+function lockAction(cmd,m){
+ let d=zone(L().at),q=L(),h=120+d,a=q.runs[h],msg=''
+ if(cmd==='z')return
+ if(cmd==='boltMove'){
+ if(a.length>=({2:4,3:4,8:3}[d]||32))msg='行程到头了。可撤回或复位。'
+ else{a.push(m);if(d===3||d===8)chime(m);else tone(280+90*m,0,.45)}
+ }
+ if(cmd==='boltCheck'){
+ if(latchState(d,a).success){add('unlocked',d);chime(2);return enter(4*d+3,1)}
+ msg='锁还没打开。核对位置，也可以按提示。'
+ }
+ if(cmd==='boltUndo')a.pop()
+ if(cmd==='boltClear')a.length=0
+ if(cmd==='boltHint')q.hint[h]=Math.min(3,(q.hint[h]||0)+1)
+ latch(d,msg)
+}
+function maskDoor(d,col){
+ local(1102,475,1,()=>{
+ if(d===0||d===7){
+ rect(-112,-125,224,245,tints[d]);for(let j=0;j<8;j++)rect(-107+26*j,-119,12,223,'#160e2348')
+ rect(-117,-130,234,9,copper);rect(-112,100,224,13,copper)
+ for(let j=-3;j<=3;j++)path([j*30,-60,j*30+13,-27,j*30,6,j*30-13,-27],null,cream,2)
+ }else if(d===4){botanical(0,117,268,36)}
+ else if(d===8){for(let j=0;j<8;j++)line([-99+26*j,110,-145+28*j,0,-120+27*j,-102+j*8],cream,9)}
+ else if(d===1){oval(0,-10,90,128,slate,copper,9);oval(0,-10,80,116,'#aedaca');line([-66,32,38,-100],'#eef9e7',9);line([-48,69,57,-67],'#eef9e7',4)}
+ else if(d===2||d===5){oval(0,89,124,42,copper,ink,6);oval(0,80,105,30,slate);for(let j=0;j<7;j++)rect(-72+rnd(122),73+rnd(14),25,2,cream);rect(-21,-95,42,165,ink);disc(0,-78,47,deep,copper,6)}
+ else {trimPanel(-95,-119,190,240,'#784133');emblem(d,0,-13,.6,col);rect(-99,77,198,8,copper)}
+ })
+}
+function furnish(d,k,e,col){
+ seed=7238+33*d+k
+ for(let u of [466,918]){
+ if(!k&&d===0)continue
+ local(u,576,k===0?.8:1,()=>{
+ if(d===0||d===7){
+ for(let j=0;j<6;j++)local(rnd(-17,17),-12-j*18,.75,()=>{trimPanel(-74,-36,148,65,j%2?'#947355':'#eed69a');line([-70,-27,0,5,70,-27],deep,3);disc(0,4,9,red)},rnd(-.2,.2))
+ }else if(d===1){
+ for(let j=-1;j<=1;j++)local(j*52,-27,rnd(.72,1.07),()=>{oval(0,-26,26,64,'#6fd7d1ab',cream,2);rect(-11,-115,22,46,slate);rect(-13,-116,26,12,copper);glow(0,-38,80,col)})}
+ else if(d===2||d===6){for(let j=0;j<4;j++){let a=-64+36*j,v=-244+32*j;trimPanel(a,v,36,-v+14,'#835442');rect(a+7,v+8,7,-v,col);disc(a+17,v,16,deep,copper,4)}}
+ else if(d===3){for(let j=0;j<3;j++){let a=j*39-65;trimPanel(a,-129,44,136,'#732639');rect(a,-45,46,7,copper);lantern(a+21,-150,.7)}}
+ else if(d===4)botanical(0,10,209,16)
+ else{line([-60,4,0,-142,60,4],ink,11);local(0,-157,.87,()=>{trimPanel(-105,-23,190,46,copper);rect(66,-29,26,58,deep);rect(-15,-32,10,62,cream)},-.46)}
+ })
+ }
+ if(k===2&&d===0)windowAt(662,135,74,94)
+ if(k===3){for(let j=0;j<9;j++){let a=105+j*151;rect(a,35,2,127+sin(j)*36,copper);lantern(a,167+sin(j)*36,.7)}}
+}
+
+'use strict'
+const $=s=>document.querySelector(s), panel=$('#panel'), storeKey='mist-letter.v00'+V
+function fresh(){return {v:V,land:landFresh(),room:0,old:false,win:Array(8).fill(false),seen:[0],notes:[],boats:[false,false,false,false],draft:blank(),tips:Array(8).fill(0),stars:[],post:false,reply:'',code:[],memo:'',audio:true,still:false,end:false,extra:false}}
+function valid(o){
+ const arr=(v,n,f)=>Array.isArray(v)&&(n==null||v.length===n)&&v.every(f),num=n=>i=>Number.isInteger(i)&&i>=0&&i<n,bool=i=>typeof i==='boolean'
+ if(!o||!landOK(o)||!num(8)(o.room)||!arr(o.win,8,bool)||!arr(o.boats,4,bool)||!arr(o.seen,null,num(8))||!arr(o.notes,null,num(32))||!arr(o.tips,8,num(4))||![o.old,o.audio,o.end,o.extra,o.still].every(bool)||typeof o.memo!=='string'||o.memo.length>4000)return false
+ if(!opened(o.room,o.win)||!o.seen.includes(o.room)||o.seen.some(i=>!opened(i,o.win))||o.win.some((v,i)=>v&&!opened(i,o.win))||o.win[1]&&!(o.win[3]&&o.win[5])||o.end&&!o.win[6]||o.extra&&!o.win[7])return false
+ if(!arr(o.stars,null,i=>num(8)(i)&&!!skyMarks[i])||new Set(o.stars).size!==o.stars.length||!arr(o.code,null,num(6))||o.code.length>4||!bool(o.post)||typeof o.reply!=='string'||o.reply.length>56||o.post&&(!eq(o.code,skyKey)||o.stars.length!==4))return false
+ let d=o.draft
+ return arr(d,8,Array.isArray)&&arr(d[1],9,i=>Number.isInteger(i)&&i>=-1&&i<3)&&arr(d[2],8,num(2))&&arr(d[3],null,num(25))&&d[3][0]===20&&new Set(d[3]).size===d[3].length&&d[3].every((v,i)=>!i||!routeError(d[3].slice(0,i),v))&&arr(d[6],3,num(8))&&[0,4,5,7].every(i=>d[i].length<=[5,0,0,0,6,4,0,4][i]&&arr(d[i],null,num(i===0||i===7?3:6)))
+}
+let S=fresh(),saved=false,storageOK=true,playing=false,mode='',timer,ac,volume,melodyTimer
+try{let raw=localStorage.getItem(storeKey);if(raw){let o=JSON.parse(raw);if(valid(o)){S=o;saved=true}else storageOK=false}}catch{storageOK=false}
+function save(){
+ if(storageOK)try{localStorage.setItem(storeKey,JSON.stringify(S))}catch{storageOK=false}
+ if(!storageOK)toast('本地存储不可用，请在设置中导出存档。')
+}
+function tone(hz,delay=0,dur=.8,gain=.09,type='sine'){
+ if(!S.audio||!ac)return
+ let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay
+ o.type=type;o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+.028);g.gain.exponentialRampToValueAtTime(.0001,t+dur)
+ o.connect(g).connect(volume);o.start(t);o.stop(t+dur+.1)
+}
+function sound(){
+ if(!S.audio){if(volume)volume.gain.value=0;return}
+ try{
+ if(!ac){
+ ac=new AudioContext();volume=ac.createGain();volume.connect(ac.destination)
+ const buf=ac.createBuffer(1,ac.sampleRate*6,ac.sampleRate),d=buf.getChannelData(0)
+ let last=0;for(let i=0;i<d.length;i++)d[i]=last=.975*last+.024*(Math.random()*2-1)
+ let src=ac.createBufferSource(),g=ac.createGain();src.buffer=buf;src.loop=true;g.gain.value=.24;src.connect(g).connect(volume);src.start()
+ let turn=0;melodyTimer=setInterval(()=>{if(!document.hidden&&S.audio){
+ const f=[146.83,110,130.81,98,146.83,164.81,130.81,110][turn++%8]
+ tone(f,0,5,.039);tone(f*1.5,.54,4,.021);tone(f*3,1.78,2,.016)
+ }},4100)
+ }
+ ac.resume();volume.gain.value=1
+ }catch{S.audio=false}
+}
+function chime(i,d=0){let f=[293.66,392,493.88][i];tone(f,d,2.5,.14);tone(f*2.01,d,1.35,.045);tone(f*3.07,d,.6,.013)}
+function toast(t){clearTimeout(timer);$('#toast').textContent=t;timer=setTimeout(()=>$('#toast').textContent='',3200)}
+function btn(id,t,i='',cls=''){return '<button data-do="'+id+'" data-i="'+i+'" class="'+cls+'">'+t+'</button>'}
+function modal(id,title,html,foot='',wide=false){
+ mode=id;keys={};goalX=x;pending=null
+ panel.className=id==='story'?'tape':wide?'wide':''
+ panel.innerHTML='<header><h2 id="heading">'+title+'</h2>'+btn('close','关闭 ×')+'</header><div class="body">'+html+'</div>'+(foot?'<footer>'+foot+'</footer>':'')
+ if(!panel.open)panel.showModal();panel.scrollTop=0
+}
+function closePanel(){mode='';panel.close();hud()}
+function count(i){return S.notes.filter(n=>Math.floor(n/4)===i).length}
+function task(){
+ let w=S.win
+ return !w[0]?'用怀表查看黄昏的旗语，敲响铜钟':!w[3]&&!w[5]?'查访西边磨坊与东边报房，找回两半钥匙':!w[3]?'沿西路去潮井，找回左半钥匙':!w[5]?'沿东路去花圃，找回右半钥匙':!w[1]?'在钟庭用五条证词复原值簿':!w[6]?'对照三份测向抄件，校准塔灯':!S.end?'前往无名礁，寻找白羽号':!S.extra?'余音 · 找到四只纸船，敲响无名礁的钟':!S.post?'隐章 · 用叠景镜找回四枚星印':'全剧终 · 星图中可制作明信片'
+}
+function hud(){
+ if(L().at>=0)return innerHud()
+ let r=S.room
+ $('#location').innerHTML='<small>返潮岛　 /　0'+(r+1)+'</small><b>'+names[r]+'</b>'
+ $('#tools').innerHTML=btn('time',(S.old?'◷ 黄昏 · 回今夜':'◴ 今夜 · 转怀表')+'　T')+(S.win[0]?btn('lens',lens?'收镜 F':'叠景镜 F')+btn('stars',S.post?'明信片':'星图 '+S.stars.length):'')+btn('map','岛图 M')+btn('book','手记 '+S.notes.length+'　J')+btn('help','提示')+btn('settings','设置')
+ let points=pos[r].map(([a,v],j)=>{
+ let n=4*r+(S.old?2:0)+j,done=j===2?S.win[r]:S.notes.includes(n)
+ let t=j===2?puzzles[r]:notes[n][0]
+ return spot(j,a,v,(done?'✓ ':'')+t,(j===2?'task ':'')+(done?'done':''))
+ })
+ let j=boats.indexOf(r)
+ if(j>=0&&!S.boats[j])points.push(spot(3,boatX[j],574,'','boat'))
+ if(r===7)points.push(spot(4,1188,502,S.end?'重读回信':'拆开防水袋','task'))
+ $('#spots').innerHTML=lens?'':points.join('')
+ $('#foot').innerHTML=btn('zin','内岛 B','','innerLink')+'<span>'+task()+'</span>'+links[r].map(i=>btn('travel',(!opened(i)?'◇ ':'')+names[i]+' →',i)).join('')
+}
+function spot(j,a,v,t,cls){return '<button class="point '+cls+'" style="left:'+a/14.4+'%;top:'+v/8.1+'%" data-do="walk" data-i="'+j+'" aria-label="'+(t||'纸船')+'">'+t+'</button>'}
+function place(){
+ if(L().at>=0)insideArt();else scene(S.room);hud();save()
+}
+function begin(){
+ splash=false;sound();playing=true;$('#cover').hidden=true;$('#hud').hidden=false;x=298;goalX=x;place()
+ if(!saved)showLetter()
+ saved=true
+}
+function showLetter(){modal('letter','没有邮戳的信','<div class="letter">'+letter+'</div><p>'+intro+'</p><small>点标记走近调查，点空地行走。按 T 切换年代，同一处可能有不同的东西。J 翻手记，M 查看岛图。按 B 随时进入内岛，展开「'+edition+'」。两卷可交替调查。进度自动保存。</small>',btn('close','走上栈桥　→','','gold'))}
+function travel(i){
+ if(!opened(i)){if(panel.open)modal('gate','尚未通行','先'+blocked[i]+'。',btn('map','返回岛图'));else toast('先'+blocked[i]+'。');return}
+ let from=S.room;closePanel();S.room=i;S.old=false
+ x=goalX=from===i?x:from<i?220:1210;facing=x<720?1:-1
+ if(!S.seen.includes(i))S.seen.push(i)
+ place();tone(196,0,1.3);tone(293.66,.18,1.3)
+ toast(names[i]+'　·　今夜')
+}
+function use(j){
+ if(L().at>=0)return interiorUse(j)
+ let r=S.room,n=r*4+(S.old?2:0)+j
+ if(j<2){if(!S.notes.includes(n))S.notes.push(n)
+ tone(460);save();hud()
+ modal('note',notes[n][0],'<small>'+names[r]+'　/　'+(S.old?'十七年前的黄昏':'今夜')+'　·　已录入手记</small><p class="big">'+format(notes[n][1])+'</p>',btn('close','收起')+btn('time',S.old?'回到今夜':'对照黄昏'))
+ }else if(j===3){
+ let i=boats.indexOf(r);S.boats[i]=true;save();hud();chime([1,2,0,2][i])
+ modal('boat','小小的纸船','<div class="letter">'+scraps[i]+'<br><br>船底写着　'+parts[i]+'</div>',btn('book','手记 · 纸船 '+S.boats.filter(Boolean).length+' / 4'))
+ }else if(j===4)story(0)
+ else inspect()
+}
+function inspect(){
+ let r=S.room
+ if(S.old){modal('past','黄昏的投影','指尖穿过了旧日的机关。回到今夜才能操作。',btn('now','回今夜操作','','gold'));return}
+ if(S.win[r]){reward(r);return}
+ if(r===1&&(!S.win[3]||!S.win[5])){modal('gate','值簿上有两把锁','<p>西锁　'+(S.win[3]?'已开':'黄铜上刻着一座磨坊和一口井')+'</p><p>东锁　'+(S.win[5]?'已开':'锁孔里有一截电报纸和几片花瓣')+'</p>',btn('map','查看岛图'));return}
+ if(r===7&&!S.boats.every(Boolean)){modal('gate','风里的曲子','谱架有四处折痕，像是用来放纸船的。已找到 '+S.boats.filter(Boolean).length+' / 4 只。',btn('help','寻找提示'));return}
+ layer=false;angle=0
+ modal('puzzle',puzzles[r],'<div class="cols"><section><div id="machine"></div><div class="msg" role="status"></div><div class="row">'+btn('check','确认','','gold')+([0,3,4,5,7].includes(r)?btn('back','退一步'):'')+btn('reset','复位')+btn('clue','提示')+'</div><div id="clue"></div></section><aside><b>随身手记</b> <small> · 点击展开</small>'+records(r,true)+'</aside></div>','',true)
+ refresh()
+}
+function refresh(msg=''){
+ $('#machine').innerHTML=mechanism(S.room,S.draft[S.room]);$('.msg').textContent=msg;save()
+}
+function puzzleAction(cmd,i){
+ let r=S.room,a=S.draft[r],msg=''
+ if(cmd==='play'){
+ if([0,4,5,7].includes(r)){
+ let max=r===0?5:r===4?6:4
+ if(a.length>=max){msg='已填满，确认或退一步。'}else{a.push(i);if(r===0||r===7)chime(i);else tone(310+i*41)}
+ }else if(r===2){a[i]^=1;tone(520,0,.22)}
+ else if(r===3){if(a.includes(i))a.splice(a.indexOf(i)+1);else if(!(msg=routeError(a,i))){a.push(i);tone(220+a.length*22)}}
+ else if(r===6){a[i]=(a[i]+1)%8;if(i<2)a[i+1]=(a[i+1]+1)%8;tone(294+i*68)}
+ }else if(cmd==='turn')angle=(angle+1)%4
+ else if(cmd==='layer')layer=!layer
+ else if(cmd==='back'&&a.length>(r===3?1:0))a.pop()
+ else if(cmd==='reset'){S.draft[r]=blank()[r];angle=0}
+ else if(cmd==='replay'){a.forEach((v,k)=>chime(v,k*.45));return}
+ else if(cmd==='clue'){reveal(r);return}
+ else if(cmd==='check'){
+ if(check(r,a)){S.win[r]=true;[0,1,2].forEach((v,i)=>chime(v,.23*i));place();reward(r);return}
+ msg=failures[r];tone(123,0,.4)
+ }else return
+ refresh(msg)
+}
+function reward(r){
+ let next=[1,6,3,S.win[5]?1:4,5,S.win[3]?1:2,7,7][r]
+ modal('reward','已解开 · '+puzzles[r],'<p class="big">'+solved[r]+'</p><small>'+task()+'</small>',r===7?btn('story',S.end?'听第四拍':'听完回信',S.end?3:0,'gold'):btn('travel','前往'+names[next]+' →',next,'gold')+btn('close','留在这里'))
+}
+let creditsAt=0
+function story(i){
+ if(i===2)S.end=true
+ creditsAt=i>=2?performance.now():0
+ if(creditsAt){[2,2,1,0,1,0].forEach((v,k)=>tone([293.66,392,493.88][v],.65*k+.32,2.7,.088))}
+ if(i===3)S.extra=true
+ save();hud();chime([0,1,2,2][i])
+ modal('story',ending[i][0],'<div class="recording">'+ending[i][1]+'</div><p>'+(i<2?'磁带　0'+(i+1)+' / 03':i===2?'终章 · 灯未曾熄灭':'尾声 · 归航小调')+'</p>',(i<2||i===2&&S.win[7]?btn('story',i===2?'播放夹层录音':'继续听　→',i+1,'gold'):'')+btn('close',i>=2?'回岛漫游':'收起')+(i>=2?btn('zin','追查表的来历 →','','gold'):''))
+}
+function records(r,p=false,filter=0){
+ let a=S.notes.slice().sort((a,b)=>a-b),html=''
+ if(p){
+ let order=[[0,2],[6,10,13,18,22],[9],[12,14],[17,3,5,8,16],[20],[24,11,19,23],[30]][r]
+ a=order.filter(i=>S.notes.includes(i))
+ html='<p class="muted">相关记录 '+a.length+' / '+order.length+'　'+(a.length<order.length?'还有线索在岛上。':'已收齐。')+'</p>'
+ if(r===6)html+='<p>值簿　鸟 → 舟 → 月</p>'
+ if(r===7)html+=parts.map((v,i)=>S.boats[i]?'<p>'+names[boats[i]]+' · '+v+'</p>':'').join('')
+ }
+ if(filter)a=a.filter(i=>notes[i][2]===filter)
+ return html+a.map(i=>'<details '+(p&&a.length<3?'open':'')+'><summary><small>'+names[Math.floor(i/4)].slice(-2)+' · '+(i%4>1?'昔':'今')+'</small>'+notes[i][0]+'</summary><p>'+format(notes[i][1])+'</p></details>').join('')+(!a.length?'<p>暂时空白。分别调查今夜与黄昏。</p>':'')+(p&&S.memo?'<h3>我的笔记</h3><div style="white-space:pre-wrap;overflow-wrap:anywhere">'+escapeText(S.memo)+'</div>':'')
+}
+function escapeText(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function book(f=0){
+ modal('book','返潮手记　'+S.notes.length+' / 32','<div class="cols"><section><div class="row">'+['全部','值班','测向'].map((s,i)=>btn('book',s,i,f===i?'active':'')).join('')+btn('letter','来信')+'</div>'+records(0,false,f)+'</section><aside><h3>当前行程</h3>'+task()+'<h3>纸船　'+S.boats.filter(Boolean).length+' / 4</h3>'+parts.map((v,i)=>S.boats[i]?'<details><summary>'+v+'</summary>'+scraps[i]+'</details>':'').join('')+'<h3>我的笔记</h3><textarea rows="5" maxlength="4000" placeholder="随手记录，机关旁也能看到…">'+escapeText(S.memo)+'</textarea><h3>已解机关</h3>'+S.win.map((v,i)=>v?'<details><summary>'+puzzles[i]+'</summary>'+solved[i]+'</details>':'').join('')+'</aside></div>','',true)
+}
+function mapView(){
+ modal('map','返潮岛 · 航图','<b>'+task()+'</b><div class="map">'+[3,7,5,2,6,4,null,1,null,null,0,null].map(i=>i===null?'<span></span>':btn('travel',(S.room===i?'◆ ':'')+names[i]+'<small>'+(!opened(i)?'未通行':!S.seen.includes(i)?'可前往':(S.win[i]?'✓ ':'')+'记录 '+count(i)+'/4')+'</small>',i,S.room===i?'active':'')).join('')+'</div><small>从渡口到钟庭，两翼各有一半钥匙。中央通向灯塔与外礁。点击已通行地点直接抵达今夜，◆ 为当前位置。</small>')
+}
+function reveal(r){
+ S.tips[r]=Math.min(3,S.tips[r]+1);save()
+ $('#clue').innerHTML=hints[r].slice(0,S.tips[r]).map((t,i)=>'<p><b>'+['方向','推演','答案'][i]+'</b>　'+t+'</p>').join('')+(S.tips[r]===2?'<small>再按提示会直接揭晓答案。</small>':'')
+ $('#clue').scrollIntoView({block:'nearest'})
+}
+function help(){
+ let r=S.room
+ modal('help','瓶中提示','<b>'+task()+'</b><p>点击物件标签靠近，或用 A / D 移动、E 调查最近标记。怀表 T 在两个年代间切换。每处有两条今夜、两条黄昏记录。机关在今夜操作。点击下方地名或按 M 转场。</p><div id="clue"></div>',S.win[r]?btn('map','查看岛图'):btn('clue',puzzles[r]+' · 展开提示'))
+}
+function settings(){
+ modal('settings','航行设置','<div class="row">'+btn('sound',S.audio?'声音 · 开':'声音 · 关')+btn('still',S.still?'环境动态 · 关':'环境动态 · 开')+btn('full','切换全屏')+'</div><p>'+(storageOK?'每次调查与操作后保存在本浏览器。':'自动保存不可用，请导出备份。')+' 跨浏览器或移动游戏前请导出。导入将替换当前进度。</p><div class="row">'+btn('export','导出存档')+btn('load','导入存档')+btn('restart','从头开始')+'</div><p class="muted">雾钟来信 v00'+V+'　·　内岛 '+L().visited.length+' / '+sectors*4+'　·　海岸机关 '+S.win.filter(Boolean).length+' / 8　·　星印 '+S.stars.length+' / 4　·　场景 '+S.seen.length+' / 8<br>键位　A D 行走　E 调查　M 岛图　J 手记　T 怀表　Esc 关闭<br>插画、声音和故事均为本作制作。横屏游玩效果最佳。</p>')
+}
+function dispatch(cmd,i=0){
+ if(cmd==='lens'){if(panel.open)closePanel();toggleLens();return}
+ if(lens)toggleLens()
+ if(['stars','word','erase','verify','postcard'].includes(cmd)){starAction(cmd,i);return}
+ if(cmd==='close')closePanel()
+ else if(cmd.startsWith('z'))innerAct(cmd,i)
+ else if(cmd==='time'||cmd==='now'){closePanel();S.old=!S.old;place();tone(S.old?580:290,0,1);if(cmd==='now')inspect();else toast(S.old?'十七年前 · 黄昏':'十七年后 · 今夜')}
+ else if(cmd==='walk'){let r=S.room;goalX=(i===3?boatX[boats.indexOf(r)]:i===4?1188:pos[r][i][0])-36;pending=i}
+ else if(cmd==='travel')travel(i)
+ else if(cmd==='book')book(i)
+ else if(cmd==='letter')showLetter()
+ else if(cmd==='story')story(i)
+ else if(cmd==='map')mapView()
+ else if(cmd==='help')help()
+ else if(cmd==='clue')reveal(S.room)
+ else if(cmd==='settings')settings()
+ else if(cmd==='sound'){S.audio=!S.audio;if(S.audio){sound();chime(1)}else if(volume)volume.gain.value=0;save();settings()}
+ else if(cmd==='still'){S.still=!S.still;save();settings()}
+ else if(cmd==='full'){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}
+ else if(cmd==='export'){let b=document.createElement('a');b.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));b.download='雾钟来信-v00'+V+'.json';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),2000)}
+ else if(cmd==='load')$('#file').click()
+ else if(cmd==='restart')modal('confirm','重新启航','会替换当前进度。需要保留时请先导出。',btn('export','导出')+btn('restartYes','确认重开')+btn('close','取消'))
+ else if(cmd==='restartYes'){S=fresh();saved=false;begin()}
+ else if(mode==='puzzle')puzzleAction(cmd,i)
+}
+$('#file').onchange=async e=>{
+ let f=e.target.files[0];e.target.value='';if(!f)return
+ try{if(f.size>250000)throw Error();let o=JSON.parse(await f.text());if(!valid(o))throw Error()
+ if(playing&&!confirm('用这份存档替换当前进度？'))return
+ S=o;saved=true;if(volume)volume.gain.value=+S.audio;closePanel();begin();toast('存档已恢复')
+ }catch{alert('无法读取这份存档（支持 v001 至 v00'+V+'），当前进度保留。')}
+}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button')
+ if(b?.dataset.do)dispatch(b.dataset.do,Number(b.dataset.i))
+ else if(e.target===cv&&playing){if(lens){aim(e);capture();return}if(L().at>=0&&propAt(e)>=0){dispatch('zgo',propAt(e));return}let z=cv.getBoundingClientRect();pending=null;goalX=Math.min(1350,Math.max(90,(e.clientX-z.left)*1440/z.width))}
+})
+panel.oninput=e=>{if(e.target.id==='reply'){S.reply=e.target.value;save()}else if(e.target.matches('textarea')){S.memo=e.target.value;save()}}
+panel.onchange=e=>{if(e.target.matches('select')){S.draft[1][+e.target.dataset.id]=+e.target.value;save()}}
+panel.oncancel=e=>{e.preventDefault();closePanel()}
+window.onkeydown=e=>{
+ if(!playing&&V===6&&['1','2','3'].includes(e.key)){secretKnock(+e.key-1);return}
+ if(!playing||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return
+ let k=e.key.toLowerCase()
+ if(panel.open){if((k==='j'&&mode==='book'||k==='m'&&mode==='map')&&!e.target.matches('textarea'))closePanel();return}
+ if(lens&&e.target.matches('button')&&k==='enter')e.preventDefault()
+ if(k==='b'){dispatch(L().at>=0?'zatlas':'zin');return}
+ if(L().at>=0){
+ if(['j','m','t','i','h','f','q'].includes(k)){dispatch(({j:'zlog',m:'zatlas',t:'ztime',i:'zbag',h:'zhelp',f:'zfocus',q:'zpeople'})[k]);return}
+ if(k==='arrowup'||k==='w'){goSide(1);return}
+ if(k==='arrowdown'||k==='s'){goSide(-1);return}
+ }
+ if(k==='f'||lens&&k==='escape'){toggleLens();return}
+ if(lens){e.preventDefault();if(k==='enter')capture();else{lx=Math.min(1440,Math.max(0,lx+(k==='arrowright'?45:k==='arrowleft'?-45:0)));ly=Math.min(810,Math.max(0,ly+(k==='arrowdown'?45:k==='arrowup'?-45:0)))}return}
+ if(['a','d','arrowleft','arrowright'].includes(k)){keys[k]=true;e.preventDefault()}
+ else if(k==='e'){
+ let spots=Array.from(document.querySelectorAll('.point')),dist=b=>Math.abs(x-parseFloat(b.style.left)*14.4)
+ spots.sort((a,b)=>dist(a)-dist(b))[0].click()
+ }else if(['t','m','j'].includes(k))dispatch({t:'time',m:'map',j:'book'}[k])
+}
+window.onkeyup=e=>{let k=e.key.toLowerCase();keys[k]=false;if(['a','d','arrowleft','arrowright'].includes(k)&&pending===null)goalX=x}
+window.onblur=()=>{keys={};goalX=x;pending=null}
+$('#start').textContent=saved?'继续旅程　→':'拆开来信　→'
+$('#start').onclick=begin;$('#load').onclick=()=>dispatch('load')
+let resume=S;S=fresh();scene(0);S=resume;let splash=true
+requestAnimationFrame(animate)
+
+const B=(id,t,i='',cls='')=>btn('z'+id,t,i,cls)
+const sub=(id,title,body,foot='',wide=false)=>modal('z'+id,title,body,foot,wide)
+const lampName=i=>types[i%6]+' · '+['微光','折返','潮线','归航','长夜','晨星'][Math.floor(i/6)]
+const cacheName=i=>['开邮箱',toolsData[zone(i)][4],'翻查立柜','翻看铁盒'][i%4]
+const spotX=[260,704,1098,469,1280,875]
+function innerHud(){
+ let q=L(),r=q.at,d=zone(r),k=r%4
+ $('#location').innerHTML='<small>'+boroughs[d]+'　/　0'+(k+1)+'</small><b>'+rooms[r]+'</b>'
+ $('#tools').innerHTML=B('time',eras[q.era].split(' · ')[0]+' T')+B('bag','行囊 I')+B('atlas','全图 M')+B('log','调查 J')+(V>=5?B('people','案卷 Q'):'')+B('help','提示')+btn('settings','设置')
+ let points=[]
+ function pin(j,y,title,done=false,shown=false){
+ points.push('<button class="point inland '+(done?'done':j===1?'task':'')+(!shown&&!q.assist?' peek':'')+'" style="left:'+spotX[j]/14.4+'%;top:'+y/8.1+'%" data-do="zgo" data-i="'+j+'" aria-label="'+title+'"><span>'+(done?'✓ ':'')+title+'</span></button>')}
+ pin(0,407,cacheName(r),has('searched',r),true)
+ pin(1,k?241:274,riddles[r][0],winAt(r),true)
+ if(k===1&&!has('searched',r+40))pin(2,335,'挪开'+toolsData[d][5],false,false)
+ else if(V>=3)pin(2,367,lampName(r),winAt(r,1),true)
+ if(k===1&&has('searched',r+40))pin(4,231,has('unlocked',d)?'走入暗门':'暗门',has('unlocked',d),true)
+ if(V>=5&&r<20)pin(3,382,has('memory',r)?people[r][0]:'人影',has('memory',r),q.era===2)
+ if(V>=4&&d<4&&k===0)pin(5,401,'时痕',has('flags',d+4),true)
+ $('#spots').innerHTML=points.join('')
+ $('#foot').innerHTML=B('sea','海岸')+B('focus',q.assist?'藏起标记':'细看 F')+'<span>'+objective()+'</span>'+B('minus','← '+(['上一街','街口','下楼','回厅'][k]))+B('plus',(['入内','上楼','下一街','下一街'][k])+' →')
+}
+function objective(){
+ let i=L().at,d=zone(i),k=i%4
+ if(!has('searched',i))return '先看左边的物件，再试中央的机关'
+ if(!winAt(i))return '读现场笔记，解开「'+riddles[i][0]+'」'
+ if(has('sealed',d))return progressText()
+ if(!winAt(d*4))return '解开街口的机关，接通楼梯'
+ if(!winAt(d*4+2))return '上楼找暗门的线索'
+ if(!winAt(d*4+1))return '回一楼修好中央机关'
+ if(!has('made',d))return '行囊里翻转旧物，拆装工具'
+ return has('unlocked',d)?'从暗门进入第四间房':'一楼按 F 细看，找出暗门'
+}
+function progressText(){
+ let n=L().sealed.length
+ if(n<Math.min(8,sectors))return '已得街印 '+n+' / '+Math.min(8,sectors)+'　·　按 M 选街区'
+ if(V>=4&&!L().clock)return '按 T 连通四道时痕'
+ if(V>=5&&L().cases.length<4)return '按 Q 凭证据还原四宗旧案'
+ if(V>=6&&!has('ends',5))return '按 J 翻开「岛的背面」'
+ return '按 J 查看归档与结局'
+}
+function enter(i,side=0){
+ if(!openAt(i)){
+ sub('locked','路还没有开',i%4===2?'楼梯闸的电线一直连到街口的中央机关。':i%4===3?'回一楼挪开遮挡物，看看暗门上还缺什么。':'有一条航道还没出现在海图上。',B('atlas','全图'));return}
+ let before=L().at
+ if(before>=0){snap.getContext('2d').drawImage(cv,0,0);fadeFrom=performance.now();fadeDir=side}
+ if(panel.open)panel.close();mode='';keys={};pending=null
+ L().at=i;add('visited',i);x=goalX=side<0?1196:191;facing=side<0?-1:1
+ place();tone(196+zone(i)*22,0,.8)
+ if(before<0&&L().visited.length===1)guide()
+}
+function goSide(dir){
+ let r=L().at,d=zone(r),k=r%4
+ let next=dir<0?[((d+(L().hidden?9:Math.min(sectors,8))-1)%(L().hidden?9:Math.min(sectors,8)))*4,r-1,r-1,r-2][k]:[r+1,r+1,(d+1)%(L().hidden?9:Math.min(sectors,8))*4,(d+1)%(L().hidden?9:Math.min(sectors,8))*4][k]
+ if(!openAt(next))x=goalX=dir>0?1180:220
+ enter(next,dir)
+}
+function guide(){
+ sub('help','内岛 · '+edition,'<div class="letter">阿满，邮舍外头有四扇窗。那时候我就住在楼上。我数过很多次，从里头只能找到三扇。<br>—— 爸爸</div><p>先开街口的邮箱，查阅证物，再操作中央机关。右行入屋。每街有四间，找齐本街四道中央机关，就能拿到街印和信。</p><p>空地点击行走，A D 走到尽头过场，W S 进出楼层，E 调查。F 显示隐藏标签，I 查看行囊，M 换街，J 查进度。'+(V>=3?'右侧工坊机关会给琥珀增添一段旋律。':'')+(V>=4?' T 调整内岛年代，回到街口可看到时痕。':'')+(V>=5?' Q 推理旧案。':'')+'</p><small>海岸和内岛可随时往返，各有独立的当前时刻。自动存档共用本版进度。</small>',B('closeGuide','开始调查','','gold')+B('atlas','全图')+B('log','行程'))
+}
+function atlas(){
+ let rows=Array.from({length:sectors},(_,d)=>!available(d)?'<div class="district"><b>海雾　·　？</b>'+B('world','调查海图')+'</div>':'<div class="district"><b>'+(has('sealed',d)?'✦ ':'')+boroughs[d]+'</b>'+[0,1,2,3].map(k=>{
+ let r=d*4+k
+ return B('visit',(!openAt(r)?'◇ ':has('visited',r)?'':'＋ ')+(k===3&&!openAt(r)?'暗室':rooms[r])+'<small>'+(winAt(r)?' ◆':' ·')+(V>=3&&winAt(r,1)?' ⚙':'')+'</small>',r,r===L().at?'active':'')
+ }).join('')+'</div>').join('')
+ sub('atlas','返潮岛内陆　·　'+L().visited.length+' / '+sectors*4,'<small>每街从左往右依次为街口、一楼、楼上、暗室。◇ 尚未通行　◆ 主机关　⚙ 工坊完成</small>'+rows,B('sea','返回海岸')+B('log','调查进度')+(V>=6?B('world','岛的背面'):'')+B('help','游玩说明'),true)
+}
+function interiorUse(j){
+ let i=L().at,d=zone(i),k=i%4,t=toolsData[d]
+ if(j===0){
+ add('searched',i);place();tone(491)
+ sub('find',voices[k]+' · '+rooms[i],'<div class="letter">'+format(riddles[i][1])+'</div><p>'+[t[0]+' 已放进行囊。背面有一颗倒装的螺钉。',t[2]+' 已放进行囊。靠墙有东西能挪动。','工作图上画着「'+t[1]+' ＋ '+t[2]+' ＝ '+t[3]+'」。','盒底印着一枚齿轮，压着这条街最后的信。'][k]+'</p><small>'+stanzas[d]+'</small>',B('puzzle','试试中央机关',0,'gold')+B('bag','翻行囊'))
+ }else if(j===1)challenge(0)
+ else if(j===2&&k===1&&!has('searched',i+40)){
+ add('searched',i+40);place();chime(0);sub('door','墙后有风',t[6],B('door','摸索暗门'))
+ }else if(j===2)challenge(1)
+ else if(j===4)door()
+ else if(j===3)interview(i)
+ else if(j===5)intervene()
+}
+function door(){
+ let d=zone(L().at),t=toolsData[d]
+ if(has('unlocked',d))return enter(d*4+3,1)
+ let missing=[0,1,2].filter(k=>!winAt(d*4+k))
+ if(missing.length||!has('made',d))return sub('door','封住的门',t[6]+'<p>门边的三盏灯对应前三处中央机关。'+(missing.length?'还差 '+missing.map(k=>rooms[d*4+k]).join('、'):'三盏全亮了。')+'</p><p>'+(has('made',d)?'手中有'+t[3]:'缺少 '+t[3]+'。查看楼上的立柜和行囊。')+'</p>',B('bag','行囊')+B('atlas','全图'))
+ sub('door','三盏灯都亮了',t[6],B('unlock','使用'+t[3],d,'gold'))
+}
+function bag(d=zone(L().at),msg=''){
+ let q=L(),t=toolsData[d],a=has('searched',d*4),b=has('searched',d*4+1),split=has('split',d),made=has('made',d),rev=q.spin[d]===2
+ let tab=boroughs.slice(0,sectors).map((s,i)=>available(i)?B('bags',s,i,i===d?'active':''):'').join('')
+ let fig='<svg viewBox="-110 -106 220 212" width="196"><g transform="rotate('+90*q.spin[d]+')"><circle r="86" fill="#0f2837" stroke="#ad7b47" stroke-width="5"/>'+Array.from({length:24},(_,i)=>'<path d="M0 -65V-81" transform="rotate('+i*15+')" stroke="#eab879" stroke-width="2"/>').join('')+'<path d="'+paths[d%6]+'" fill="none" stroke="'+accent[d]+'" stroke-width="1.4" transform="translate(-44 -44) scale(3.6)"/><circle cy="73" r="8" fill="'+(rev?cream:copper)+'"/><path d="M-6 73H6" stroke="#102030" stroke-width="3"/></g><path d="M-7 -104H7L0 -91Z" fill="#ffe1ae"/></svg>'
+ sub('bag','行囊 · '+boroughs[d],'<div class="row">'+tab+'</div><div class="center">'+(a?fig:'<p>街口邮箱里可能有旧物。</p>')+'<h3>'+(made?t[3]:[a?split?t[1]:t[0]:'？',b?t[2]:'？'].join(' ＋ '))+'</h3><div class="msg">'+(msg||(made?'已装好，在本街一楼的暗门处使用。':split?'部件已取出。':a?'把螺钉转到上方的三角缺口。':'先去查看街口和一楼的物件。'))+'</div></div>',(a&&!split?B('rotate','旋转 90°',d)+B('split','拧下螺钉',d):'')+(split&&!made?B('join','组合',d,'gold'):'')+B('visit','去一楼',d*4+1))
+}
+function challenge(part,msg=''){
+ let r=L().at,id=2*r+part,q=L(),f=riddles[r],b=puzzleData(r)
+ if(winAt(r,part))return awarded(r,part)
+ let hist=q.runs[id]??=[],a=hist.reduce((v,m)=>stepBoard(b,v,m),b.start)
+ let pane=part?boardUI(b,a):'<p>'+f[2]+'</p><div class="row center">'+[...f[3]].map((v,j)=>B('move',v,j)).join('')+'</div><div class="ribbon">'+hist.map(j=>f[3][j]).join('　')+' ＿'.repeat(Math.max(0,f[4].length-hist.length))+'</div>'
+ let n=q.hint[id]||0
+ let side='<h3>现场证物</h3>'+(has('searched',r)?format(f[1]):'还没翻过左边的物件。'+B('go','去查看',0))+'<p class="muted">'+(part?'允许多解。移动历史会保留，点击撤回可离开死角。':'在现场找证据，或直接尝试推理。')+'</p>'
+ if(!part&&f[3]===words.join(''))side+='<details><summary>岛印字典</summary>'+words.map((v,j)=>glyph(j)+v).join(' ')+'</details>'
+ if(part&&[1,3,5].includes(b.k))side+='<small>最近动作　'+hist.slice(-7).map(m=>moveName(b,m)).join(' ')+'</small>'
+ if(n){
+ let h=[f[5],'试着逐一排除，首位是「'+f[3][f[4][0]]+'」。',[...f[4]].map(v=>f[3][v]).join(' → ')]
+ if(part){
+ let p=findWay(b,a)
+ h=[['角灯会影响三盏，中心影响五盏。','先在两只小瓶间凑出余量。','优先填满最长的行或列。','人要先绕到箱子的另一侧。','从左边第一环依次校正。','先找能滑到圆圈的最后一道墙。'][b.k],p?p.length?'下一步可试 '+moveName(b,p[0]):'可以确认了。':'陷入死角。请撤回或复位。',p?p.map(m=>moveName(b,m)).join(' → ')||'确认即可':'复位后再看提示。']
+ }
+ side+='<h3>提示 '+n+' / 3</h3>'+h.slice(0,n).join('<br>')
+ }
+ let scroll=mode==='zgame'?panel.scrollTop:0
+ sub('game',part?lampName(r):f[0],'<div class="cols"><section>'+pane+'<div class="msg" role="status">'+msg+'</div><div class="row">'+B('check','确认',part,'gold')+B('undo','撤回',part)+B('reset','复位',part)+(n<3?B('hint',n===2?'揭晓答案':'提示',part):'')+'</div></section><aside>'+side+'</aside></div>','',true)
+ panel.dataset.part=part;panel.scrollTop=scroll;save()
+}
+function awarded(r,p){
+ let d=zone(r),k=r%4,won=has('sealed',d)
+ sub('reward','解开了 · '+(p?lampName(r):riddles[r][0]),(p?'<p>传动轴转了起来，机匣里掉出一颗琥珀。'+(L().won.filter(i=>i%2).length)+' / '+sectors*4+'</p>':'<p>'+riddles[r][6]+'</p>')+(won?'<div class="letter">'+letters[d]+'</div>':'<b>'+objective()+'</b>')+'<p class="muted">'+progressText()+'</p>',(p?B('amber','听琥珀',d,'gold'):'')+(won?B('log','调查进度','','gold'):k===0?B('visit','走进屋里',r+1):k===1&&openAt(r+1)?B('visit','上楼',r+1):B('bag','行囊'))+B('atlas','全图')+btn('close','留在这里'))
+}
+function gameAction(cmd,m){
+ let r=L().at,p=+panel.dataset.part,id=r*2+p,q=L(),f=riddles[r],hist=q.runs[id]??=[],b=puzzleData(r),msg=''
+ if(cmd==='undo')hist.pop()
+ if(cmd==='reset')hist.length=0
+ if(cmd==='hint')q.hint[id]=Math.min(3,(q.hint[id]||0)+1)
+ if(cmd==='move'){
+ if(!p&&hist.length>=f[4].length)msg='已经填满。可撤回或确认。'
+ else if(hist.length>=350)msg='操作记录已满，请撤回或复位。'
+ else if(p&&String(stepBoard(b,hist.reduce((a,v)=>stepBoard(b,a,v),b.start),m))===String(hist.reduce((a,v)=>stepBoard(b,a,v),b.start)))msg='此处无法移动。'
+ else{hist.push(m);tone(261+37*m,0,.27)}
+ }
+ if(cmd==='check'){
+ if(p?boardWin(b,hist.reduce((a,v)=>stepBoard(b,a,v),b.start)):hist.join('')===f[4]){
+ add('won',id);if(r%4===3&&!p)add('sealed',zone(r))
+ place();chime(2);awarded(r,p);return
+ }
+ msg=p?'机关还没到位。可按提示查看下一步。':'对不上，核对读数和先后顺序。';tone(130,0,.4)
+ }
+ challenge(p,msg)
+}
+function logbook(){
+ let q=L(),n=q.sealed.length
+ let chapters=q.sealed.map(i=>'<details><summary>'+boroughs[i]+'　·　街印</summary>'+letters[i]+'</details>').join('')
+ let items=q.searched.filter(i=>i<36).sort((a,b)=>a-b).map(i=>'<details><summary>'+rooms[i]+'</summary>'+format(riddles[i][1])+'</details>').join('')
+ sub('log','旅人手记 · '+edition,'<div class="cols"><section><b>'+progressText()+'</b><p>街印 '+n+' / '+sectors+'　主机关 '+q.won.filter(i=>!(i%2)).length+' / '+4*sectors+(V>=3?'　琥珀 '+q.won.filter(i=>i%2).length+' / '+4*sectors:'')+'</p>'+chapters+'<h3>随手笔记</h3><textarea rows="4" maxlength="4000">'+escapeText(S.memo)+'</textarea></section><aside><h3>调查物件</h3>'+items+'</aside></div>',B('atlas','选街')+(V>=3?B('amber','琥珀留声',zone(L().at)):'')+(V>=4?B('time','时痕'):'')+(V>=5?B('people','案卷'):'')+(V===6?B('world','岛的背面','','gold'):'')+B('finish','卷末来信')+B('help','操作'),true)
+}
+function innerAct(command,i){
+ let cmd=command.slice(1),q=L(),r=q.at
+ if(['amber','music','engrave'].includes(cmd))return amberAction(cmd,i)
+ if(cmd==='in')return enter(q.visited.at(-1)??0)
+ if(cmd==='sea'){q.visited=q.visited.filter(v=>v!==r);q.visited.push(r);q.at=-1;closePanel();x=goalX=290;place();return}
+ if(cmd==='closeGuide')return closePanel()
+ if(cmd==='visit')return enter(i)
+ if(cmd==='atlas')return atlas()
+ if(cmd==='bag')return bag()
+ if(cmd==='bags')return bag(i)
+ if(cmd==='log')return logbook()
+ if(cmd==='plus'||cmd==='minus')return goSide(cmd==='plus'?1:-1)
+ if(cmd==='focus'){q.assist=!q.assist;hud();save();return}
+ if(cmd==='help')return guide()
+ if(cmd==='go'){if(panel.open)closePanel();pending=i;goalX=spotX[i]-37;return}
+ if(cmd==='door')return door()
+ if(cmd==='unlock')return latch(i)
+ if(cmd.startsWith('bolt'))return lockAction(cmd,i)
+ if(cmd==='puzzle')return challenge(i)
+ if(['move','undo','reset','hint','check'].includes(cmd))return gameAction(cmd,i)
+ if(['rotate','split','join'].includes(cmd)){
+ let msg=''
+ if(cmd==='rotate')q.spin[i]=(q.spin[i]+1)%4
+ if(cmd==='split'){if(q.spin[i]===2)add('split',i);else msg='螺钉还没对准顶部。'}
+ if(cmd==='join'){if(has('split',i)&&has('searched',i*4+1)){add('made',i);chime(1)}else msg='还缺一楼藏着的零件。'}
+ save();return bag(i,msg)
+ }
+ laterAction(cmd,i)
+}
+$('#inland').onclick=()=>{begin();if(L().at<0)enter(L().visited.at(-1)??0)}
+
+// Intervention flags d = foundation, d+8 = later change, d+4 = retained memory.
+const changes=[
+ ['屋檐上的鸟巢','松果还在旧邮局的地基边。百年后，只有一根向东的树枝会碰到第四扇窗。',0,'把松果埋在东墙下',1,'给幼树压一根向东的枝条',4,'沿树枝爬到窗外','我蹲在落满松针的屋檐上。鸟巢底下，父亲用我的名字给未来订过一份报。'],
+ ['玻璃里的日落','窑炉在繁华的年代才烧得够热。灾夜前要有人把磨好的镜子朝向西方。',1,'烧一片耐盐的玻璃',2,'将镜面转向落日',3,'循反光找到暗字','西墙的光映出钟表匠的指纹。他的左手少了小指，掌纹跟表壳上的一模一样。'],
+ ['被淹的旧路','旧河床在建塔前就有了。闸要先埋在河道上，在灾夜合下，等雨季积水退去。',0,'在河床下埋入闸座',2,'放闸引水向海',3,'从干井下到旧河床','过去我以为下雨会把字洗掉。河床干了才看见，整条河都是古人的信。'],
+ ['无人演出的戏','戏台要靠地下的声管共鸣。趁还没有房子把管埋好，剧院最热闹时调好音，再回最后一场演出。',0,'把鲸骨埋进石阶',1,'让风从骨管中穿过',2,'拉开封场的帷幕','我终于看见最后一位观众起身。他没有影子，因为他的脚还站在八十年前。']
+]
+const eraDesc=['潮沟还没有桥。塔影消失，黑石露出海面。','居民沿岸晒网，工坊整夜亮着。','暴雨还没来，海面收起最后一束光。','雨落在封死的门上。如今还能看见什么？','水淹过门槛，藤蔓翻进来。']
+function timeView(){
+ let q=L(),opts=V>=4?[0,1,2,3,4]:[2,3]
+ let h=opts.map(i=>B('era',eras[i],i,q.era===i?'active':'')).join('')
+ let t=V<4?'<p>在黄昏和雨夜重访街巷。海岸上的两种时间与内岛各自记录。</p>':'<h3>四条时痕</h3><small>在对应街口操作。回到早年可撤销改动，已经亲历的记忆留在表里。</small>'+changes.map(([n,story,a,u,b,v,c,w],d)=>'<div class="trace">'+B('visit',boroughs[d],d*4)+'<div><b>'+n+'</b>　'+(has('flags',4+d)?'已回收':'未回收')+'<br><small>'+[a,b,c].map((e,j)=>(has('flags',[d,d+8,d+4][j])?'✓ ':'')+eras[e].split(' · ')[0]).join(' → ')+'</small></div></div>').join('')
+ sub('time','表冠 · '+eras[q.era],'<div class="row">'+h+'</div><p>'+eraDesc[q.era]+'</p>'+t,V>=4?B('align','井底校时','','gold'):'')
+}
+function intervene(){
+ let d=zone(L().at),[name,desc,a,u,b,v,c,w,ep]=changes[d],e=L().era,at=[a,b,c].indexOf(e)
+ let avail=at>=0&&(at===0||at===1&&has('flags',d)||at===2&&has('flags',d+8))
+ let act=at<0?'这个瞬间没有留下可以拨动的东西。':avail?'':at===1?'旧时的地基还没准备好。':'先改变前两次回忆。'
+ let code=[d,8+d,4+d][at]
+ sub('trace',name,'<small>'+eras[e]+'</small><p>'+desc+'</p><div class="letter">'+(has('flags',4+d)?ep:act||[u,v,w][at])+'</div>'+(has('flags',4+d)?'<p>'+act+'</p>':''),(avail?B('change',(at<2&&has('flags',code)?'撤销 · ':'')+[u,v,w][at],code,'gold'):'')+B('time','转动怀表'))
+}
+const clockNames=['松针','指纹','河床','观众'],clockKey=[3,1,2,0]
+function align(){
+ let q=L(),a=q.runs[80]??=[]
+ if(q.clock)return sub('clock','归还的一分钟','<div class="letter">它响了两次。第二声由井里传出，整座岛慢了整整一分钟。四处街角各有五个人转过身来。<br><br>表盘侧面刻着一句岛语，物件在先，动作在后。</div>',B('log','手记'))
+ if(!has('sealed',6)||![4,5,6,7].every(i=>has('flags',i)))return sub('gate','纪年深井','解开年轮井的四道中央机关，收齐四条时痕，再回来校时。',B('time','查看时痕')+B('visit','去年轮井',24))
+ sub('clock','第五根指针','<p>依取得记忆的年代从早到晚排列。同一年代按街区在全图的先后排列。</p>'+changes.map(([n],i)=>'<p>'+clockNames[i]+'　·　'+n+'　'+eras[changes[i][6]]+'</p>').join('')+'<div class="row">'+clockNames.map((v,i)=>B('hand',v,i)).join('')+'</div><div class="ribbon">'+a.map(i=>clockNames[i]).join('　')+' ＿'.repeat(4-a.length)+'</div><details><summary>提示</summary>只看第三步发生的年代。<details><summary>推演</summary>观众在黄昏，松针在未来。<details><summary>答案</summary>观众、指纹、河床、松针。</details></details></details><div class="msg"></div>',B('hand', '确认',5,'gold')+B('hand','撤回',4))
+}
+const people=[
+ ['桑枝','邮差','日记','今晚代送东西的是我弟弟。怕弄湿，东西藏在雨衣夹层。他送到的地方有一口整夜不响的钟。'],
+ ['桑野','船工','票根','姐姐把信交给我时，票房正售出倒数第二张票。我从未进过报房。'],
+ ['苏音','洗印师','底片','显影的照片上，穿雨衣的人在钟庭把东西交给守钟人。右袖补丁是个小小的「野」。'],
+ ['程石','守钟人','签收簿','今夜收到挂号件一份，钟楼下签收。发件人请我别在信纸上盖印。'],
+ ['沈棠','守塔人','未寄的信','我把信交给了邮差。她说会有人在停钟之前送到。我没有请她去报房。'],
+ ['白芷','配镜师','配方','绿镜整晚在柜里。缺的是能穿过雾的那片琥珀镜。只有一人领了钥匙。'],
+ ['陆遥','学徒','借据','我借出一把钥匙，领用人姓简。她说剧场里有一位病人，得让救护船在雾里看见码头。'],
+ ['简青','医师','处方','冷色玻璃刺眼。我取了蜜糖色的那片，装在码头。病人的船来得很快。'],
+ ['周沫','舞者','节目单','我在灯下扮演一只鸟。观众以为那束黄光属于舞台。我知道它是给船看的。'],
+ ['罗川','水手','航海志','是医师举着新灯。浓雾里我看不清人脸，却认得她药箱上的白十字。'],
+ ['江渚','水文员','水尺','潮井的水位在 20 时急降。闸只有一个柄，掌握在当班闸工手里。'],
+ ['戴沙','闸工','日志','那晚我拉了柄。水冲进盐田前，我看见学校里的孩子已经能踩着河底的石头过来了。'],
+ ['宁栀','教师','点名册','19 时还在等。20 时从干涸的河床带出十二个孩子。是我请求转移潮水。'],
+ ['徐葵','盐农','赔偿单','我失去一季盐。孩子们撑过了这个夏天。单子上盖着戴沙的章，我没有递上去。'],
+ ['许澈','报员','电报','20 时，致闸工。请即开闸，校舍即将被淹。回电只有一个「好」。'],
+ ['唐槐','主编','校样','我拿掉了一行。有人说那一行会让塔上的人背罪，我却知道，能决定版面的人只有我。'],
+ ['林霞','排字工','字模','主编退回了「主灯向外礁」六个字。最后我只能排上「港口见暗」。'],
+ ['顾怀','钟表匠','录音抄本','报纸只在南港有人读。外礁北面的我，还在照射范围里。'],
+ ['林满','守塔人的孩子','涂鸦','我画了一道光，它从塔顶一直照到北边的礁石。老师却把画题改成了熄灯。'],
+ ['林屿','父亲','手账','删字的红笔属于唐槐。整条街只剩我还留着原稿。礁石上的人知道灯还亮着。']
+]
+const cases=[
+ ['雨衣里的信','谁把什么送到了哪里？','信 钟表 票根','报房 钟庭 码头',[1,0,1],'区分写信、送信和收信的人。','照片上有一块绣字的补丁。','父亲在钟楼等到了那封信。他原本以为母亲不会再有消息。'],
+ ['失踪的镜片','谁取走哪片镜子，用它做什么？','绿镜 透明镜 琥珀镜','照舞台 接救护船 藏证据',[2,2,1],'病人和舞者都在剧场。','找钥匙领用人和蜜糖色的灯。','有人用最后一片雾镜，把一条船从海里接了回来。'],
+ ['被淹的盐田','谁实际拉闸，发生在几点，目的是？','19时 20时 21时','救校舍 护盐田 抽井水',[1,1,0],'发命令和动手的人分开考虑。','比对赔偿单、水尺和点名册。','十二个名字的背面，是一张没递出去的赔偿单。'],
+ ['最后一行铅字','谁决定删稿，光指向何处，公报依据何处的视野？','西滩 南港 北礁','南港 北礁 盐田',[0,2,0],'同一刻的光在不同地方有不同的样子。','主编的红笔改了原稿。南港的观测员看不到外礁。','港口的黑暗和礁石的光，同时都是真的。父亲把两张报样叠在了一起。']
+]
+function interview(i){
+ let [n,job,m,text]=people[i]
+ if(L().era!==2&&!has('memory',i))return sub('voice','玻璃上的手印','影子在灾夜最清楚。回到十七年前就能读到它留下的证词。',B('era','回到黄昏',2))
+ add('memory',i);save();hud()
+ sub('voice',n+'　·　'+job,'<small>'+rooms[i]+'　/　十七年前　/　'+m+'</small><div class="letter">'+text+'</div>',B('case','归入案卷',Math.floor(i/5),'gold')+B('people','全体居民'))
+}
+let pinFrom=-1
+function archive(){
+ let q=L()
+ if(V<5)return guide()
+ let tabs=cases.map(([n],i)=>B('case',(has('cases',i)?'✓ ':'')+n+'　'+q.memory.filter(j=>Math.floor(j/5)===i).length+'/5',i)).join('')
+ let rows=people.map(([n,job],i)=>'<div class="trace">'+B('visit',rooms[i],i)+'<b>'+n+'　'+job+'</b>'+(has('memory',i)?B('voice','细读',i):'<small>黄昏的人影</small>')+'</div>').join('')
+ sub('archive','二十人 · 四宗旧案','<div class="row">'+tabs+'</div><p>切到十七年前，在人物旁按 F 或点人影。收集至少三份对应证词后，可以提交一份推断。</p><div class="people">'+rows+'</div>',B('net','人物关系')+B('history','时间线')+B('finish','结局'),true)
+}
+function network(){
+ let q=L(),pts=people.map((_,i)=>[394+Math.sin(i*TAU/20)*303,220-Math.cos(i*TAU/20)*186])
+ let lines=q.lines.map(i=>{let [x,y]=pts[Math.floor(i/20)],[a,b]=pts[i%20];return '<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="#edbb71" stroke-width="2"/>'}).join('')
+ sub('network','人物关系','<p>依次点两人建立连线。重复选择同一对可擦除。已读证词标金色。</p><svg viewBox="0 0 790 439" class="net">'+lines+pts.map(([x,y],i)=>'<g data-node="'+i+'" transform="translate('+x+' '+y+')"><rect x="-38" y="-14" width="76" height="28" rx="12" fill="'+(pinFrom===i?'#98613b':'#173844')+'" stroke="#ac8752"/><text y="6" text-anchor="middle" fill="'+(has('memory',i)?cream:'#a9bdb7')+'">'+people[i][0]+'</text></g>').join('')+'</svg><textarea rows="2" maxlength="4000" placeholder="记录关系与推断">'+escapeText(S.memo)+'</textarea>',B('people','案卷')+B('history','时间线'),true)
+}
+function timeline(){
+ let events=[['建塔前','潮井边出土第一块带齿的贝壳。'],['三十五年前','镜厂向剧院借出一整面墙的记忆。'],['灾夜 19 时','盐田与学校之间的堤坝开始渗水。'],['灾夜 20 时',has('cases',2)?cases[2][7]:'水位异常。'],['末船前',has('cases',0)?cases[0][7]:'挂号信没有投递记录。'],['浓雾中',has('cases',1)?cases[1][7]:'镜柜空了一格。'],['次日清晨',has('cases',3)?cases[3][7]:'岛上只发行了一种版本的公报。'],['今夜',S.end?'我收到母亲的回信。':'我回来了。']]
+ sub('history','重建时间线',events.map(([t,n])=>'<p><b>'+t+'</b>　'+n+'</p>').join(''),B('people','案卷')+B('net','人物关系'))
+}
+let caseId=0
+function caseView(i,msg=''){
+ caseId=i
+ let [title,ask,b,c,ans,h1,h2,end]=cases[i],q=L(),run=q.runs[90+i]??=[],rank=q.hint[90+i]||0
+ let group=people.slice(5*i,5*i+5),sets=[group.map(a=>a[0]),b.split(' '),c.split(' ')]
+ let pad=sets.map((set,j)=>'<div class="row choices">'+set.map((s,k)=>B('pick',s,j*5+k,run[j]===k?'active':'')).join('')+'</div>').join('')
+ let cards=group.map(([n,job,type,t],j)=>{let k=5*i+j;return '<div class="card"><b class="'+(has('crossed',k)?'ruled':'')+'">'+n+' · '+type+'</b> '+B('cross',has('crossed',k)?'恢复':'划去',k)+(has('memory',k)?'<p>'+t+'</p>':B('visit','去'+rooms[k],k))+'</div>'}).join('')
+ sub('case',title,'<div class="cols"><section>'+ask+pad+'<div class="msg">'+msg+'</div>'+(has('cases',i)?'<div class="letter">'+end+'</div>':'<div class="row">'+B('judge','提交推断',i,'gold')+B('chint',rank===2?'揭晓':'提示',i)+'</div><p>'+[h1,h2,ans.map((v,k)=>sets[k][v]).join(' · ')].slice(0,rank).join('<br>')+'</p>')+'</section><aside>'+cards+'</aside></div>',B('people','全部案卷')+B('net','关系图'),true)
+ save()
+}
+function laterAction(cmd,i){
+ let q=L(),r=q.at
+ if(cmd==='time')return timeView()
+ if(cmd==='era'){q.era=i;closePanel();place();tone(300+i*70);toast(eras[i]);return}
+ if(cmd==='change'){
+ if(i>=4&&i<8)add('flags',i)
+ else{flip('flags',i);if(i<4&&!has('flags',i)&&has('flags',i+8))flip('flags',i+8)}
+ place();chime(1);return intervene()
+ }
+ if(cmd==='align')return align()
+ if(cmd==='hand'){
+ let a=q.runs[80]??=[]
+ if(i===5){if(!eq(a,clockKey)){$('.msg').textContent='表针还没有对齐。';return}q.clock=true;chime(0)}
+ else if(i===4)a.pop();else if(a.length<4)a.push(i)
+ save();hud();return align()}
+ if(cmd==='people')return archive()
+ if(cmd==='voice')return interview(i)
+ if(cmd==='history')return timeline()
+ if(cmd==='case')return caseView(i)
+ if(cmd==='net'){pinFrom=-1;return network()}
+ if(cmd==='cross'){flip('crossed',i);return caseView(caseId)}
+ if(cmd==='pick'){
+ let a=q.runs[90+caseId]??=[9,9,9]
+ while(a.length<3)a.push(9)
+ a[Math.floor(i/5)]=i%5;return caseView(caseId)}
+ if(cmd==='judge'){
+ if(q.memory.filter(j=>Math.floor(j/5)===i).length<3)return caseView(i,'先查阅本案至少三份证词。')
+ if(!eq(q.runs[90+i]||[],cases[i][4]))return caseView(i,'证词与推断有出入。')
+ add('cases',i);chime(1);hud();return caseView(i)}
+ if(cmd==='chint'){q.hint[90+i]=Math.min(3,(q.hint[90+i]||0)+1);return caseView(i)}
+ finalAct(cmd,i)
+}
+panel.addEventListener('click',e=>{
+ let p=e.target.closest('[data-node]');if(!p)return
+ let i=+p.dataset.node
+ if(pinFrom===-1)pinFrom=i
+ else{if(i!==pinFrom)flip('lines',20*Math.min(i,pinFrom)+Math.max(i,pinFrom));pinFrom=-1}
+ network();save()
+})
+
+// The cover transmits the same call as the lost buoy. Large, middle and small bell.
+const knockKey=[1,0,2,2,0],angleKey=[1,2,3,0,1,2,3,0,3]
+const roseLore=['窗在朝阳那一面。','正午日光从南边射进窑。','水沿日落的方向排海。','舞台正对北极星。','落日把树影投向东。','候鸟向着南方过冬。','指针停在日落那端。','报社的门朝北。','初灯照着沉日。']
+const compass=['北','东','南','西']
+let ringing=[],callTimer=0
+function signal(t){
+ if(S.still)return
+ let j=Math.floor(t*1.7)%8
+ if(j<5)glow(728+75*knockKey[j],513,76)
+ else glow(1100,210,98)
+ for(let k=0;k<ringing.length;k++)disc(749+27*k,574,5,cream)
+}
+function secretKnock(i){
+ if(V!==6)return
+ sound();chime(i);ringing.push(i)
+ if(ringing.length>=5){
+ if(eq(ringing,knockKey)){L().hidden=true;save();saved=true;begin();enter(32);if(panel.open)closePanel();toast('旧航道打开了。钟声里还藏着一座岛。')}
+ ringing=[]
+ }
+}
+function atlasGears(){
+ let q=L(),turn=q.runs[100]??=[]
+ while(turn.length<9)turn.push(0)
+ let links='',marks=''
+ const centers=[]
+ for(let d=0;d<9;d++){
+ let a=d*TAU/9,u=280+sin(a)*203,v=263-cos(a)*204;centers.push([u,v])
+ links+='<line x1="280" y1="263" x2="'+u+'" y2="'+v+'" stroke="#778c7f" stroke-width="2"/>'
+ marks+='<g transform="translate('+u+' '+v+')" data-gear="'+d+'"><circle r="50" fill="'+(has('sealed',d)?'#765039':'#133b45')+'" stroke="#dcb77d" stroke-width="2"/><text text-anchor="middle" y="9" fill="#ffe8a0" font-size="34">'+moves4[turn[d]]+'</text><text text-anchor="middle" fill="#ffebc7" y="33" font-size="14">'+(available(d)?boroughs[d]:'？')+'</text></g>'
+ }
+ return '<svg class="net" viewBox="0 0 560 528"><circle cx="280" cy="263" r="206" fill="none" stroke="#759b9f" stroke-width="5"/>'+links+'<circle cx="280" cy="263" r="92" fill="#0b2333" stroke="#ebb66f" stroke-width="5"/><text text-anchor="middle" x="280" y="253" fill="#ebc380" font-size="21">九街同调</text><text text-anchor="middle" x="280" y="287" fill="#ffffc5">'+q.sealed.length+' / 9</text>'+marks+'</svg>'
+}
+function world(msg=''){
+ let q=L()
+ let h='<p>塔是表针，街道是齿。转动一座建筑，会带动顺时针下一座反转。前八座各转九十度。第九座带着离合器，可以独立旋转。每枚街印背面记录一个指向。上北下南。</p>'
+ let sign=roseLore.map((v,i)=>has('sealed',i)?'<p><b>'+boroughs[i]+'</b>　'+v+'</p>':'').join('')
+ let action=!q.hidden?B('call','雾里的航道','','gold'):!q.ends.includes(4)?B('grammar','翻译表心','','gold'):B('verify','压下表冠','','gold')
+ sub('world','岛的背面','<div class="cols"><section>'+atlasGears()+'</section><aside>'+h+'<div class="msg">'+msg+'</div>'+action+' '+B('zero','复位')+'<p>要让岛钟走起来，需要九枚街印、表心译文、校时、四案和海岸回信。</p>'+sign+'<details><summary>调校提示</summary>先完成最上方的邮舍，再沿顺时针调整。<details><summary>推演</summary>朝阳在东，日落在西。北极星对应北。<details><summary>答案</summary>自顶端顺时针，东、南、西、北、东、南、西、北、西。</details></details></details></aside></div>',B('atlas','返回全图')+B('log','调查')+B('finish','查看结局'),true)
+ save()
+}
+panel.addEventListener('click',e=>{
+ let g=e.target.closest('[data-gear]');if(!g)return
+ let d=+g.dataset.gear,a=L().runs[100];a[d]=(a[d]+1)%4
+ if(d<8)a[d+1]=(a[d+1]+3)%4
+ tone(330+d*25);world()
+})
+function callView(msg=''){
+ let q=L(),a=q.seq
+ sub('call','雾里的航道','<p>标题画面有一段重复的灯语。三口钟按大小从左向右闪烁，塔灯再亮时，新的一轮开始。岛上人把这段旋律当作门牌号。</p><div id="flashes" class="row center">'+['大','中','小'].map((v,i)=>B('strike',v+'钟',i)).join('')+'</div><p class="ribbon">'+a.map(i=>'大中小'[i]).join('　')+' ＿'.repeat(5-a.length)+'</p><div class="msg">'+msg+'</div><details><summary>提示</summary>连响的同一口钟也算两次。<details><summary>推演</summary>第一声中钟，末声大钟。<details><summary>答案</summary>中、大、小、小、大。</details></details></details>',B('listen','重现灯语')+B('strike','退回',3)+B('strike','应答',4,'gold'))
+ save()
+}
+const syntaxKey=[2,0,3,1,4,5]
+function grammar(msg=''){
+ let a=L().runs[101]??=[]
+ sub('grammar','古岛语 · 表心','<div class="letter">「回望舟，给花传信，照亮山。」<br>古岛语的物件在前，动作在后。月是回望，鸟是传信，火是照亮。</div><p>'+words.map((s,i)=>glyph(i)+s).join('　')+'</p><div class="row">'+words.map((s,i)=>B('syllable',glyph(i),i)).join('')+'</div><div class="ribbon">'+a.map(glyph).join(' ')+' ＿'.repeat(6-a.length)+'</div><div class="msg">'+msg+'</div><details><summary>提示</summary>三个短句分别翻译。<details><summary>推演</summary>先把舟放在月前。<details><summary>答案</summary>舟月、花鸟、山火。</details></details></details>',B('syllable','退回',6)+B('syllable','确认',7,'gold'))
+ save()
+}
+const outcomes=[
+ ['归还退信','我将四封信一封一封，轻轻塞回从前投信的人手里。第四扇窗里，小时候的我捧着一只信封，跑过了一整条街。'],
+ ['岛上还有人','山顶和学堂亮起了灯。空讲台上的粉笔写出一行歪歪扭扭的字。「明天的风，仍然会从西边来。」'],
+ ['停一分','我把怀表拨回那一分钟。树不再长，雨珠悬在空中。我第一次从容地走过那条街，向看不见的邻居一一道别。'],
+ ['登报','新报纸上没有“失踪”两个字。我把被删去的六个字排进原来的位置，连同所有人的口述送上第一班船。那天父亲的旧信箱被塞满了。'],
+ ['表匠的女儿','顾怀的刻字从表心浮出来。「给我的女儿沈棠。你只肯用我的姓签修理单，我都记得。愿你能记住所有值得记住的，忘掉所有该忘掉的。」原来，母亲也曾经是个在渡口等爸爸的小孩。'],
+ ['把时间还给海','我把怀表嵌进岛心。九个齿轮一起转动，困在同一天的街道渐渐远去了。那天早晨，海上漂来一封没有邮戳的新信。信里是我写过的笔迹。']
+]
+function finish(){
+ let q=L()
+ let options=[[0,'归还四街退信',q.sealed.filter(v=>v<4).length===4],[1,'点亮六街',q.sealed.filter(v=>v<6).length===6],[2,'留住那一分钟',q.clock],[3,'公开四宗旧案',q.cases.length===4&&S.end],[4,'读表匠的刻字',q.ends.includes(4)],[5,'归还潮钟',q.ends.includes(5)]].slice(0,V===6?6:V-1)
+ sub('finish','写下你的决定','<p>可重新作出选择。回忆会保留下来。</p>'+options.map(([i,n,a])=>'<p>'+B('choice',(q.ends.includes(i)?'✓ ':'')+n,i,a?'active':'')+'　<small>'+(['收集前四街印','收集前六街印','完成井底校时','完成四宗旧案并读过海岸回信','解读表心','让九街同调'][i])+'</small></p>').join('')+'<div class="msg"></div>',B('log','手记')+B('sea','去海岸'))
+ panel.dataset.choices=options.filter(v=>v[2]).map(v=>v[0]).join('')
+}
+function finalView(i){
+ add('ends',i);save();hud()
+ ;[1,0,2,2,0].forEach((a,j)=>chime(a,j*.48))
+ sub('final',outcomes[i][0],'<div class="letter">'+outcomes[i][1]+(i===5?'<br><br>'+escapeText(S.reply||'灯一直亮着。'):'')+'</div><p>'+['四窗邮舍 · 尾声','山与海 · 尾声','年轮井 · 尾声','沉默街 · 尾声','隐章 · 亲缘','终卷 · 第一声潮汐'][i]+'</p>',B('log','回岛')+(i===4?B('world','调校九街','','gold'):'')+B('finish','其他选择'))
+}
+function finalAct(cmd,i){
+ let q=L()
+ if(cmd==='finish')return finish()
+ if(cmd==='choice'){if(panel.dataset.choices.includes(String(i)))return finalView(i);$('.msg').textContent='这段回忆还没有凑齐。';return}
+ if(V!==6)return
+ if(cmd==='world')return world()
+ if(cmd==='call')return callView()
+ if(cmd==='listen'){
+ clearInterval(callTimer);let n=-1
+ let flash=()=>{if(mode!=='zcall'){clearInterval(callTimer);return}
+ let nodes=$('#flashes').children;for(let v of nodes)v.classList.remove('gold')
+ n++
+ if(n===10){clearInterval(callTimer);return}
+ if(!(n%2)){let a=knockKey[n/2];nodes[a].classList.add('gold');chime(a)}
+ };flash();callTimer=setInterval(flash,360);return}
+ if(cmd==='strike'){
+ if(i<3&&q.seq.length<5){q.seq.push(i);chime(i)}
+ if(i===3)q.seq.pop()
+ if(i===4&&eq(q.seq,knockKey)){q.hidden=true;return enter(32)}
+ return callView(i===4?'海上没有回答，核对钟声。':'')}
+ if(cmd==='grammar')return grammar()
+ if(cmd==='syllable'){
+ let a=q.runs[101]
+ if(i<6&&a.length<6)a.push(i)
+ if(i===6)a.pop()
+ if(i===7&&eq(a,syntaxKey))return finalView(4)
+ return grammar(i===7?'还差一点。':'')}
+ if(cmd==='zero'){q.runs[100]=Array(9).fill(0);return world()}
+ if(cmd==='verify'){
+ if(!eq(q.runs[100],angleKey))return world('方向还没有对齐。')
+ if(!S.end||q.cases.length<4||!q.clock||q.sealed.length<9)return world('表冠没有压下。还需完成 '+[!S.end?'海岸回信':'',q.cases.length<4?'四案':'',!q.clock?'校时':'',q.sealed.length<9?'九街印':''].filter(Boolean).join('、'))
+ finalView(5)
+ }
+}
+
+// Miniature music box. Each solved board contributes one bar. A complete street gives an inscription.
+const scores=['02420213','12045421','24543120','41033210','23454532','53011243','01452420','01320014','10220540']
+const inscriptions=[
+ ['雨燕','31','邮局的第一张邮票寄给了一棵花树。树长过屋顶的那天，人们才发现姑娘的每一封信都被燕子衔进了巢里。'],
+ ['盛放','35','玻璃匠把一支玫瑰装进灯泡。晚风吹过，旧花在九面玻璃里一起盛开。'],
+ ['夜渡','20','河床的石阶是反着刻的，供从下游回望的船客阅读。早年，人们在这里给每一艘船起一个家人的名字。'],
+ ['舞台','15','后台的人举着提灯，替扮鸟的演员照路。谢幕时歌声早就停了，鸟的影子还舍不得飞走。'],
+ ['山书','41','山上有棵树，每年只开一朵花。花落时画师才下笔，一张张画寄给从来没见过山的人。'],
+ ['逆旅','12','有一年，群雁没有飞走。孩子们用纸折了九十九只鸟，放在河水里，一路送到海边。'],
+ ['井底','40','岛上的山在雨季会倒过来。往井里望时，你能看见山顶，也能看见年轻时的父母。'],
+ ['迟报','21','有位报员总给一艘沉船发气象预告。多年以后，海面浮上来一枚小铜片，只有两个字，收到。'],
+ ['黎明','05','灯塔建成前，古人把琥珀捧在手心，成群站在礁石上。那是地上的星光，替月亮照亮回家的路。']
+]
+const verbs=['回望','传信','远送','种下','守住','照亮']
+const meaning=(a,b)=>b===1?'给'+words[a]+'传信':verbs[b]+words[a]
+let shelf=0,musicLabel=''
+function amberCount(d){return [0,1,2,3].filter(k=>winAt(4*d+k,1)).length}
+function amber(d,msg=''){
+ shelf=d
+ let q=L(),score=scores[d],n=amberCount(d),[name,code,story]=inscriptions[d]
+ let all=Array.from({length:sectors},(_,i)=>available(i)?B('amber',boroughs[i]+' '+amberCount(i)+'/4',i,d===i?'active':''):'').join('')
+ let bars=[0,1,2,3].map(k=>B('visit',rooms[d*4+k]+'<br>'+(winAt(d*4+k,1)?score.slice(k*2,k*2+2).split('').map(i=>'宫商角徵羽清'[i]).join('　'):'○　○'),4*d+k)).join('')
+ let a=q.runs[150+d]??=[]
+ let part=n===4?(a.join('')===code?'<div class="letter">'+story+'</div>':'<p>按岛语「物件在先、动作在后」，刻出 <b>'+meaning(+code[0],+code[1])+'</b></p><div class="row">'+words.map((w,i)=>B('engrave',glyph(i),i)).join('')+'</div><div class="ribbon">'+a.map(glyph).join(' ')+' ＿'.repeat(2-a.length)+'</div>'+B('engrave','擦去',6)+' <small>对照下方的词典。</small>'):'<p>右侧的工坊机关每解开一处，就多两拍旋律。补全四个小节后可以解读这块琥珀。</p>'
+ sub('amber','琥珀留声 · '+name,'<div class="row">'+all+'</div><div class="row choices">'+bars+'</div>'+B('music','▷ 播放已收集的小节')+'　<b id="music">'+msg+'</b>'+part+'<details><summary>六印词典</summary>'+words.map((v,i)=>'<p>'+glyph(i)+v+'　·　'+verbs[i]+'</p>').join('')+'</details>',B('log','手记')+B('atlas','全图'),true)
+ save()
+}
+let musicId=0
+function amberAction(cmd,i){
+ if(cmd==='amber')return amber(i)
+ if(cmd==='engrave'){
+ let a=L().runs[150+shelf]
+ if(i===6)a.pop();else if(a.length<2)a.push(i)
+ amber(shelf,a.length===2&&a.join('')!==inscriptions[shelf][1]?'笔画没有合拢。':'')
+ }
+ if(cmd==='music'){
+ let job=++musicId
+ scores[shelf].split('').forEach((a,j)=>{
+ let lit=winAt(4*shelf+Math.floor(j/2),1)
+ setTimeout(()=>{
+ if(job!==musicId||mode!=='zamber')return
+ $('#music').textContent='第 '+(j+1)+' 拍　'+(lit?'宫商角徵羽清'[a]:'空')
+ if(lit){let hz=[261.63,293.66,329.63,392,440,523.25][a];tone(hz,0,1.35,.135);tone(hz*2.01,0,.6,.045);if(j%2===0)tone(hz*.5,0,1.95,.06)}
+ },j*450)
+ })
+ }
+}
+function propAt(e){
+ let z=cv.getBoundingClientRect(),a=(e.clientX-z.left)*1440/z.width,b=(e.clientY-z.top)*810/z.height,k=L().at%4
+ let coords=[[110,343,390,594],[564,k?250:309,833,592],[998,349,1210,594],[422,397,520,595],[1212,262,1338,580],[811,397,965,541]]
+ let j=coords.findIndex(([x,y,u,v],i)=>a>=x&&a<=u&&b>=y&&b<=v&&$('#spots [data-i="'+i+'"]'))
+ return j
+}
+cv.addEventListener('pointermove',e=>{cv.style.cursor=playing&&L().at>=0&&propAt(e)>=0?'pointer':'default'})
+
+</script></body></html>
