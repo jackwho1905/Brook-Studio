@@ -39,7 +39,8 @@ $('#top').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduc
 function button(text,url,primary=true){
  return `<a class="btn ${primary?'primary':''}" href="${url}">${text} ${ic('arrow')}</a>`;
 }
-const cover=w=>`<img src="art/${w.image}.png" alt="${w.title}封面" class="${w.id==='light'?'pixelated':''}">`;
+const artwork=name=>`art/${name.includes(".")?name:name+".png"}`;
+const cover=w=>`<img src="${artwork(w.image)}" alt="${w.title}封面" class="${w.id==='light'?'pixelated':''}">`;
 function cards(list){
  return `<div class="cards">${list.map(w=>`<a href="#/works/${w.id}" class="card">
  <div class="cover">${cover(w)}</div>
@@ -60,9 +61,11 @@ function back(type){return `<a class="back" href="#/${type}">${ic('back',16)}${t
 function work(w){return `<article class="work">${back('works')}
 <div class="feature"><div class="featureArt">${cover(w)}</div><div>
 <small>${w.tag}　 /　 ${w.version}</small><h1>${w.title}</h1><p>${w.story}</p><p>${w.more}</p>
-<div class="actions">${w.play?`<a class="btn primary" target="_blank" rel="noopener" href="./play/${w.play}.html">${w.kind==='实验'?'打开实验':'开始试玩'}${ic('go',17)}</a>`:''}
-${w.note?button('阅读随笔','#/notes/'+w.note,!w.play):''}</div></div></div>
-${w.extra?`<figure><img src="art/${w.extra}.png" alt="泡铃鳍在浅滩与精灵相遇的战斗画面"><figcaption>实机画面 · Windows 试玩版，暂未提供公开下载</figcaption></figure>`:''}</article>`}
+<div class="actions">${w.play?`<a class="btn primary" target="_blank" rel="noopener" href="./play/${w.play}.html">${w.kind==='实验'?'打开实验':w.kind==='工具'?'在线试读':'开始试玩'}${ic('go',17)}</a>`:''}
+${w.portable?`<a class="btn" href="./downloads/${w.portable}.zip" download>Windows 分享版 · 29 MB</a>`:''}
+ ${w.source?`<a class="btn" href="./downloads/${w.source}-source.zip" download>下载源码</a>`:''}
+ ${w.note?button('阅读随笔','#/notes/'+w.note,!w.play):''}</div></div></div>
+${w.extra?`<figure><img loading="lazy" src="${artwork(w.extra)}" alt="${w.caption}"><figcaption>${w.caption}</figcaption></figure>`:''}</article>`}
 function note(n){
  const related=works.find(w=>w.id===n.project);
  return `<article class="reading">${back('notes')}<small>${n.date}　 /　 ${n.topic}</small><h1>${n.title}</h1>${n.paragraphs.map(p=>`<p>${p}</p>`).join('')}${related?`<a class="related" href="#/works/${related.id}">${cover(related)}<div><small>相关作品</small><h3>${related.title}</h3></div>${ic('arrow')}</a>`:''}</article>`
@@ -76,7 +79,7 @@ let timer;
 function render(){
  const [,route,id]=location.hash.split('/');
  const view=['works','notes','about'].includes(route)?route:'';
- const item=(view==='works'?works:notes).find(x=>x.id===id);
+ const item=(view==='works'?[...works,...archivedWorks]:notes).find(x=>x.id===id);
  const app=$('#app');
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#/'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(!view)app.innerHTML=home();
