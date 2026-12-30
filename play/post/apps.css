@@ -1,0 +1,165 @@
+/* 海风浏览器 */
+.browser{background:#fff;min-width:510px;container-type:inline-size}
+.navigation,.toolbar,.webstatus,.photobar{flex:none;background:linear-gradient(#fcfeff,#e4edf7);padding:5px 8px;border-bottom:1px solid #abbfd3}
+.navigation{background:linear-gradient(#d1e8fc,#edf4fb);border-bottom-color:#cadbe8;gap:4px}
+.navdir{line-height:1;filter:drop-shadow(0 1px 1px #9cabb5)}
+.navdir:hover{filter:brightness(1.13)}
+.address{background:white;box-shadow:0 1px #fff,inset 0 1px 3px #0002;border:1px solid #809eb6;border-radius:3px;padding:1px 6px;margin-left:3px;flex:1;min-width:0;gap:3px}
+.address input{width:100%;border:none;box-shadow:none;font:14px Tahoma,"Microsoft YaHei",sans-serif}
+.address.quick{flex:0 0 25%;max-width:200px}
+.quick input{font-size:13px}
+.toolbar{gap:1px;padding:2px 5px;background:linear-gradient(#fff,#e9f0f7 48%,#d8e4f0 52%,#f1f6fb)}
+.tool{padding:3px 7px;font-size:12px;display:flex;gap:4px;align-items:center;border:1px solid transparent;white-space:nowrap}
+.tool:hover{border-color:#8da7c4;border-radius:3px;box-shadow:inset 0 0 2px #fff;background:#eaf4ff}
+.webstatus{color:#4d5f73;font:12px Tahoma,"SimSun",sans-serif;padding:3px 9px;border-top:1px solid #c6d2de;border-bottom:none}
+#page{font:14px/1.65 Tahoma,"SimSun",sans-serif;overflow-wrap:anywhere}
+#page button{vertical-align:baseline}
+.bbs-top,.crumb,.footlinks,.pathbar{padding:4px 15px;font-size:12px;background:#f7fbff;color:#445d70}
+.bbs-top{background:#fbfcfe}
+.banner{display:flex;height:clamp(77px,12vh,122px);align-items:center;padding:0 4%;gap:25px;color:white;background:linear-gradient(90deg,#013565b0,transparent 70%),url(assets/dusk.png) center 63% / cover;border-top:1px solid #3c708b}
+.brand{text-shadow:1px 2px 3px #01162b;color:white}
+.brand button{display:block;font:italic bold 36px/1.1 KaiTi,STKaiti,serif;letter-spacing:4px}
+.brand small{margin:6px 0 0 3px;display:block;font:10px Tahoma;letter-spacing:1.5px}
+.banner>span{font:16px KaiTi,serif;letter-spacing:3px;text-shadow:1px 2px 2px #002440}
+.tabs{gap:0;padding:0 12px;background:linear-gradient(#268bc3,#166ba6 52%,#10629c 53%,#1d76b0);height:35px;box-shadow:inset 0 1px #4ea0ce,inset 0 -1px #085989;color:white}
+.tabs button{padding:0 16px;height:100%;font-weight:bold;font-size:14px;white-space:nowrap}
+.tabs button:hover{background:#51b6d455}
+.tabs .selected{background:#fff;color:#126199;margin-top:6px;height:29px;border-radius:3px 3px 0 0}
+.forum{padding:0 15px}
+.crumb{padding:8px 0;background:#fff}
+.crumb b,.bulletin b{color:#cc550d}
+.bulletin{background:#fffceb;border:1px solid #efe4bb;padding:5px 12px;font-size:13px;line-height:1.5;margin:0 0 10px}
+.threadlist{border-collapse:collapse;width:100%;border:1px solid #b8d1e2;table-layout:fixed}
+.threadlist th{background:linear-gradient(#eff8ff,#d7e9f7);font-size:12px;font-weight:normal;color:#375974;border-bottom:1px solid #b8d1e2;padding:4px 0}
+.threadlist :is(td,th):first-child{padding-left:12px;text-align:left}
+.threadlist :is(td,th):not(:first-child){width:13%;font-size:12px;color:#4c687e;white-space:nowrap}
+.threadlist td{height:clamp(36px,5.4vh,51px);border-bottom:1px dotted #c8dae6;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.threadlist td span{color:#708a9e;font-size:12px}
+.threadlist tr:nth-child(even){background:#f7fbfe}
+.threadlist tr:hover{background:#f0f8ff}
+.threadlist .hot .link,.red{color:#ba331c;font-weight:bold}
+.threadlist em,.friend em{font:11px SimSun;color:white;background:#e35830;border-radius:2px;padding:2px 4px}
+.footlinks{margin:8px 0;background:white;padding:6px 0}
+.pathbar{color:#344b5d;padding:8px 14px;border-bottom:1px solid #abc7de}
+.posthead{padding:12px 16px;background:linear-gradient(#e3f2fb,#f7fcff);border-bottom:2px solid #72a3c4}
+.posthead h2{font:bold 19px "Microsoft YaHei",sans-serif;margin:0 0 9px;color:#124974}
+.posthead .row,.actions{font-size:12px}
+.floor{display:flex;border-bottom:4px solid #d8e9f3;color:#151d26}
+.floor aside{width:120px;flex-shrink:0;background:#edf6fc;border-right:1px solid #ccdeea;display:flex;flex-direction:column;align-items:center;gap:5px;padding:15px 3px;font-size:13px;color:#164c72}
+.floor section{flex:1;min-width:0;padding:7px 16px}
+.stamp,.actions{color:#65788b;border-bottom:1px dashed #ccdae6;padding-bottom:5px;font-size:12px}
+.actions{border:none;text-align:right;padding:0}
+.prose{padding:10px 0;font:15px/1.8 "Microsoft YaHei",sans-serif;white-space:pre-wrap}
+.laws{margin:9px 0}
+.edited{color:#a84528;font:12px Tahoma,SimSun;margin-bottom:9px}
+.creepy{letter-spacing:4px}
+.replybox{padding:15px;background:#ebf5fb}
+.replybox textarea{display:block;width:100%;height:78px;resize:vertical;margin:8px 0}
+.doc,.mailbox article{margin:auto;max-width:840px;padding:20px 5%;line-height:1.85;font:14px/1.8 "Microsoft YaHei",sans-serif;color:#1b2f40;overflow-wrap:anywhere}
+.doc h2,.mailbox h3{margin:0 0 16px;color:#174f78;font-size:20px}
+.doc h3{font-size:16px;color:#174f78}
+.doc hr,.mailbox hr,.options hr{border:none;border-top:1px solid #b0c3d1;margin:17px 0}
+.cachebar{padding:10px;background:#fff3cd;border-bottom:1px solid #d2ad52}
+.diff{display:grid;grid-template-columns:1fr 1fr;border:1px solid #accadf;border-width:1px 0 0 1px}
+.diff>*{padding:8px 13px;border:1px solid #accadf;border-width:0 1px 1px 0}
+.diff b{background:#e7f4ff}
+.diff .red{background:#fff5f2}
+.saverow{padding:6px;border-bottom:1px dotted #b2c7d9}
+.searchbox strong{font-size:24px;color:#1b79ad;letter-spacing:2px}
+.searchbox input{flex:1}
+.searchbox .primary{padding:8px 20px}
+.result{margin:15px 0 24px}
+.result>.link:first-child{font-size:16px;color:#182ea1;text-decoration:underline}
+.result p{margin:0;font-size:13px}
+.result small{color:#097143}
+.appeal select{max-width:100%}
+.paper{background:#f6efdb;font:17px/1.95 SimSun,serif}
+.paper :is(h2,.masthead){text-align:center;color:#211e18;font-family:SimSun}
+.masthead{font:bold 34px KaiTi,serif}
+.route{padding:18px;background:#e4f6fb;color:#00679c;text-align:center}
+.agency{background:linear-gradient(115deg,#064d88,#168cc2);color:white;font:bold 21px SimSun;padding:17px;margin-bottom:14px}
+@container (max-width:765px){
+ .threadlist :is(td,th):nth-child(3){display:none}
+ .tabs button{padding:0 9px}
+ .tool{padding:3px 4px}
+ .banner>span{font-size:14px}
+ .floor aside{width:95px}
+}
+@container (max-width:630px){
+ .tabs button{padding:0 6px;font-size:12px}
+ .threadlist td{font-size:13px}
+ .threadlist :is(td,th):last-child{display:none}
+ .tool:last-child{display:none}
+ .forum{padding:0 8px}
+ .floor aside{width:77px}
+}
+/* 泡泡消息和桌面应用 */
+.buddies,.mailbox,.photos,.bubble{background:white}
+#w-contacts .body{min-width:205px}
+.profile,.buddyhead,.mailtop{padding:13px;background:radial-gradient(ellipse at 95% 20%,#ffffffe6,transparent 45%),linear-gradient(135deg,#68d2f7,#b4eafd 80%,#85caeb);border-top:1px solid #fff;text-shadow:0 1px 1px #fff;color:#11496b;flex:none}
+.profile>div:first-child{border-radius:6px;padding:2px;background:#fff;border:1px solid #5cb1dc;box-shadow:0 1px 3px #4887b4;margin-right:5px}
+.profile b,.buddyhead b{font-size:16px;line-height:1.75;color:#112d49}
+.green{display:inline-block;background:radial-gradient(circle at 30% 20%,#eeffda,#5dd21b 40%,#0a8300);border-radius:50%;width:10px;height:10px}
+.imtools,.imfoot{padding:7px 8px;background:linear-gradient(#f3fdff,#d7f3ff);border-block:1px solid #90c8e2;justify-content:space-around;font-size:12px;color:#214766}
+.imtools button:hover{color:#0388cb}
+.group{padding:8px 12px 6px;background:#f3faff;font-size:12px;color:#34516f}
+.friend{display:flex;align-items:center;gap:10px;width:100%;padding:8px 15px}
+.friend:hover,.imfoot:hover,.letter:hover,.fileentry:hover{background:#e4f5fe}
+.friend.new{background:#fff4ce}
+.friend small{font-size:12px;color:#6b7681;line-height:1.9}
+.friend em{font-family:Tahoma;font-weight:bold;padding:2px 6px;border-radius:8px}
+.avatar{box-shadow:0 0 0 1px #688ba978;border-radius:3px}
+.avatar.off{filter:grayscale(1);opacity:.63}
+.imfoot{font-size:13px;color:#124d74;padding:9px 13px;border-bottom:none}
+.buddyhead{padding:7px 11px;border-bottom:1px solid #a3cce9}
+#records{padding:8px 16px;overflow-wrap:anywhere;font:14px/1.55 "Microsoft YaHei",sans-serif;min-height:88px}
+.line{padding-bottom:7px;white-space:pre-wrap}
+.line small{color:#095eb4;font:12px Tahoma,"SimSun"}
+.line>div{padding:2px 0 0 9px;color:#161d2c}
+.self small{color:#11804f}
+.sys{font-size:12px;color:#77879a;padding:8px}
+.choices,.compose{flex:none;border-top:1px solid #bed8ee;padding:6px 8px;background:#e1f3ff;font-size:13px;line-height:2.3}
+.compose{background:#f3faff}
+.compose textarea{flex:1;resize:none;height:62px;line-height:1.5;background:#fff}
+.compose .primary{min-width:75px;height:32px}
+.letter{width:100%;border-bottom:1px solid #dce7ed;padding:12px;font-size:14px}
+.letter span{width:100px}
+.letter.unread{font-weight:bold;background:#f4f9ff}
+.mailbox article{padding-top:12px}
+.mailbox small{color:#627284}
+.badge{padding:12px 16px;background:linear-gradient(#d8eafa,#fff);border:1px solid #8daabd;max-width:300px;box-shadow:1px 2px 4px #0002}
+.options{padding:0 20px 20px;background:linear-gradient(#fff,#f1f7fb);line-height:1.8;font-size:14px;min-height:100%}
+.options h2{margin:0;color:#17619c;padding:15px 0 5px;font-weight:normal;font-size:21px}
+.options h4{margin:15px 0 5px}
+.filegrid{display:flex;gap:8px;flex-flow:row wrap;align-items:center;align-content:flex-start;padding:12px;background:white}
+.fileentry{display:flex;align-items:center;gap:9px;width:46%;overflow-wrap:anywhere;padding:8px}
+#notes{font:16px/1.7 SimSun;resize:none;border:0;padding:12px;flex:1;width:100%}
+.thumb{display:inline-flex;flex-direction:column;align-items:center;max-width:100%;padding:3px;border:1px solid #bac7ce;line-height:1.4;margin-top:4px;background:#fff;color:#3c6593}
+.thumb:hover{border-color:#188ad4;box-shadow:0 0 2px #2288dd}
+.thumb small{font:12px/1.6 Tahoma,SimSun}
+.shot{display:block;aspect-ratio:1;width:100%;background-image:url(assets/ferry.png);background-size:200.5% 200.5%;background-repeat:no-repeat}
+.q1{background-position:100% 0}
+.q2{background-position:0 100%}
+.q3{background-position:100% 100%}
+.masked{background:#17242b;display:grid;place-items:center;color:#dcf4ff}
+.masked:after{content:"已遮挡"}
+.thumb .shot{width:126px}
+#records .shot,.appeal .shot{width:102px}
+.photobar{flex-wrap:wrap;padding:6px 8px}
+#photoarea{display:flex;flex:1;min-height:0;overflow:auto;container-type:size;background:#13191e}
+#frame{position:relative;flex:none;width:calc(min(100cqw,100cqh) * var(--zoom));aspect-ratio:1;margin:auto;cursor:crosshair;overflow:hidden}
+.circle{border:2px solid #fa6449;border-radius:60%;position:absolute;left:47%;top:65%;width:11%;height:11%}
+.caption{padding:8px;min-height:34px}
+.incoming .shot{animation:arrive 1.3s ease-out}
+@keyframes arrive{0%{filter:brightness(.06)}42%{filter:brightness(.15)}47%{filter:brightness(1.1);transform:scale(1.26)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.incoming .shot{animation:none}}
+
+.echo{background:#fbfeff}
+.echo header,.echo footer{padding:7px 12px;background:linear-gradient(#edfaff,#c5e0ec);border-block:1px solid #94b5c8}
+.echo header svg:first-child{filter:grayscale(1)}
+.echo .scroll{padding:10px 14px;overflow-wrap:anywhere;line-height:1.6;font-size:14px}
+.echo .upload,.echo .reveal{width:min(100%,255px);margin:auto;position:relative}
+.upload .shot{filter:brightness(.46)}
+.upload span{position:absolute;top:48%;color:white;text-align:center;width:100%}
+.reveal .shot:not(.masked){animation:arrive .68s ease-out}
+@media(prefers-reduced-motion:reduce){.reveal .shot:not(.masked){animation:none}}

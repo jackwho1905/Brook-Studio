@@ -84,6 +84,26 @@ footer small{margin-right:auto}
 .back{width:fit-content;margin-bottom:40px}
 .feature{display:grid;align-items:center;grid-template-columns:1.27fr 1fr;gap:6%}
 .featureArt img,figure img{width:100%;border-radius:var(--radius)}
+.featureArt{min-width:0}
+.featureArt video{display:block;width:100%;aspect-ratio:16/9;background:var(--ink);border-radius:var(--radius)}
+.clip{display:flex;gap:6px;align-items:center;justify-content:center;font-size:14px;color:var(--accent);margin-top:12px}
+#port-lab{margin:28px 0 34px;border:1px solid var(--rule);background:var(--panel);border-radius:var(--radius);padding:clamp(14px,3vw,26px);font-variant-numeric:tabular-nums}
+.lab-head,.lab-controls,.lab-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lab-head{justify-content:space-between}
+.lab-reset,#port-lab summary{color:var(--accent);cursor:pointer;font-size:14px}
+.lab-controls{margin:19px 0}
+.lab-controls label{flex:1 0 127px;color:var(--soft);font-size:14px}
+.lab-controls select{width:100%;margin-top:4px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:8px;min-height:42px;font:inherit;font-size:16px;padding:5px}
+.lab-legend{font-size:13px;color:var(--soft);justify-content:center}
+.lab-legend span:before{content:'';display:inline-block;border-top:2px dashed currentColor;width:21px;vertical-align:middle;margin-right:6px}
+.lab-legend .lab-choice{color:var(--accent)}
+.lab-legend .lab-choice:before{border-top-style:solid}
+.lab-plot svg{width:100%;fill:var(--soft);font-size:14px}
+.lab-result{border-radius:9px;background:var(--chip);color:var(--accent);padding:10px 14px;margin:12px 0}
+#port-lab table{width:100%;text-align:right;font-size:14px;border-collapse:collapse}
+#port-lab th,#port-lab td{border-bottom:1px solid var(--rule);padding:6px 0}
+#port-lab th:first-child{text-align:left}
+@media(max-width:530px){.lab-plot svg{font-size:17px}.lab-controls label:last-child{flex-basis:100%}}
 .feature h1,.reading h1{margin:9px 0 22px}
 .feature p,.reading p{margin:0 0 1em;line-height:1.95;color:var(--soft)}
 .feature .actions,.reading .actions{margin-top:27px}

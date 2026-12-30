@@ -1,0 +1,58 @@
+<svg width="780" height="390" viewBox="0 0 780 390" xmlns="http://www.w3.org/2000/svg">
+  <title>阿琳相册 028　修理铺寄存的无声车铃</title>
+  <defs>
+    <linearGradient id="desk" x2=".7" y2="1"><stop stop-color="#bc9460"/><stop offset=".47" stop-color="#665033"/><stop offset="1" stop-color="#1c2524"/></linearGradient>
+    <radialGradient id="rim"><stop stop-color="#453320"/><stop offset=".6" stop-color="#342012"/><stop offset=".9" stop-color="#704329"/><stop offset="1" stop-color="#19170d"/></radialGradient>
+    <radialGradient id="dome" cx=".34" cy=".26" r=".73"><stop stop-color="#f3dea2"/><stop offset=".09" stop-color="#dbae5c"/><stop offset=".35" stop-color="#937138"/><stop offset=".55" stop-color="#523c1a"/><stop offset=".7" stop-color="#715326"/><stop offset=".89" stop-color="#221d12"/><stop offset="1" stop-color="#94744d"/></radialGradient>
+    <linearGradient id="iron" x2=".2" y2="1"><stop stop-color="#b4b8a5"/><stop offset=".23" stop-color="#b9ae8b"/><stop offset=".57" stop-color="#506361"/><stop offset=".9" stop-color="#152021"/><stop offset="1" stop-color="#868b74"/></linearGradient>
+    <radialGradient id="edge"><stop offset=".52" stop-color="#041116" stop-opacity="0"/><stop offset="1" stop-color="#000b0c" stop-opacity=".83"/></radialGradient>
+    <pattern width="200" height="64" id="grain" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
+      <path d="M0 1H200M0 61L154 63H200" stroke="#161c18" stroke-width="4"/>
+      <path d="M0 5H200M12 33L148 32L41 31M188 20H118Q98 27 81 22L12 20M12 46L142 48M0 15H72M98 53H194" stroke="#dfb179" stroke-width="1.5" fill="none" opacity=".5"/>
+      <path d="M0 8H200M9 41L42 45L88 43M173 39L105 41M24 28H168M113 13H178M120 54H164" stroke="#271b10" fill="none"/>
+    </pattern>
+    <filter id="worn"><feTurbulence type="fractalNoise" baseFrequency=".51" numOctaves="3" stitchTiles="stitch" seed="107"/><feColorMatrix type="saturate" values="0"/></filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="7"/></filter>
+    <g id="bolt">
+      <path fill="url(#iron)" stroke="#131818" stroke-width="3" d="M-14-19H12L23 0L12 19H-13L-23 0Z"/>
+      <circle r="11" fill="#101918" stroke="#afb18f" stroke-width="2"/>
+    </g>
+  </defs>
+  <path fill="url(#desk)" d="M0 0H780V390H0Z"/><path fill="url(#grain)" d="M0 0H780V390H0Z"/>
+  <g transform="translate(149 3) rotate(16)">
+    <rect x="-119" y="-67" width="315" height="233" fill="#101613" filter="url(#blur)"/>
+    <rect x="-125" y="-71" width="315" height="233" fill="#ae8853"/>
+    <path fill="#ceb17e" d="M-124-61L-16 106L164 83L190 1V-70Z"/>
+    <path d="M-119 154L86 38L185 157" stroke="#6b492e" stroke-width="3" fill="none"/>
+    <circle cx="77" cy="69" r="14" fill="#744429" stroke="#b68b54" stroke-width="4"/>
+    <circle cx="77" cy="116" r="14" fill="#814322" stroke="#b68b54" stroke-width="4"/>
+    <path d="M77 69Q31 108 75 116Q113 121 77 69Q115 113 74 131L92 146" fill="none" stroke="#e6c691" stroke-width="3"/>
+  </g>
+  <g transform="translate(726 186) rotate(18)">
+    <path fill="#121b19" d="M-41-270H41L28-75L16-48L37 228H-37L-14-57L-30-78Z"/>
+    <path fill="url(#iron)" d="M-36-270H34L26-158L-18-88L-20-234L-30-175ZM-14-67H11L34 228H-31Z"/>
+    <path stroke="#969a82" stroke-width="4" d="M-17-129L24-133M-17-139L24-143M-17-149L24-153M-17-159L24-163"/>
+  </g>
+  <g transform="translate(364 241) rotate(-15)">
+    <ellipse cx="20" cy="50" rx="179" ry="101" fill="#040d0c" opacity=".86" filter="url(#blur)"/>
+    <rect x="-68" y="-6" width="136" height="144" rx="32" fill="url(#iron)" stroke="#171611" stroke-width="4"/>
+    <rect x="-49" y="15" width="98" height="103" rx="34" fill="#0f1715"/>
+    <ellipse cy="21" rx="155" ry="99" fill="url(#rim)" stroke="#17150e" stroke-width="4"/>
+    <path d="M-113 12L-195 44L-225 28L-227 74L-166 78L-109 63Z" fill="url(#iron)" stroke="#141614" stroke-width="4"/>
+    <rect x="-246" y="11" width="50" height="76" rx="11" fill="#101516" stroke="#261509" stroke-width="4"/>
+    <path stroke="#605740" stroke-width="4" d="M-239 24H-201M-239 35H-201M-239 46H-201M-239 57H-201M-239 68H-201"/>
+    <path d="M-146 8C-144-152 138-169 150-4C151 114-136 122-146 8Z" fill="url(#dome)" stroke="#251d11" stroke-width="5"/>
+    <path d="M-136 24C-89 96 77 94 135 28M-118-45Q-55-133 55-96" fill="none" stroke="#d9b665" stroke-width="3"/>
+    <path d="M-84-15L-45-25L-58-9ZM-49-49L-88-34L-39-58ZM-79 24L-57 31L-36 32M8 63L84 36L19 59" fill="#edc68e" opacity=".54"/>
+    <path d="M-88-25L-55-37M-55-21L-101 5M33 22L57 11M26 49L36 39L54 32M-90 29L-78 39" stroke="#362718" stroke-width="1.4"/>
+    <ellipse cy="-50" rx="30" ry="19" fill="#493217" stroke="#bf8d47" stroke-width="4"/>
+    <ellipse cy="-53" rx="21" ry="12" fill="#1c2116" stroke="#735229" stroke-width="3"/>
+  </g>
+  <path d="M350 192L552 95" stroke="#281c11" stroke-width="10" stroke-linecap="round"/>
+  <path d="M350 189L551 92" stroke="#d7a067" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="554" cy="95" r="14" fill="#b69051" stroke="#543412" stroke-width="3"/>
+  <use href="#bolt" x="133" y="175"/><use href="#bolt" x="176" y="215"/><use href="#bolt" x="633" y="258"/>
+  <path d="M548 288Q609 229 629 326Q591 386 524 337Q481 300 567 266" fill="none" stroke="#bb9970" stroke-width="3"/>
+  <path fill="url(#edge)" d="M0 0H780V390H0Z"/>
+  <path filter="url(#worn)" opacity=".35" style="mix-blend-mode:overlay" d="M0 0H780V390H0Z"/>
+</svg>

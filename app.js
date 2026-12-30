@@ -59,16 +59,18 @@ function home(){return `<section class="hero">
 <section class="recent">${heading('notes','最近随笔')}${noteList(notes.slice(0,3))}</section>`}
 function back(type){return `<a class="back" href="#/${type}">${ic('back',16)}${type==='works'?'全部作品':type==='notes'?'全部随笔':'首页'}</a>`}
 function work(w){return `<article class="work">${back('works')}
-<div class="feature"><div class="featureArt">${cover(w)}</div><div>
+<div class="feature"><div class="featureArt">${w.video?`<video controls playsinline preload="none" poster="art/${w.image}" src="media/${w.video}.mp4" aria-label="${w.title}实机短片"></video><a class="clip" href="media/${w.video}.mp4" target="_blank" rel="noopener">单独打开实机短片 · 28 秒 ${ic('go',15)}</a>`:cover(w)}</div><div>
 <small>${w.tag}　 /　 ${w.version}</small><h1>${w.title}</h1><p>${w.story}</p><p>${w.more}</p>
-<div class="actions">${w.play?`<a class="btn primary" target="_blank" rel="noopener" href="./play/${w.play}.html">${w.kind==='实验'?'打开实验':w.kind==='工具'?'在线试读':'开始试玩'}${ic('go',17)}</a>`:''}
-${w.portable?`<a class="btn" href="./downloads/${w.portable}.zip" download>Windows 分享版 · 29 MB</a>`:''}
+<div class="actions">${w.play?`<a class="btn primary" target="_blank" rel="noopener" href="./play/${w.play}.html">${w.playLabel||(w.kind==='实验'?'打开实验':w.kind==='工具'?'在线试读':'开始试玩')}${ic('go',17)}</a>`:''}
+${w.portable?`<a class="btn ${w.play?'':'primary'}" href="./downloads/${w.portable}.zip" download>${w.downloadLabel||'Windows 分享版 · 29 MB'}</a>`:''}
  ${w.source?`<a class="btn" href="./downloads/${w.source}-source.zip" download>下载源码</a>`:''}
- ${w.note?button('阅读随笔','#/notes/'+w.note,!w.play):''}</div></div></div>
+ ${w.note?button(w.noteLabel||'阅读随笔','#/notes/'+w.note,!w.play):''}</div></div></div>
 ${w.extra?`<figure><img loading="lazy" src="${artwork(w.extra)}" alt="${w.caption}"><figcaption>${w.caption}</figcaption></figure>`:''}</article>`}
 function note(n){
  const related=works.find(w=>w.id===n.project);
- return `<article class="reading">${back('notes')}<small>${n.date}　 /　 ${n.topic}</small><h1>${n.title}</h1>${n.paragraphs.map(p=>`<p>${p}</p>`).join('')}${related?`<a class="related" href="#/works/${related.id}">${cover(related)}<div><small>相关作品</small><h3>${related.title}</h3></div>${ic('arrow')}</a>`:''}</article>`
+ const paragraphs=lines=>lines.map(p=>`<p>${p}</p>`).join('')
+ const experiment=n.interactive?'<div id="port-lab" aria-label="双城汇率模拟"></div><h2>回头看第一笔进货</h2>'+paragraphs(n.after):''
+ return `<article class="reading">${back('notes')}<small>${n.date}　 /　 ${n.topic}</small><h1>${n.title}</h1>${paragraphs(n.paragraphs)}${experiment}${related?`<a class="related" href="#/works/${related.id}">${cover(related)}<div><small>相关作品</small><h3>${related.title}</h3></div>${ic('arrow')}</a>`:''}</article>`
 }
 function about(){return `<article class="reading">${back('')}<h1>关于 Brook Studio</h1>
 <p>你好，我是 Brook。这里放着我做的游戏、想试的小实验，还有一些写给自己的开发手记。</p>
@@ -99,6 +101,7 @@ function render(){
  clearTimeout(timer);status.textContent=fish[Math.floor(Math.random()*fish.length)];timer=setTimeout(()=>status.textContent='',2350);
  }
  }
+ if($('#port-lab'))window.openPortLab($('#port-lab'));
  document.title=(view?$('h1').textContent+' · Brook Studio':'Brook Studio · 作品与随笔');
  window.scrollTo(0,0);
 }
